@@ -1,0 +1,7 @@
+CUSTIA STAGE 13.0 — DATABASE UPDATE
+Upload these files to the site root (overwrite database.html).
+- database.html   : loads database13.css/js instead of beta-directory09, early theme script, Google Fonts
+- database13.css  : light/dark directory + The Seven red chamber
+- database13.js   : new directory renderer (theme toggle saved as localStorage "custia-theme")
+Optional Supabase columns read if present: sin, status_label. No migrations required.
+beta-directory09.css/js are no longer used by database.html (safe to keep).
