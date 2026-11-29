@@ -150,3 +150,25 @@ html[data-custia-theme=dark] .db13-seven{background:var(--db-seven)}
 @media(prefers-reduced-motion:reduce){html body.db13 *,html body.db13 *::before,html body.db13 *::after{transition:none!important}}
 html body.db13 .db13-seven{margin-inline:calc(50% - 50vw)}
 .db13-seven-head{background:none!important;border:0!important;position:static!important;padding:0!important}
+
+/* ---------- Stage 13.1 ---------- */
+/* top meta text (footer) hidden on database */
+html body.db13>footer{display:none!important}
+
+/* search toolbar in Custia style */
+html body.db13 .dbtoolbar.db13-toolbar{display:grid!important;grid-template-columns:1fr;gap:0!important;margin:clamp(14px,3vw,30px) 0 0!important;padding:0!important;border:1.5px solid var(--db-line)!important;border-radius:0!important;background:var(--db-chip)!important;box-shadow:none!important;color:var(--db-ink)!important}
+html[data-custia-theme=dark] body.db13 .dbtoolbar.db13-toolbar{background:#0f0d0d!important}
+html body.db13 .db13-toolbar #searchform{display:flex!important;align-items:stretch;gap:0!important;margin:0!important;padding:0!important;border-bottom:1.5px solid var(--db-line);background:transparent!important}
+html body.db13 .db13-toolbar #searchform::before{content:'>_';display:grid;place-items:center;flex:none;width:clamp(40px,9vw,58px);font:500 clamp(12px,2.8vw,16px) var(--db-mono);color:var(--db-red);border-right:1.5px solid var(--db-line)}
+html body.db13 .db13-toolbar #search{flex:1!important;min-width:0!important;height:clamp(52px,10vw,64px)!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--db-ink)!important;font:clamp(12px,3vw,15px) var(--db-mono)!important;letter-spacing:.16em!important;text-transform:uppercase;outline:0}
+html body.db13 .db13-toolbar #search::placeholder{color:var(--db-muted);opacity:1}
+html body.db13 .db13-toolbar #searchform button{all:unset;box-sizing:border-box;cursor:pointer;display:grid!important;place-items:center;flex:none;min-width:clamp(84px,22vw,140px);padding:0 14px;background:var(--db-red)!important;color:#fff!important;font:clamp(18px,4.4vw,26px)/1 var(--db-cond)!important;letter-spacing:.06em;border-radius:0!important}
+html body.db13 .db13-toolbar #searchform button:hover{background:#b8002f!important}
+html body.db13 .db13-toolbar .recordtools{display:flex!important;align-items:stretch;justify-content:space-between;gap:0!important;margin:0!important;padding:0!important}
+html body.db13 .db13-toolbar #accountlabel{display:flex!important;align-items:center;gap:8px;padding:0 14px!important;border-radius:0!important;background:transparent!important;color:var(--db-muted)!important;font:clamp(10px,2.5vw,13px) var(--db-mono)!important;letter-spacing:.24em!important;min-height:clamp(44px,9vw,54px)}
+html body.db13 .db13-toolbar .recordtools button:not([hidden]){all:unset;box-sizing:border-box;cursor:pointer;display:grid!important;place-items:center;padding:0 clamp(14px,4vw,26px);border-left:1.5px solid var(--db-line);color:var(--db-ink)!important;background:transparent!important;font:clamp(10px,2.5vw,13px) var(--db-mono)!important;letter-spacing:.24em;text-transform:uppercase}
+html body.db13 .db13-toolbar .recordtools button:not([hidden]):hover{color:var(--db-red)!important}
+html body.db13 .db13-toolbar .recordtools button:empty::after{content:'PORTAL ↗'}
+html body.db13 .db13-toolbar #result:not(:empty){margin:0!important;padding:10px 14px!important;border-top:1.5px solid var(--db-line);font:11px var(--db-mono)!important;letter-spacing:.14em;color:var(--db-red)!important}
+html body.db13 .db13-toolbar #recordlist{display:none!important}
+.db13-search--merged{border-bottom:0!important;justify-content:flex-end;margin-top:12px!important}

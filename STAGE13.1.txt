@@ -1,0 +1,11 @@
+CUSTIA STAGE 13.1
+- Custia logo favicon: favicon.svg, favicon-32.png, favicon.ico, apple-touch-icon.png, icon-512.png
+  linked in all main pages (index, database, portal, missions, mail, leaderboard, calendar, ...).
+- Database: search box restyled (>_ terminal bar, red SCAN button, square, light/dark) and moved
+  under the zone filters; it now also filters the cards while typing.
+- Database: top text "PRISONERS OF CUSTIA / FICTIONAL ROLEPLAY PROJECT / ONLINE ALPHA" hidden.
+- DELETE13.sql: run once in Supabase so owners can delete their own characters.
+- Missions: "Delete" button on completed missions (card + detail). Visible only to the mission issuer
+  or Manager / Special Manager. Missions are hidden from the board, not erased, so reward history stays.
+  Needs MISSION_REMOVE13.sql (run once). Files: missions.html, missions-online941.js.
+- No changes to user accounts / emails / auth.

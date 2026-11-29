@@ -152,6 +152,22 @@
   directory.before(head, filters);
   applyTheme(themeNow());
 
+  /* legacy search toolbar (refinement.js) -> moved into the filter block, restyled */
+  const toolbar = document.querySelector('.routepage .dbtoolbar');
+  const legacySearch = document.getElementById('search');
+  if (toolbar && legacySearch) {
+    toolbar.classList.add('db13-toolbar');
+    filters.insertBefore(toolbar, searchWrap);
+    searchWrap.classList.add('db13-search--merged');
+    searchWrap.replaceChildren(count);
+    legacySearch.placeholder = 'NAME / PRISONER NO.';
+    legacySearch.setAttribute('autocomplete', 'off');
+    if (state.q && !legacySearch.value) legacySearch.value = state.q;
+    legacySearch.addEventListener('input', () => { state.q = legacySearch.value.trim().toLowerCase(); draw(); });
+    const go = toolbar.querySelector('#searchform button');
+    if (go) go.textContent = 'SCAN';
+  }
+
   /* ---------- cards ---------- */
   function card(r, i, code) {
     const b = btn('db13-card');
