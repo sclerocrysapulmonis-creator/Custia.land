@@ -1,0 +1,7 @@
+CUSTIA STAGE 14.1
+- Archive drawer: documents now open only by pulling a folder UP with a finger or the mouse.
+  The TAP / DRAG UP switch was removed. A plain tap just nudges the folder as a hint.
+  Release after pulling ~20% (or 140 px) to open; less and it drops back into the drawer.
+  Close with the red ✕, or drag the document's black top bar down.
+  Keyboard users: focus a folder and press Enter / Space.
+Files: database.html, dossier13.js

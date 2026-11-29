@@ -1,0 +1,15 @@
+CUSTIA — Stage 14.3 : Clairvoyant "White Gold" theme
+=====================================================
+New files
+- clairvoyant14.css / clairvoyant14.js
+- cv14-ornament.png, cv14-drape.png, cv14-stars.png
+- cv14-balcony.jpg, cv14-tree.jpg, cv14-curve.jpg, cv14-arch.jpg, cv14-prism.jpg
+
+Changed pages (one line added before </body>)
+- index.html, leaderboard.html, mail.html, missions.html, announcement.html
+
+Only active when personnel-theme.js sets html[data-personnel="clairvoyant"]
+(logged-in Clairvoyant with the personnel code unlocked). Other roles and
+normal users see no change; switching role removes every decoration.
+
+No database, auth, user or email changes.

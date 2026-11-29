@@ -364,56 +364,125 @@
   }
 
   /* ---------- personal archive ---------- */
+  const MODE_KEY = 'custia-dz-open';
+  const openMode = () => 'drag'; // documents are pulled up with a finger or the mouse
   function archiveSection(r) {
     const sec = el('section', 'dz-archive'); sec.setAttribute('data-no-translate', '');
     const head = el('div', 'dz-archhead');
     const t = el('div'); t.append(el('p', 'dz-k', 'PERSONAL ARCHIVE · DEEP TRACE'), el('h2', 'dz-archtitle', T('PERSONAL FILE.', 'ประวัติส่วนตัว.')));
     head.append(t, el('p', 'dz-archlead', T('Every record was dug up by Custia investigators from databases around the world — from the birth certificate to the day of arrest. Nothing stays hidden from us.', 'ข้อมูลทั้งหมดถูกขุดค้นโดยหน่วยสืบสวน Custia จากฐานข้อมูลทั่วโลก ตั้งแต่ใบแจ้งเกิดจนถึงวันที่ถูกจับกุม ไม่มีสิ่งใดซ่อนจากเราได้')));
     sec.append(head);
-    const cab = el('div', 'dz-cabinet' + (st.doc >= 0 ? ' is-open' : ''));
+    const mode = openMode();
+    const cab = el('div', 'dz-cabinet' + (st.doc >= 0 ? ' is-open' : '') + ' mode-' + mode);
     if (st.doc >= 0) { const pulled = el('div', 'dz-pulled'); pulled.append(docView(r)); cab.append(pulled); }
+    const box = el('div', 'dz-drawer3');
+    box.append(el('span', 'dz-wall dz-wall-l'), el('span', 'dz-wall dz-wall-r'));
     const stack = el('div', 'dz-stack');
     DOCS.forEach((d, i) => {
       const filled = docFilled(d);
       const b = btn('dz-file' + (filled ? '' : ' is-empty') + (i === st.doc ? ' is-out' : ''));
       b.style.setProperty('--i', i);
-      if (st.doc >= 0 && i > st.doc && i >= 4) b.classList.add('is-front');
+      if (st.doc >= 0 && i > st.doc) b.classList.add('is-front');
       b.setAttribute('aria-expanded', String(i === st.doc));
-      b.setAttribute('aria-label', 'DOC 0' + (i + 1) + ' ' + d.en + ' — ' + (filled ? 'recovered' : 'not found'));
+      b.setAttribute('aria-label', 'DOC 0' + (i + 1) + ' ' + d.en + ' — ' + (filled ? T('recovered', 'พบข้อมูล') : T('not found', 'ไม่พบข้อมูล')));
       const tab = el('span', 'dz-filetab', '0' + (i + 1) + ' · ' + d.en); tab.style.left = TAB_LEFT[i];
-      b.append(tab, el('span', 'dz-filestate', filled ? T('RECOVERED', 'พบข้อมูล') : T('NOT FOUND', 'ไม่พบข้อมูล')));
-      b.onclick = () => openDoc(i);
+      const face = el('span', 'dz-fileface'); face.append(el('span', 'dz-filelabel', T(d.sub, d.th)), el('span', 'dz-filestate', filled ? T('RECOVERED', 'พบข้อมูล') : T('NOT FOUND', 'ไม่พบข้อมูล')));
+      b.append(tab, face);
+      if (mode === 'drag') attachDrag(b, i); else b.onclick = () => openDoc(i);
       stack.append(b);
     });
+    box.append(stack);
     const front = el('div', 'dz-front');
     const handle = el('span', 'dz-handle3'); handle.append(el('i'), el('i'), el('i'));
-    front.append(handle, el('span', 'dz-k', 'CASE ' + (r.id || '—') + ' · 06 FILES'), el('span', 'dz-hint', st.doc >= 0 ? T('Tap another folder to switch documents', 'กดแฟ้มอื่นเพื่อสลับเอกสาร') : T('Tap a folder to pull out the document', 'กดแฟ้มเพื่อหยิบเอกสารขึ้นมาอ่าน')));
-    cab.append(stack, front);
+    const card = el('span', 'dz-cardslot'); card.append(el('b', '', 'CASE ' + (r.id || '—')), el('span', '', (r.alias || r.name || '').toUpperCase() + ' · 06 FILES'));
+    front.append(card, handle, el('span', 'dz-hint', st.doc >= 0 ? T('Tap ✕ to put the document back', 'กด ✕ เพื่อเก็บเอกสารกลับ') : mode === 'drag' ? T('Drag a folder up to pull out the document', 'ลากแฟ้มขึ้นเพื่อหยิบเอกสาร') : T('Tap a folder to pull out the document', 'แตะแฟ้มเพื่อหยิบเอกสารขึ้นมาอ่าน')));
+    box.append(front);
+    cab.append(box);
     sec.append(cab);
     return sec;
   }
+  /* open / close motion: paper only, no fading — it rises out of the drawer with a bounce and sinks back in */
   let docBusy = false;
-  function animatePulled(dir) {
+  const RISE = [{ transform: 'translateY(var(--from,70%))' }, { transform: 'translateY(-7%)', offset: .55 }, { transform: 'translateY(2.5%)', offset: .75 }, { transform: 'translateY(-1%)', offset: .9 }, { transform: 'translateY(0)' }];
+  const SINK = [{ transform: 'translateY(var(--from,0%))' }, { transform: 'translateY(-4%)', offset: .25 }, { transform: 'translateY(82%)' }];
+  function motion(dir, from) {
     const p = host.querySelector('.dz-pulled'); if (!p || !p.animate) return Promise.resolve();
-    const up = [{ transform: 'translateY(62%) scale(.94)', opacity: 0 }, { transform: 'translateY(-4%) scale(1.005)', opacity: 1, offset: .72 }, { transform: 'none', opacity: 1 }];
-    const down = [{ transform: 'none', opacity: 1 }, { transform: 'translateY(65%) scale(.94)', opacity: 0 }];
-    return p.animate(dir === 'up' ? up : down, { duration: dir === 'up' ? 780 : 420, easing: dir === 'up' ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }).finished.catch(() => {});
+    p.style.setProperty('--from', from || (dir === 'up' ? '70%' : '0%'));
+    const frames = (dir === 'up' ? RISE : SINK).map(f => ({ ...f, transform: f.transform.replace('var(--from,70%)', from || '70%').replace('var(--from,0%)', from || '0%') }));
+    return p.animate(frames, { duration: dir === 'up' ? 950 : 620, easing: dir === 'up' ? 'cubic-bezier(.22,.9,.3,1)' : 'cubic-bezier(.55,0,.75,.35)', fill: 'forwards' }).finished.catch(() => {});
   }
-  async function openDoc(i) {
+  async function openDoc(i, from) {
     if (docBusy) return; docBusy = true;
     try {
-      if (st.doc === i) { await animatePulled('down'); st.doc = -1; render(); return; }
-      if (st.doc >= 0) await animatePulled('down');
+      if (st.doc === i && from == null) { await motion('down'); st.doc = -1; render(); return; }
+      if (st.doc >= 0 && st.doc !== i) { await motion('down'); }
       st.doc = i; render();
       const p = host.querySelector('.dz-pulled');
-      p?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      await animatePulled('up');
+      if (from == null) p?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      await motion('up', from);
     } finally { docBusy = false; }
+  }
+  async function closeDoc(from) {
+    if (docBusy || st.doc < 0) return; docBusy = true;
+    try { await motion('down', from); st.doc = -1; render(); } finally { docBusy = false; }
+  }
+  /* drag mode: pull a folder up with mouse or finger; release past 30% to open, otherwise it drops back */
+  function attachDrag(b, i) {
+    b.style.touchAction = 'none';
+    b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoc(i); } }; // keyboard access
+    b.onpointerdown = (e) => {
+      if (docBusy || e.button > 0) return;
+      e.preventDefault();
+      const y0 = e.clientY; let started = false, p = null, H = 0, frac = 0, lastDy = 0;
+      b.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const dy = y0 - ev.clientY; lastDy = dy;
+        if (!started) {
+          if (dy < 8) { b.style.transform = `translateY(${-Math.max(0, dy)}px)`; return; }
+          started = true; b.style.transform = '';
+          st.doc = i; render();
+          p = host.querySelector('.dz-pulled'); if (!p) return;
+          H = p.offsetHeight; p.style.transform = 'translateY(78%)';
+          b.releasePointerCapture?.(ev.pointerId);
+        }
+        if (!p) return;
+        frac = Math.max(0, Math.min(1, dy / (H * .78)));
+        p.style.transform = `translateY(${78 * (1 - frac)}%)`;
+      };
+      const up = async () => {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        b.style.transform = '';
+        if (!started) { b.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(-14px)' }, { transform: 'translateY(0)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' }); return; }
+        if (!p) return;
+        const at = (78 * (1 - frac)).toFixed(1) + '%';
+        p.style.transform = '';
+        if (frac > .18 || lastDy > 140) { docBusy = false; await openDoc(i, at); }
+        else { docBusy = true; try { await motion('down', at); st.doc = -1; render(); } finally { docBusy = false; } }
+      };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    };
+  }
+  function attachDragClose(handleEl) {
+    handleEl.style.touchAction = 'none';
+    handleEl.onpointerdown = (e) => {
+      if (docBusy || e.button > 0 || e.target.closest('button')) return;
+      const p = host.querySelector('.dz-pulled'); if (!p) return;
+      const y0 = e.clientY, H = p.offsetHeight; let frac = 0;
+      const move = (ev) => { frac = Math.max(0, Math.min(1, (ev.clientY - y0) / (H * .8))); p.style.transform = `translateY(${82 * frac}%)`; };
+      const up = async () => {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        const at = (82 * frac).toFixed(1) + '%'; p.style.transform = '';
+        if (frac > .15) await closeDoc(at); else await motion('up', at);
+      };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    };
   }
   function docView(r) {
     const d = DOCS[st.doc], a = archive()[d.key] || {}, filled = docFilled(d);
     const art = el('article', 'dz-doc');
-    const bar = el('div', 'dz-docbar'); bar.append(el('span', '', 'DOC 0' + (st.doc + 1) + ' / 06'), el('span', '', 'CUSTIA DEEP TRACE · LV.3'));
+    const bar = el('div', 'dz-docbar'); bar.append(el('span', '', 'DOC 0' + (st.doc + 1) + ' / 06'), el('span', 'dz-docbarmid', 'CUSTIA DEEP TRACE · LV.3'));
+    const x = btn('dz-docx', '✕', () => closeDoc()); x.setAttribute('aria-label', T('Close document', 'ปิดเอกสาร')); bar.append(x);
+    if (openMode() === 'drag') { bar.classList.add('is-grab'); attachDragClose(bar); }
     art.append(bar);
     const pad = el('div', 'dz-docpad');
     const titles = el('div', 'dz-doctitles'); titles.append(el('p', 'dz-docen', d.en), el('p', 'dz-docth', T(d.sub, d.th)));
@@ -429,7 +498,7 @@
     }
     if (!filled) { const e = el('div', 'dz-notfound'); e.append(el('strong', '', 'FILE NOT RECOVERED'), el('p', '', isOwn() ? T('No data yet — use EDIT FILE to add it.', 'ยังไม่มีข้อมูล — กด แก้ไขแฟ้มประวัติ เพื่อเพิ่ม') : T('No data found for this section.', 'ยังไม่พบข้อมูลในส่วนนี้'))); pad.append(e); }
     const nav = el('div', 'dz-docnav');
-    nav.append(btn('dz-ghost', T('← PREV', '← ก่อนหน้า'), () => openDoc((st.doc + 5) % 6)), btn('dz-ghost', T('↓ RETURN', '↓ เก็บเข้าลิ้นชัก'), () => openDoc(st.doc)), btn('dz-solid', T('NEXT →', 'ถัดไป →'), () => openDoc((st.doc + 1) % 6)));
+    nav.append(btn('dz-ghost', T('← PREV', '← ก่อนหน้า'), () => openDoc((st.doc + 5) % 6)), btn('dz-solid', T('NEXT →', 'ถัดไป →'), () => openDoc((st.doc + 1) % 6)));
     pad.append(nav); art.append(pad);
     return art;
   }

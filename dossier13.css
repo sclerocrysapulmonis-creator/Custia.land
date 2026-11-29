@@ -263,6 +263,42 @@ body.dz-on #records .i93tabs,body.dz-on #records .hist,body.dz-on #records .inte
 .dz-reel{width:24px;height:24px}
 .dz-tape-state{font-size:8.5px}
 
+/* ---------- Stage 13.5: tall filing drawer, bounce, X, tap / drag ---------- */
+.dz-modesw{display:flex;align-items:center;gap:6px;justify-content:center;margin:clamp(22px,4vw,36px) 0 0}
+.dz-modesw .dz-k{margin:0 8px 0 0!important}
+.dz-root .dz-modesw button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;display:grid;place-items:center;border:1.5px solid #151515;font:500 11px var(--mono);letter-spacing:.16em;color:#151515}
+.dz-root .dz-modesw button[aria-pressed=true]{background:#151515;color:#f6f4ef}
+.dz-cabinet{position:relative;max-width:760px;margin:10px auto 0;padding-top:46px;overflow:hidden}
+.dz-pulled{position:relative;z-index:2;margin:0 4% -400px;will-change:transform}
+.dz-pulled .dz-docpad{padding-bottom:175px}
+.dz-pulled .dz-doc{box-shadow:0 -12px 26px rgba(0,0,0,.14),10px 10px 0 #151515}
+.dz-drawer3{position:relative;padding:22px 7% 0;background:linear-gradient(#d3cdc2,#e2ddd3 60%);border:1.5px solid #151515;border-bottom:0;border-radius:4px 4px 0 0}
+.dz-wall{position:absolute;top:0;bottom:150px;width:7%;background:#c4bdb1;z-index:0}
+.dz-wall-l{left:0;clip-path:polygon(0 0,100% 4%,100% 100%,0 100%);border-right:1.5px solid #151515}
+.dz-wall-r{right:0;clip-path:polygon(0 4%,100% 0,100% 100%,0 100%);border-left:1.5px solid #151515}
+.dz-stack{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:30px}
+.dz-root .dz-file{all:unset;box-sizing:border-box;cursor:pointer;position:relative;z-index:1;display:block;width:calc(80% + var(--i) * 4%);height:124px;margin-top:-66px;padding:0;border:1.5px solid #151515;border-radius:8px 8px 0 0;background:#f6f4ef;color:#151515;box-shadow:0 -8px 14px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .2s}
+.dz-root .dz-file:first-child{margin-top:0}
+.dz-root .dz-file:hover{transform:translateY(-10px)}
+.dz-root .dz-file.is-out{transform:translateY(-22px);background:#fff}
+.dz-root .dz-file.is-front{z-index:1}
+.dz-cabinet.is-open .dz-file:nth-child(n+5).is-front{z-index:3}
+.dz-fileface{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px 0}
+.dz-filelabel{font:13px var(--thai);color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-filetab{top:-25px}
+.dz-front{position:relative;z-index:4;margin:-70px -7.1% 0;width:auto;height:clamp(190px,30vw,240px);background:#f1eee7;border:1.5px solid #151515;clip-path:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 -10px 20px rgba(0,0,0,.12)}
+.dz-front::before{display:none}
+.dz-cardslot{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:180px;padding:8px 14px;border:1.5px solid #151515;background:#fff;box-shadow:inset 0 0 0 4px #f1eee7,inset 0 0 0 5.5px #151515;font:500 10px var(--mono);letter-spacing:.16em}
+.dz-cardslot b{font:400 20px var(--cond);letter-spacing:.04em}
+.dz-docbar{align-items:center}
+.dz-docbarmid{flex:1;text-align:right;margin-right:10px}
+.dz-root .dz-docx{all:unset;cursor:pointer;flex:none;width:44px;height:44px;margin:-10px -18px -10px 0;display:grid;place-items:center;background:var(--red);color:#fff;font:700 20px/1 var(--mono);transition:background .2s,transform .2s}
+.dz-root .dz-docx:hover{background:#ff1a55;transform:scale(1.06)}
+.dz-docbar.is-grab{cursor:grab}.dz-docbar.is-grab:active{cursor:grabbing}
+.mode-drag .dz-file{cursor:grab}
+@media(max-width:600px){.dz-pulled{margin:0 0 -400px}.dz-filelabel{display:none}.dz-root .dz-file{width:calc(88% + var(--i) * 2.4%)}.dz-docbarmid{display:none}}
+@media(prefers-reduced-motion:reduce){.dz-root .dz-file{transition:none}}
+
 /* Thai mode: keep file typography (overrides restoration0917 html[lang=th] body *) */
 html[lang=th] body .dz-root{font-family:var(--mono)!important}
 html[lang=th] body .dz-root button{font-family:inherit!important}
@@ -330,3 +366,12 @@ html[lang=th] body .dz-actions .profileactions080 :is(button,a){font:500 12px 'I
 @media(max-width:600px){html[lang=th] body .dz-filetab{font-size:9.5px!important}html[lang=th] body .dz-root .dz-tab{font-size:11px!important}}
 html[lang=th] body :is(.dz-root .dz-tab,.dz-sub,.dz-bar,.dz-root .dz-subtabs button,.dz-k,.dz-filestate,.dz-tape-state,.dz-note,.dz-table th,.dz-source,.dz-hint,.dz-root .dz-link,.dz-root .dz-ghost,.dz-root .dz-solid,.dz-actions .profileactions080 button,.dz-actions .profileactions080 a,.dz-root .dz-addtape,.dz-root .dz-replay,.dz-redbtn,.dz-edsec legend,.dz-field,.dz-edbar h2){letter-spacing:.02em!important}
 html[lang=th] #online-create-dialog.dz-intake :is(label,small,legend,.ce-upload,.dz-intakestamp){letter-spacing:.02em!important}
+html[lang=th] body :is(.dz-root .dz-modesw button,.dz-cardslot span){letter-spacing:.02em!important}
+.dz-pulled .dz-docstamp{bottom:245px}
+.dz-root .dz-file::before,.dz-root .dz-file::after{display:none!important}
+.dz-fileface{position:relative;z-index:1}
+.dz-root .dz-file{-webkit-user-select:none;user-select:none}
+#dossier13 .dz-file{padding:0!important;margin-bottom:0!important;min-height:0!important;line-height:normal!important;display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#dossier13 .dz-file:first-child{margin-top:0!important}
+#dossier13 .dz-file+.dz-file{margin-top:-66px!important}
+#dossier13 .dz-file::before,#dossier13 .dz-file::after,#dossier13 button::before,#dossier13 button::after{content:none!important;display:none!important}

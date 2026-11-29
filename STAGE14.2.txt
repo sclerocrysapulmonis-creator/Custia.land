@@ -1,0 +1,10 @@
+CUSTIA STAGE 14.2 — ACCOUNT PAGE (portal.html)
+- USER // PROFILE layout from the reference: round avatar (tap to change picture), large name, @username,
+  DESCRIPTION header with character counter (280), "about you / your contact", red LOG OUT.
+  Light / dark switch (◑ / ◐) top-right, shared with the database page theme.
+  Username / nickname fields and SAVE PROFILE are kept under the description.
+  Loading, saving, logout and accounts are unchanged (online.js still does all of it).
+- Personnel code: after you press Authorize, a red fingerprint scanner opens.
+  Press and HOLD the fingerprint ~1.8 s: the red light moves from top to bottom; releasing early resets it.
+  When the scan completes, the code is sent exactly as before. Cancel closes without sending.
+Files: portal.html, profile13.js, profile13.css, fingerprint13.png
