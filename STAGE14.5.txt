@@ -1,0 +1,4 @@
+CUSTIA — Stage 14.5 : Information Terminal fix
+- New terminal14.css (loaded on index.html, all roles).
+- The tablet keeps the same size when a document is opened; the document scrolls inside the screen.
+- Fixes documents (Custia, Character Rules, System, Story ...) collapsing to a thin strip so their text could not be seen.

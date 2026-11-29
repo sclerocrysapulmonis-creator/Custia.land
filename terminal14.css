@@ -1,0 +1,8 @@
+/* Stage 14.5 — Information Terminal: the tablet keeps the same size whether the app list or a document is open.
+   #desktop stays in the layout (invisible) while a document is open, and the document scrolls inside that space. */
+html body.beta-home #information .tablet .screen{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;align-content:start!important}
+html body.beta-home #information .tablet .screen>#desktop,html body.beta-home #information .tablet .screen>#appwindow{grid-row:2!important;grid-column:1!important}
+html body.beta-home #information .tablet .screen>#desktop[hidden]{display:block!important;visibility:hidden!important;pointer-events:none!important}
+html body.beta-home #information .tablet .screen>#appwindow:not([hidden]){display:flex!important;flex-direction:column!important;contain:size!important;height:auto!important;max-height:none!important;min-height:0!important;align-self:stretch!important;overflow:hidden!important;z-index:1}
+html body.beta-home #information .tablet .screen>#appwindow>article{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body.beta-home #information .tablet .screen>:not(#desktop):not(#appwindow){grid-column:1!important}
