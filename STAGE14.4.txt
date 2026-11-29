@@ -1,0 +1,4 @@
+CUSTIA — Stage 14.4
+- The Seven: members whose number repeats one digit (222-777) sit in that seat; 555 = seat C-05. Others fill empty seats in number order.
+- database.html loads database13.js?v=3
+- Supabase: Tabes (555) the_seven = true (already applied).

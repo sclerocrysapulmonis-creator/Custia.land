@@ -219,14 +219,21 @@
     const seven = [...list].sort(byNumber);
     const li = seven.findIndex(isSanguis);
     const leader = li >= 0 ? seven.splice(li, 1)[0] : seven.shift();
-    const council = seven;
-    while (council.length < 6) council.push(null);
+    // Seat by repeated-digit number: 222 → seat 2 … 777 → seat 7 (111 is the leader). Others fill empty seats in number order.
+    const council = [null, null, null, null, null, null];
+    const rest = [];
+    seven.forEach(r => {
+      const m = String(r.id ?? '').match(/^([2-7])\1\1$/);
+      const i = m ? +m[1] - 2 : -1;
+      if (i >= 0 && !council[i]) council[i] = r; else rest.push(r);
+    });
+    rest.forEach(r => { const i = council.indexOf(null); if (i >= 0) council[i] = r; else council.push(r); });
     const sec = el('section', 'db13-seven');
     const top = el('div', 'db13-seven-head');
     const h = el('h2', '');
     h.append(el('span', 'db13-the', 'The'), el('span', 'db13-sev', 'Seven.'));
     const info = el('p', 'db13-seven-info');
-    info.append(el('span', '', 'ฐานข้อมูล'), el('span', '', pad(1 + council.length) + ' PROFILES'));
+    info.append(el('span', '', 'ฐานข้อมูล'), el('span', '', pad(1 + council.filter(Boolean).length) + ' PROFILES'));
     top.append(h, info);
     const stage = el('div', 'db13-leader');
     stage.append(el('span', 'db13-ghost', leader ? nameOf(leader).toUpperCase() : 'SANGUIS'));
