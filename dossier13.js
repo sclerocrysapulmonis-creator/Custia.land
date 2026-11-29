@@ -13,21 +13,22 @@
   const colorOf = x => (kindOf(x) === 'Other' && x.color ? x.color : KIND[kindOf(x)]);
   const labelOf = x => (kindOf(x) === 'Other' ? (val(x.label) || 'Another') : kindOf(x));
   const DOCS = [
-    { key: 'birth', en: 'BIRTH RECORD', th: 'จุดแรกเริ่ม — ใบแจ้งเกิด', source: 'CIVIL REGISTRY', stamp: 'VERIFIED',
+    { key: 'birth', sub: 'Origin · birth certificate & family', en: 'BIRTH RECORD', th: 'จุดแรกเริ่ม — ใบแจ้งเกิด', source: 'CIVIL REGISTRY', stamp: 'VERIFIED',
       f: [['dob', 'DATE OF BIRTH', 'วันเกิด'], ['place', 'PLACE OF BIRTH', 'สถานที่เกิด'], ['father', 'FATHER', 'บิดา'], ['mother', 'MOTHER', 'มารดา'], ['siblings', 'SIBLINGS', 'พี่น้อง'], ['family', 'FAMILY STATUS', 'สถานะครอบครัว']] },
-    { key: 'education', en: 'EDUCATION', th: 'สถานศึกษา / การจบการศึกษา', source: 'ACADEMIC DATABASE', stamp: 'ARCHIVED',
+    { key: 'education', sub: 'Schools & graduation', en: 'EDUCATION', th: 'สถานศึกษาและการจบการศึกษา', source: 'ACADEMIC DATABASE', stamp: 'ARCHIVED',
       f: [['school', 'SCHOOL', 'โรงเรียน'], ['university', 'UNIVERSITY', 'มหาวิทยาลัย'], ['major', 'MAJOR', 'สาขา'], ['graduated', 'GRADUATED', 'จบการศึกษา']] },
-    { key: 'power', en: 'ORIGINAL POWER', th: 'พลังดั้งเดิม', source: 'CUSTIA OBSERVATION FILE', stamp: 'SEALED',
+    { key: 'power', sub: 'Power before containment', en: 'ORIGINAL POWER', th: 'พลังดั้งเดิม', source: 'CUSTIA OBSERVATION FILE', stamp: 'SEALED',
       f: [['name', 'POWER NAME', 'ชื่อพลัง'], ['type', 'TYPE', 'ประเภท'], ['first', 'FIRST MANIFESTED', 'แสดงครั้งแรก'], ['threat', 'THREAT LEVEL', 'ระดับอันตราย']] },
-    { key: 'ties', en: 'OUTSIDE TIES', th: 'ความสัมพันธ์นอกเรือนจำ', source: 'INTERCEPTED COMMUNICATIONS', stamp: 'INTERCEPTED',
+    { key: 'ties', sub: 'Connections outside the walls', en: 'OUTSIDE TIES', th: 'ความสัมพันธ์นอกเรือนจำ', source: 'INTERCEPTED COMMUNICATIONS', stamp: 'INTERCEPTED',
       f: [['c1', 'CONTACT 01', 'บุคคลที่ 1'], ['c2', 'CONTACT 02', 'บุคคลที่ 2'], ['c3', 'CONTACT 03', 'บุคคลที่ 3'], ['last', 'LAST CONTACT', 'ติดต่อล่าสุด']] },
-    { key: 'work', en: 'EMPLOYMENT', th: 'ประวัติการทำงาน', source: 'EMPLOYMENT RECORDS', stamp: 'ARCHIVED',
+    { key: 'work', sub: 'Employment history', en: 'EMPLOYMENT', th: 'ประวัติการทำงาน', source: 'EMPLOYMENT RECORDS', stamp: 'ARCHIVED',
       f: [['company', 'EMPLOYER', 'ที่ทำงาน'], ['position', 'POSITION', 'ตำแหน่ง'], ['period', 'PERIOD', 'ช่วงเวลา'], ['reason', 'REASON LEFT', 'เหตุผลที่ออก']] },
-    { key: 'arrest', en: 'ARREST REPORT', th: 'สาเหตุที่ถูกจับ (ฉบับละเอียด)', source: 'FIELD REPORT', stamp: 'CONVICTED',
+    { key: 'arrest', sub: 'Cause of arrest · full report', en: 'ARREST REPORT', th: 'สาเหตุที่ถูกจับ (ฉบับละเอียด)', source: 'FIELD REPORT', stamp: 'CONVICTED',
       f: [['date', 'DATE OF ARREST', 'วันที่ถูกจับ'], ['location', 'LOCATION', 'สถานที่'], ['unit', 'ARRESTING UNIT', 'หน่วยจับกุม'], ['charges', 'CHARGES', 'ข้อหา'], ['evidence', 'EVIDENCE', 'หลักฐาน']] }
   ];
   const TAB_LEFT = ['8%', '46%', '22%', '62%', '4%', '38%'];
 
+  const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.dataset.tab = 'dz'; if (fn) b.onclick = fn; return b; }; // data-tab keeps legacy #records button-hiding rules off
   const svg = (markup, cls, vb) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); if (vb) s.setAttribute('viewBox', vb); s.innerHTML = markup; return s; };
@@ -42,6 +43,7 @@
   let audioUrl = '';
 
   const host = el('section', 'dz-root'); host.id = 'dossier13';
+  new MutationObserver(() => { if (st.uid) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   const PA = document.querySelector('.profileactions080'), BANK = document.querySelector('.bankpanel');
   const grid = rec.querySelector('.recordgrid');
   (grid || rec.lastElementChild).before(host);
@@ -90,26 +92,25 @@
     if (!r || !r.uid) return;
     const row = st.row || {};
     // top bar + tabs
-    const top = el('div', 'dz-top');
+    const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
-    for (const [k, label] of [['file', 'PRISONER FILE'], ['crime', 'CRIMINAL RECORDS'], ['rel', 'RELATIONSHIPS']]) {
+    for (const [k, label] of [['file', T('PRISONER FILE', 'แฟ้มนักโทษ')], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')]]) {
       const b = btn('dz-tab', label, () => switchView(k)); b.setAttribute('aria-pressed', String(st.view === k)); nav.append(b);
     }
     top.append(nav);
-    if (isOwn()) top.append(btn('dz-edit', '✎ EDIT FILE', openEditor));
     host.append(top);
 
-    const folder = el('div', 'dz-folder');
+    const folder = el('div', 'dz-folder'); folder.setAttribute('data-no-translate', '');
     host.append(folder);
     if (st.view === 'rel') folder.append(relBoard(r));
     else folder.append(leftPage(r), sheet(r, row));
 
     const actions = el('div', 'dz-actions');
-    if (PA) actions.append(PA);
+    if (PA) { actions.append(PA); PA.querySelectorAll('.dz-editfile').forEach(n => n.remove()); if (isOwn()) { const eb = btn('dz-editfile', T('✎ EDIT FILE', '✎ แก้ไขแฟ้มประวัติ'), openEditor); const ec = PA.querySelector('.online-edit'); if (ec) { ec.textContent = T('✎ EDIT CHARACTER', '✎ แก้ไขตัวละคร'); ec.after(eb); } else PA.prepend(eb); } const del = PA.querySelector('.online-delete'); if (del) del.textContent = T('DELETE CHARACTER', 'ลบตัวละคร'); const mc = PA.querySelector('.mail-contact948'); if (mc) { mc.removeAttribute('style'); mc.textContent = T('> CONTACT_OWNER', '> ติดต่อเจ้าของ'); PA.prepend(mc); } }
     if (BANK) actions.append(BANK);
     host.append(actions);
     host.append(archiveSection(r));
-    if (st.file && st.file._error && isOwn()) host.append(el('p', 'dz-warn', 'Prisoner file storage not ready: ' + st.file._error));
+    if (st.file && st.file._error && isOwn()) host.append(el('p', 'dz-warn', T('Prisoner file storage not ready: ', 'ระบบแฟ้มประวัติยังไม่พร้อม: ') + st.file._error));
   }
 
   function switchView(k) {
@@ -136,7 +137,7 @@
     pol.append(ph, el('figcaption', '', 'SUBJECT ' + (r.alias || r.name || '—').toUpperCase() + ' — NO.' + (r.id || '—')));
     page.append(pol);
     if (audioUrl) page.append(cassette());
-    else if (isOwn()) page.append(btn('dz-addtape', '+ ADD THEME (MP3)', openEditor));
+    else if (isOwn()) page.append(btn('dz-addtape', T('+ ADD THEME (MP3)', '+ เพิ่มเพลงประจำตัว (MP3)'), openEditor));
     return page;
   }
 
@@ -156,13 +157,13 @@
     const b = host.querySelector('.dz-tapebtn'); if (!b) return;
     const playing = !audio.paused;
     b.setAttribute('aria-label', playing ? 'Pause character theme' : 'Play character theme');
-    const s = b.querySelector('.dz-tape-state'); if (s) s.textContent = playing ? '❚❚ NOW PLAYING' : '▶ PRESS TO PLAY';
+    const s = b.querySelector('.dz-tape-state'); if (s) s.textContent = playing ? T('❚❚ NOW PLAYING', '❚❚ กำลังเล่น') : T('▶ PRESS TO PLAY', '▶ กดเพื่อเล่น');
   }
 
   function sheet(r, row) {
     const a = el('article', 'dz-sheet');
     const head = el('div', 'dz-sheethead');
-    const left = el('div'); left.append(el('h1', 'dz-name', r.alias || r.name || 'UNKNOWN'), el('p', 'dz-sub', st.view === 'crime' ? 'CRIMINAL RECORD' : 'FILE OF PRISONER'));
+    const left = el('div'); left.append(el('h1', 'dz-name', r.alias || r.name || 'UNKNOWN'), el('p', 'dz-sub', st.view === 'crime' ? T('CRIMINAL RECORD', 'ประวัติอาชญากรรม') : T('FILE OF PRISONER', 'แฟ้มประวัตินักโทษ')));
     const right = el('div', 'dz-idbox');
     const ids = el('p', 'dz-ids'); ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no', String(r.id || '—')));
     right.append(ids, el('p', 'dz-class', 'CUSTIA · CLASSIFIED'));
@@ -170,24 +171,24 @@
 
     if (st.view === 'crime') { crimeBody(a, r); }
     else {
-      a.append(el('h2', 'dz-bar', 'INFORMATION'));
+      a.append(el('h2', 'dz-bar', T('INFORMATION', 'ข้อมูลทั่วไป')));
       const info = el('div', 'dz-info');
-      const pairs = [['Age', r.Age], ['Gender', r.Gender], ['Height', r.Height ? r.Height + ' cm' : ''], ['Weight', r.Weight ? r.Weight + ' kg' : ''], ['Class', r.Class || 'Prisoner'], ['Status', row.status_label || ''], ['Zone', r.Zone], ['Owner', r.Discord ? '@' + String(r.Discord).replace(/^@/, '') : '']];
+      const pairs = [[T('Age', 'อายุ'), r.Age], [T('Gender', 'เพศ'), r.Gender], [T('Height', 'ส่วนสูง'), r.Height ? r.Height + ' cm' : ''], [T('Weight', 'น้ำหนัก'), r.Weight ? r.Weight + ' kg' : ''], [T('Class', 'คลาส'), r.Class || 'Prisoner'], [T('Status', 'สถานะ'), row.status_label || ''], [T('Zone', 'โซน'), r.Zone], [T('Owner', 'เจ้าของ'), r.Discord ? '@' + String(r.Discord).replace(/^@/, '') : '']];
       for (const [k, v] of pairs) { const p = el('p'); p.append(el('span', '', k + ':'), el('b', '', val(v) || '—')); info.append(p); }
       a.append(info);
       const sub = el('div', 'dz-subtabs');
-      for (const [k, label] of [['skills', 'SKILLS'], ['rp', 'ROLEPLAY']]) { const b = btn('', label, () => { st.sub = k; render(); }); b.setAttribute('aria-pressed', String(st.sub === k)); sub.append(b); }
+      for (const [k, label] of [['skills', T('SKILLS', 'ทักษะ')], ['rp', T('ROLEPLAY', 'โรลเพลย์')]]) { const b = btn('', label, () => { st.sub = k; render(); }); b.setAttribute('aria-pressed', String(st.sub === k)); sub.append(b); }
       a.append(sub);
       const list = el('div', 'dz-skills');
       if (st.sub === 'rp') {
-        const tags = el('div', 'dz-card'); tags.append(el('strong', '', 'RP STYLE'), el('p', '', (row.rp || []).join(' · ') || '—'));
-        const desc = el('div', 'dz-card dz-wide'); desc.append(el('strong', '', 'DESCRIPTION'), el('p', '', val(row.rp_description) || '—'));
+        const tags = el('div', 'dz-card'); tags.append(el('strong', '', T('RP STYLE', 'แนวทางการเล่น')), el('p', '', (row.rp || []).join(' · ') || '—'));
+        const desc = el('div', 'dz-card dz-wide'); desc.append(el('strong', '', T('DESCRIPTION', 'รายละเอียด')), el('p', '', val(row.rp_description) || '—'));
         list.append(tags, desc);
       } else {
         for (let i = 1; i <= 4; i++) { const [t, b] = skillParts(row['skill' + i], i); const c = el('div', 'dz-card'); c.append(el('strong', '', t), el('p', '', b)); list.append(c); }
       }
       a.append(list);
-      a.append(el('h2', 'dz-bar', 'SIGNATURE'));
+      a.append(el('h2', 'dz-bar', T('SIGNATURE', 'ลงนาม')));
       const sig = el('div', 'dz-sig'); sig.append(el('span', 'dz-warden', 'Warden'), el('span', 'dz-stamp', 'CONFIDENTIAL'));
       a.append(sig);
     }
@@ -196,18 +197,18 @@
 
   function crimeBody(a, r) {
     const c = criminal(), cases = (c.cases || []).filter(x => val(x.charge) || val(x.date) || val(x.verdict));
-    a.append(el('p', 'dz-note', 'ข้อมูลก่อนเข้าเรือนจำ · รวบรวมโดยหน่วยสืบสวน Custia'));
-    if (!cases.length && !val(c.sentence)) { a.append(el('div', 'dz-empty', 'NO CRIMINAL RECORD FILED — ยังไม่มีข้อมูล')); }
+    a.append(el('p', 'dz-note', T('Records before imprisonment · compiled by Custia investigators', 'ข้อมูลก่อนเข้าเรือนจำ · รวบรวมโดยหน่วยสืบสวน Custia')));
+    if (!cases.length && !val(c.sentence)) { a.append(el('div', 'dz-empty', T('NO CRIMINAL RECORD FILED', 'ยังไม่มีประวัติอาชญากรรม'))); }
     else {
       const wrap = el('div', 'dz-tablewrap'), t = el('table', 'dz-table');
-      const hr = el('tr'); for (const h of ['CASE NO.', 'DATE', 'CHARGE', 'VERDICT']) hr.append(el('th', '', h));
+      const hr = el('tr'); for (const h of [T('CASE NO.', 'เลขคดี'), T('DATE', 'วันที่'), T('CHARGE', 'ข้อหา'), T('VERDICT', 'คำตัดสิน')]) hr.append(el('th', '', h));
       const th = el('thead'); th.append(hr); t.append(th);
       const tb = el('tbody');
       cases.forEach((x, i) => { const tr = el('tr'); tr.append(el('td', '', val(x.no) || ('C-' + (r.id || '000') + '-0' + (i + 1))), el('td', '', val(x.date) || '—'), el('td', '', val(x.charge) || '—'), el('td', /guilty|convict|ผิด/i.test(x.verdict || '') ? 'dz-red' : '', val(x.verdict) || '—')); tb.append(tr); });
       t.append(tb); wrap.append(t); a.append(wrap);
-      a.append(el('h2', 'dz-bar', 'SENTENCE'), el('p', 'dz-para', val(c.sentence) || '—'));
+      a.append(el('h2', 'dz-bar', T('SENTENCE', 'บทลงโทษ')), el('p', 'dz-para', val(c.sentence) || '—'));
     }
-    a.append(btn('dz-link', 'อ่านรายงานฉบับเต็ม → DOC 06', () => openDoc(5)));
+    a.append(btn('dz-link', T('Read the full report → DOC 06', 'อ่านรายงานฉบับเต็ม → DOC 06'), () => openDoc(5)));
   }
 
   /* ---------- relationships ---------- */
@@ -222,7 +223,7 @@
     ink.append(bg, btn('dz-replay', '↻ REPLAY', playRel));
     const content = el('div', 'dz-inkcontent');
     const cards = st.rels.map(x => ({ x, o: recordOf(x.target) }));
-    if (!cards.length) content.append(el('p', 'dz-relempty', st.file ? 'ยังไม่มีความสัมพันธ์ — NO LINKS ON FILE' : 'Loading…'));
+    if (!cards.length) content.append(el('p', 'dz-relempty', st.file ? T('NO LINKS ON FILE', 'ยังไม่มีความสัมพันธ์') : T('Loading…', 'กำลังโหลด…')));
     const half = cards.length <= 4 ? cards.length : Math.ceil(cards.length / 2);
     const rows = [cards.slice(0, half), cards.slice(half)].filter(x => x.length);
     if (!st.relSel || !st.rels.includes(st.relSel)) st.relSel = st.rels[0] || null;
@@ -250,7 +251,7 @@
     lower.append(note, roommates(r));
     content.append(lower);
     const ctr = el('div', 'dz-relbtns'); ctr.setAttribute('data-anim', 'extra');
-    if (isOwn()) ctr.append(btn('dz-redbtn', 'Add Relationship', () => openRelEditor('add')), btn('dz-redbtn', 'Remove Relationship', removeRel), btn('dz-redbtn dz-redline', 'Roommates', () => openRelEditor('room')));
+    if (isOwn()) ctr.append(btn('dz-redbtn', T('Add Relationship', 'เพิ่มความสัมพันธ์'), () => openRelEditor('add')), btn('dz-redbtn', T('Remove Relationship', 'ลบความสัมพันธ์'), removeRel), btn('dz-redbtn dz-redline', T('Roommates', 'รูมเมท'), () => openRelEditor('room')));
     else ctr.hidden = true;
     ink.append(content, ctr);
     wrap.append(ink);
@@ -263,16 +264,16 @@
     note.style.setProperty('--glow', colorOf(x));
     const link = el('div', 'dz-link2'); link.append(el('span', '', (r.alias || '').toUpperCase()), svg('<circle cx="6" cy="7" r="5"/><line x1="6" y1="7" x2="114" y2="7" stroke="currentColor" stroke-width="1.5"/><circle cx="114" cy="7" r="5"/>', 'dz-dots', '0 0 120 14'), el('span', '', (o?.alias || '?').toUpperCase()));
     const h = el('p', 'dz-notehead'); h.append(el('b', '', (o?.alias || 'Unknown') + ' / ' + (o?.id || '???')), el('span', '', labelOf(x)));
-    note.append(link, h, el('p', 'dz-k', 'THOUGHTS'), el('p', 'dz-para', val(x.note) || '—'));
-    if (val(x.back_note)) note.append(el('p', 'dz-k', 'THEIR THOUGHTS'), el('p', 'dz-para', val(x.back_note)));
-    if (isOwn()) note.append(btn('dz-ghost dz-mt', '✎ EDIT THOUGHTS', () => openRelEditor('note')));
+    note.append(link, h, el('p', 'dz-k', T('THOUGHTS', 'ความรู้สึก')), el('p', 'dz-para', val(x.note) || '—'));
+    if (val(x.back_note)) note.append(el('p', 'dz-k', T('THEIR THOUGHTS', 'ความรู้สึกของอีกฝ่าย')), el('p', 'dz-para', val(x.back_note)));
+    if (isOwn()) note.append(btn('dz-ghost dz-mt', T('✎ EDIT THOUGHTS', '✎ แก้ไขความรู้สึก'), () => openRelEditor('note')));
   }
   function roommates(r) {
     let list = [];
     try { list = (JSON.parse(localStorage.getItem('custia.archives.v07') || '{}')[r.uid]?.roommates) || []; } catch {}
     const box = el('div', 'dz-room');
     const mates = list.slice(0, 3).map(k => (window.custiaAllRecords || records || []).find(x => (x.uid || x.owner + '|' + x.id) === k)).filter(Boolean);
-    box.append(el('p', 'dz-k', `ROOMMATE (${mates.length}/3)`));
+    box.append(el('p', 'dz-k', T('ROOMMATE', 'รูมเมท') + ` (${mates.length}/3)`));
     const row = el('div', 'dz-mates');
     for (const m of [r, ...mates]) {
       const s = el('span', 'dz-mate'); const ph = el('span', 'dz-mateph');
@@ -280,7 +281,7 @@
       s.append(ph, el('span', '', String(m.id || '—'))); row.append(s);
     }
     for (let i = mates.length; i < 3; i++) { const s = el('span', 'dz-mate is-empty'); s.append(el('span', 'dz-mateph'), el('span', '', '—')); row.append(s); }
-    box.append(row, el('small', 'dz-k', 'Roommates are saved on this device.'));
+    box.append(row, el('small', 'dz-k', T('Roommates are saved on this device.', 'ข้อมูลรูมเมทบันทึกไว้ในเครื่องนี้เท่านั้น')));
     return box;
   }
   const ROOM_KEY = 'custia.archives.v07';
@@ -297,17 +298,17 @@
     render(); playRel();
   }
   async function removeRel() {
-    const x = st.relSel; if (!x) { alert('เลือกรูปบนเชือกก่อน — select a photo first'); return; }
+    const x = st.relSel; if (!x) { alert(T('Select a photo on the rope first.', 'เลือกรูปบนเชือกก่อน')); return; }
     const o = recordOf(x.target);
     if (!confirm('Remove relationship with ' + (o?.alias || 'this prisoner') + '?')) return;
-    try { await relRpc('remove', x.target); st.relSel = null; await reloadRels(); } catch (e) { alert('Remove failed: ' + (e.message || e)); }
+    try { await relRpc('remove', x.target); st.relSel = null; await reloadRels(); } catch (e) { alert(T('Remove failed: ', 'ลบไม่สำเร็จ: ') + (e.message || e)); }
   }
   function openRelEditor(mode) {
     const r = r0(); if (!r || !isOwn()) return;
     dlg?.remove();
-    dlg = el('dialog', 'dz-editor dz-releditor');
+    dlg = el('dialog', 'dz-editor dz-releditor'); dlg.setAttribute('data-no-translate', '');
     const form = el('form'); form.method = 'dialog';
-    const titles = { add: 'ADD RELATIONSHIP', note: 'EDIT THOUGHTS', room: 'ROOMMATES' };
+    const titles = { add: T('ADD RELATIONSHIP', 'เพิ่มความสัมพันธ์'), note: T('EDIT THOUGHTS', 'แก้ไขความรู้สึก'), room: T('ROOMMATES', 'รูมเมท') };
     const bar = el('div', 'dz-edbar'); bar.append(el('h2', '', titles[mode] + ' — ' + (r.alias || '')), btn('dz-ghost', '×', () => dlg.close()));
     form.append(bar);
     const box = el('fieldset', 'dz-edsec'); form.append(box);
@@ -315,36 +316,36 @@
     const list = el('datalist'); list.id = 'dz-prisoners';
     for (const x of allRecords()) if (x.uid !== r.uid) { const o = el('option'); o.value = x.id + ' · ' + (x.alias || x.name); list.append(o); }
     const field = (label, input) => { const l = el('label', 'dz-field'); l.append(el('span', '', label), input); box.append(l); return input; };
-    const save = el('button', 'dz-solid', 'SAVE'); save.type = 'submit';
+    const save = el('button', 'dz-solid', T('SAVE', 'บันทึก')); save.type = 'submit';
     if (mode === 'add') {
-      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = 'Prisoner number or name'; field('PRISONER / นักโทษ', who); box.append(list);
+      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = T('Prisoner number or name', 'หมายเลขหรือชื่อนักโทษ'); field(T('PRISONER', 'นักโทษ'), who); box.append(list);
       const kinds = el('div', 'dz-kinds'); let kind = 'Friend';
-      for (const k of ['Friend', 'Lover', 'Enemy', 'Other']) { const b = btn('dz-kind', k === 'Other' ? 'Another' : k, () => { kind = k; kinds.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b))); custom.parentElement.hidden = color.parentElement.hidden = k !== 'Other'; }); b.style.setProperty('--glow', KIND[k]); b.setAttribute('aria-pressed', String(k === kind)); kinds.append(b); }
+      for (const k of ['Friend', 'Lover', 'Enemy', 'Other']) { const b = btn('dz-kind', ({ Friend: T('Friend', 'เพื่อน'), Lover: T('Lover', 'คนรัก'), Enemy: T('Enemy', 'ศัตรู'), Other: T('Another', 'อื่น ๆ') })[k], () => { kind = k; kinds.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b))); custom.parentElement.hidden = color.parentElement.hidden = k !== 'Other'; }); b.style.setProperty('--glow', KIND[k]); b.setAttribute('aria-pressed', String(k === kind)); kinds.append(b); }
       box.append(kinds);
-      const custom = el('input'); custom.maxLength = 40; custom.placeholder = 'Name for relationship'; field('LABEL', custom).parentElement.hidden = true;
-      const color = el('input'); color.type = 'color'; color.value = '#9a9a9a'; field('COLOR', color).parentElement.hidden = true;
-      const note = el('textarea'); note.maxLength = 3000; note.placeholder = 'Write your thoughts…'; field('THOUGHTS', note);
-      form.onsubmit = async (e) => { e.preventDefault(); const o = findRecord(who.value); if (!o || o.uid === r.uid) { status.textContent = 'Select a prisoner from the list.'; return; }
-        if (st.rels.some(x => x.target === o.uid)) { status.textContent = 'Already linked.'; return; }
-        save.disabled = true; status.textContent = 'Saving…';
+      const custom = el('input'); custom.maxLength = 40; custom.placeholder = T('Name for relationship', 'ชื่อความสัมพันธ์'); field(T('LABEL', 'ชื่อเรียก'), custom).parentElement.hidden = true;
+      const color = el('input'); color.type = 'color'; color.value = '#9a9a9a'; field(T('COLOR', 'สี'), color).parentElement.hidden = true;
+      const note = el('textarea'); note.maxLength = 3000; note.placeholder = T('Write your thoughts…', 'เขียนความรู้สึก…'); field(T('THOUGHTS', 'ความรู้สึก'), note);
+      form.onsubmit = async (e) => { e.preventDefault(); const o = findRecord(who.value); if (!o || o.uid === r.uid) { status.textContent = T('Select a prisoner from the list.', 'เลือกนักโทษจากรายการ'); return; }
+        if (st.rels.some(x => x.target === o.uid)) { status.textContent = T('Already linked.', 'มีความสัมพันธ์นี้อยู่แล้ว'); return; }
+        save.disabled = true; status.textContent = T('Saving…', 'กำลังบันทึก…');
         try { await relRpc('add', o.uid, { kind, label: kind === 'Other' ? val(custom.value) : kind, color: kind === 'Other' ? color.value : KIND[kind] }); if (val(note.value)) await relRpc('note', o.uid, { note: val(note.value) }); dlg.close(); await reloadRels(); }
-        catch (err) { status.textContent = 'Save failed: ' + (err.message || err); } finally { save.disabled = false; } };
+        catch (err) { status.textContent = T('Save failed: ', 'บันทึกไม่สำเร็จ: ') + (err.message || err); } finally { save.disabled = false; } };
     } else if (mode === 'note') {
       const x = st.relSel; if (!x) return;
       box.append(el('p', 'dz-k', (recordOf(x.target)?.alias || '') + ' · ' + labelOf(x)));
-      const note = el('textarea'); note.maxLength = 3000; note.value = x.note || ''; field('THOUGHTS', note);
-      form.onsubmit = async (e) => { e.preventDefault(); save.disabled = true; status.textContent = 'Saving…';
-        try { await relRpc('note', x.target, { note: val(note.value) }); dlg.close(); await reloadRels(); } catch (err) { status.textContent = 'Save failed: ' + (err.message || err); } finally { save.disabled = false; } };
+      const note = el('textarea'); note.maxLength = 3000; note.value = x.note || ''; field(T('THOUGHTS', 'ความรู้สึก'), note);
+      form.onsubmit = async (e) => { e.preventDefault(); save.disabled = true; status.textContent = T('Saving…', 'กำลังบันทึก…');
+        try { await relRpc('note', x.target, { note: val(note.value) }); dlg.close(); await reloadRels(); } catch (err) { status.textContent = T('Save failed: ', 'บันทึกไม่สำเร็จ: ') + (err.message || err); } finally { save.disabled = false; } };
     } else {
       let all = {}; try { all = JSON.parse(localStorage.getItem(ROOM_KEY) || '{}'); } catch {}
       const entry = all[r.uid] || {}; const mates = (entry.roommates || []).slice(0, 3);
       const ul = el('div', 'dz-matelist');
-      const draw = () => { ul.replaceChildren(); mates.forEach((k, i) => { const m = allRecords().find(x => x.uid === k); const row = el('div', 'dz-materow'); row.append(el('span', '', m ? m.id + ' · ' + m.alias : k), btn('dz-ghost', '×', () => { mates.splice(i, 1); draw(); })); ul.append(row); }); if (!mates.length) ul.append(el('p', 'dz-k', 'No roommates yet.')); };
+      const draw = () => { ul.replaceChildren(); mates.forEach((k, i) => { const m = allRecords().find(x => x.uid === k); const row = el('div', 'dz-materow'); row.append(el('span', '', m ? m.id + ' · ' + m.alias : k), btn('dz-ghost', '×', () => { mates.splice(i, 1); draw(); })); ul.append(row); }); if (!mates.length) ul.append(el('p', 'dz-k', T('No roommates yet.', 'ยังไม่มีรูมเมท'))); };
       draw(); box.append(ul);
-      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = 'Prisoner number or name'; field('ADD ROOMMATE (max 3)', who); box.append(list);
-      box.append(btn('dz-ghost', '+ ADD', () => { const o = findRecord(who.value); if (!o || o.uid === r.uid || mates.includes(o.uid)) { status.textContent = 'Select a new prisoner.'; return; } if (mates.length >= 3) { status.textContent = 'Max 3 roommates.'; return; } mates.push(o.uid); who.value = ''; status.textContent = ''; draw(); }));
-      box.append(el('p', 'dz-k', 'Saved on this device only.'));
-      form.onsubmit = (e) => { e.preventDefault(); try { all[r.uid] = { ...entry, roommates: mates }; localStorage.setItem(ROOM_KEY, JSON.stringify(all)); dlg.close(); render(); } catch { status.textContent = 'Browser storage unavailable.'; } };
+      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = T('Prisoner number or name', 'หมายเลขหรือชื่อนักโทษ'); field(T('ADD ROOMMATE (max 3)', 'เพิ่มรูมเมท (สูงสุด 3 คน)'), who); box.append(list);
+      box.append(btn('dz-ghost', T('+ ADD', '+ เพิ่ม'), () => { const o = findRecord(who.value); if (!o || o.uid === r.uid || mates.includes(o.uid)) { status.textContent = T('Select a new prisoner.', 'เลือกนักโทษคนใหม่'); return; } if (mates.length >= 3) { status.textContent = T('Max 3 roommates.', 'รูมเมทได้สูงสุด 3 คน'); return; } mates.push(o.uid); who.value = ''; status.textContent = ''; draw(); }));
+      box.append(el('p', 'dz-k', T('Saved on this device only.', 'บันทึกไว้ในเครื่องนี้เท่านั้น')));
+      form.onsubmit = (e) => { e.preventDefault(); try { all[r.uid] = { ...entry, roommates: mates }; localStorage.setItem(ROOM_KEY, JSON.stringify(all)); dlg.close(); render(); } catch { status.textContent = T('Browser storage unavailable.', 'ไม่สามารถบันทึกในเบราว์เซอร์ได้'); } };
     }
     const foot = el('div', 'dz-edfoot'); foot.append(status, save); form.append(foot);
     dlg.append(form); document.body.append(dlg); dlg.showModal();
@@ -364,10 +365,10 @@
 
   /* ---------- personal archive ---------- */
   function archiveSection(r) {
-    const sec = el('section', 'dz-archive');
+    const sec = el('section', 'dz-archive'); sec.setAttribute('data-no-translate', '');
     const head = el('div', 'dz-archhead');
-    const t = el('div'); t.append(el('p', 'dz-k', 'PERSONAL ARCHIVE · DEEP TRACE'), el('h2', 'dz-archtitle', 'ประวัติส่วนตัว.'));
-    head.append(t, el('p', 'dz-archlead', 'ข้อมูลทั้งหมดถูกขุดค้นโดยหน่วยสืบสวน Custia จากฐานข้อมูลทั่วโลก ตั้งแต่ใบแจ้งเกิดจนถึงวันที่ถูกจับกุม ไม่มีสิ่งใดซ่อนจากเราได้'));
+    const t = el('div'); t.append(el('p', 'dz-k', 'PERSONAL ARCHIVE · DEEP TRACE'), el('h2', 'dz-archtitle', T('PERSONAL FILE.', 'ประวัติส่วนตัว.')));
+    head.append(t, el('p', 'dz-archlead', T('Every record was dug up by Custia investigators from databases around the world — from the birth certificate to the day of arrest. Nothing stays hidden from us.', 'ข้อมูลทั้งหมดถูกขุดค้นโดยหน่วยสืบสวน Custia จากฐานข้อมูลทั่วโลก ตั้งแต่ใบแจ้งเกิดจนถึงวันที่ถูกจับกุม ไม่มีสิ่งใดซ่อนจากเราได้')));
     sec.append(head);
     const cab = el('div', 'dz-cabinet' + (st.doc >= 0 ? ' is-open' : ''));
     if (st.doc >= 0) { const pulled = el('div', 'dz-pulled'); pulled.append(docView(r)); cab.append(pulled); }
@@ -380,13 +381,13 @@
       b.setAttribute('aria-expanded', String(i === st.doc));
       b.setAttribute('aria-label', 'DOC 0' + (i + 1) + ' ' + d.en + ' — ' + (filled ? 'recovered' : 'not found'));
       const tab = el('span', 'dz-filetab', '0' + (i + 1) + ' · ' + d.en); tab.style.left = TAB_LEFT[i];
-      b.append(tab, el('span', 'dz-filestate', filled ? 'RECOVERED' : 'NOT FOUND'));
+      b.append(tab, el('span', 'dz-filestate', filled ? T('RECOVERED', 'พบข้อมูล') : T('NOT FOUND', 'ไม่พบข้อมูล')));
       b.onclick = () => openDoc(i);
       stack.append(b);
     });
     const front = el('div', 'dz-front');
     const handle = el('span', 'dz-handle3'); handle.append(el('i'), el('i'), el('i'));
-    front.append(handle, el('span', 'dz-k', 'CASE ' + (r.id || '—') + ' · 06 FILES'), el('span', 'dz-hint', st.doc >= 0 ? 'กดแฟ้มอื่นเพื่อสลับเอกสาร' : 'กดแฟ้มเพื่อหยิบเอกสารขึ้นมาอ่าน'));
+    front.append(handle, el('span', 'dz-k', 'CASE ' + (r.id || '—') + ' · 06 FILES'), el('span', 'dz-hint', st.doc >= 0 ? T('Tap another folder to switch documents', 'กดแฟ้มอื่นเพื่อสลับเอกสาร') : T('Tap a folder to pull out the document', 'กดแฟ้มเพื่อหยิบเอกสารขึ้นมาอ่าน')));
     cab.append(stack, front);
     sec.append(cab);
     return sec;
@@ -415,20 +416,20 @@
     const bar = el('div', 'dz-docbar'); bar.append(el('span', '', 'DOC 0' + (st.doc + 1) + ' / 06'), el('span', '', 'CUSTIA DEEP TRACE · LV.3'));
     art.append(bar);
     const pad = el('div', 'dz-docpad');
-    const titles = el('div', 'dz-doctitles'); titles.append(el('p', 'dz-docen', d.en), el('p', 'dz-docth', d.th));
-    pad.append(titles, el('p', 'dz-source', 'SOURCE: ' + (val(a.source) || d.source)));
+    const titles = el('div', 'dz-doctitles'); titles.append(el('p', 'dz-docen', d.en), el('p', 'dz-docth', T(d.sub, d.th)));
+    pad.append(titles, el('p', 'dz-source', T('SOURCE: ', 'แหล่งข้อมูล: ') + (val(a.source) || d.source)));
     if (filled || d.key === 'birth') {
       const g = el('div', 'dz-fields');
       const cell = (k, v, redact) => { const c = el('div'); c.append(el('p', 'dz-k', k)); const p = el('p', 'dz-v'); if (redact) p.append(el('span', 'dz-redact')); else p.textContent = v || '—'; c.append(p); g.append(c); };
-      if (d.key === 'birth') { if (isOwn() && st.real) cell('FULL NAME', st.real); else cell('FULL NAME', '', true); }
-      for (const [k, en] of d.f) cell(en, val(a[k]));
+      if (d.key === 'birth') { if (isOwn() && st.real) cell(T('FULL NAME', 'ชื่อ-นามสกุล'), st.real); else cell(T('FULL NAME', 'ชื่อ-นามสกุล'), '', true); }
+      for (const [k, en, th] of d.f) cell(T(en, th), val(a[k]));
       pad.append(g);
-      if (val(a.notes)) pad.append(el('p', 'dz-k dz-mt', 'INVESTIGATOR NOTES'), el('p', 'dz-para', val(a.notes)));
+      if (val(a.notes)) pad.append(el('p', 'dz-k dz-mt', T('INVESTIGATOR NOTES', 'บันทึกผู้สืบสวน')), el('p', 'dz-para', val(a.notes)));
       if (filled) pad.append(el('span', 'dz-docstamp', d.stamp));
     }
-    if (!filled) { const e = el('div', 'dz-notfound'); e.append(el('strong', '', 'FILE NOT RECOVERED'), el('p', '', isOwn() ? 'ยังไม่มีข้อมูล — กด EDIT FILE เพื่อเพิ่ม' : 'ยังไม่พบข้อมูลในส่วนนี้')); pad.append(e); }
+    if (!filled) { const e = el('div', 'dz-notfound'); e.append(el('strong', '', 'FILE NOT RECOVERED'), el('p', '', isOwn() ? T('No data yet — use EDIT FILE to add it.', 'ยังไม่มีข้อมูล — กด แก้ไขแฟ้มประวัติ เพื่อเพิ่ม') : T('No data found for this section.', 'ยังไม่พบข้อมูลในส่วนนี้'))); pad.append(e); }
     const nav = el('div', 'dz-docnav');
-    nav.append(btn('dz-ghost', '← PREV', () => openDoc((st.doc + 5) % 6)), btn('dz-ghost', '↓ RETURN', () => openDoc(st.doc)), btn('dz-solid', 'NEXT →', () => openDoc((st.doc + 1) % 6)));
+    nav.append(btn('dz-ghost', T('← PREV', '← ก่อนหน้า'), () => openDoc((st.doc + 5) % 6)), btn('dz-ghost', T('↓ RETURN', '↓ เก็บเข้าลิ้นชัก'), () => openDoc(st.doc)), btn('dz-solid', T('NEXT →', 'ถัดไป →'), () => openDoc((st.doc + 1) % 6)));
     pad.append(nav); art.append(pad);
     return art;
   }
@@ -438,44 +439,44 @@
   function openEditor() {
     const r = r0(); if (!r || !isOwn()) return;
     dlg?.remove();
-    dlg = el('dialog', 'dz-editor');
+    dlg = el('dialog', 'dz-editor'); dlg.setAttribute('data-no-translate', '');
     const form = el('form'); form.method = 'dialog';
-    const bar = el('div', 'dz-edbar'); bar.append(el('h2', '', 'EDIT PRISONER FILE — ' + (r.alias || '')), btn('dz-ghost', '×', () => dlg.close()));
+    const bar = el('div', 'dz-edbar'); bar.append(el('h2', '', T('EDIT PRISONER FILE', 'แก้ไขแฟ้มประวัติ') + ' · ' + (r.alias || '')), btn('dz-ghost', '×', () => dlg.close()));
     form.append(bar);
     const field = (parent, name, label, value, multi, max = 300) => { const l = el('label', 'dz-field'); l.append(el('span', '', label)); const i = el(multi ? 'textarea' : 'input'); i.name = name; i.maxLength = max; i.value = value || ''; l.append(i); parent.append(l); return i; };
     const sec = (title) => { const s = el('fieldset', 'dz-edsec'); s.append(el('legend', '', title)); form.append(s); return s; };
     // theme
-    const ts = sec('THEME SONG (MP3 · max 10 MB) — เล่นเฉพาะหน้าเอกสารนี้');
-    if (st.file?.theme_path) ts.append(el('p', 'dz-k', 'Current: ' + (st.file.theme_title || st.file.theme_path.split('/').pop())));
-    const fl = el('label', 'dz-field'); fl.append(el('span', '', 'Upload .mp3')); const fi = el('input'); fi.type = 'file'; fi.accept = 'audio/mpeg,.mp3'; fi.name = 'theme'; fl.append(fi); ts.append(fl);
-    field(ts, 'theme_title', 'Song title', st.file?.theme_title, false, 80);
-    const rmL = el('label', 'dz-check'); const rm = el('input'); rm.type = 'checkbox'; rm.name = 'theme_remove'; rmL.append(rm, document.createTextNode(' Remove current song')); ts.append(rmL);
+    const ts = sec(T('THEME SONG · MP3 up to 10 MB · plays only on this file', 'เพลงประจำตัว · MP3 ไม่เกิน 10 MB · เล่นเฉพาะหน้าเอกสารนี้'));
+    if (st.file?.theme_path) ts.append(el('p', 'dz-k', T('Current: ', 'เพลงปัจจุบัน: ') + (st.file.theme_title || st.file.theme_path.split('/').pop())));
+    const fl = el('label', 'dz-field'); fl.append(el('span', '', T('Upload .mp3', 'อัปโหลด .mp3'))); const fi = el('input'); fi.type = 'file'; fi.accept = 'audio/mpeg,.mp3'; fi.name = 'theme'; fl.append(fi); ts.append(fl);
+    field(ts, 'theme_title', T('Song title', 'ชื่อเพลง'), st.file?.theme_title, false, 80);
+    const rmL = el('label', 'dz-check'); const rm = el('input'); rm.type = 'checkbox'; rm.name = 'theme_remove'; rmL.append(rm, document.createTextNode(T(' Remove current song', ' ลบเพลงปัจจุบัน'))); ts.append(rmL);
     // criminal
-    const cs = sec('CRIMINAL RECORDS — ประวัติก่อนเข้าคุก');
+    const cs = sec(T('CRIMINAL RECORDS · before imprisonment', 'ประวัติอาชญากรรม · ก่อนเข้าเรือนจำ'));
     const cases = criminal().cases || [];
     for (let i = 0; i < 5; i++) {
       const g = el('div', 'dz-edrow'); const x = cases[i] || {};
-      field(g, `case${i}_date`, 'Date', x.date, false, 60); field(g, `case${i}_charge`, 'Charge / ข้อหา', x.charge, false, 200); field(g, `case${i}_verdict`, 'Verdict', x.verdict, false, 60);
+      field(g, `case${i}_date`, T('Date', 'วันที่'), x.date, false, 60); field(g, `case${i}_charge`, T('Charge', 'ข้อหา'), x.charge, false, 200); field(g, `case${i}_verdict`, T('Verdict', 'คำตัดสิน'), x.verdict, false, 60);
       cs.append(g);
     }
-    field(cs, 'sentence', 'Sentence / โทษที่ได้รับ', criminal().sentence, true, 1000);
+    field(cs, 'sentence', T('Sentence', 'บทลงโทษ'), criminal().sentence, true, 1000);
     // docs
     DOCS.forEach((d, i) => {
-      const s = sec('DOC 0' + (i + 1) + ' · ' + d.en + ' — ' + d.th);
+      const s = sec('DOC 0' + (i + 1) + ' · ' + T(d.en, d.th));
       const a = archive()[d.key] || {};
       const g = el('div', 'dz-edgrid');
-      for (const [k, en, th] of d.f) field(g, `${d.key}.${k}`, en + ' / ' + th, a[k], false, 300);
-      field(g, `${d.key}.source`, 'SOURCE (optional)', a.source, false, 120);
-      s.append(g); field(s, `${d.key}.notes`, 'Notes / รายละเอียด', a.notes, true, d.key === 'arrest' ? 6000 : 3000);
-      if (d.key === 'birth') s.append(el('p', 'dz-k', 'FULL NAME uses your private real name — only you can see it.'));
+      for (const [k, en, th] of d.f) field(g, `${d.key}.${k}`, T(en, th), a[k], false, 300);
+      field(g, `${d.key}.source`, T('Source (optional)', 'แหล่งข้อมูล (ไม่บังคับ)'), a.source, false, 120);
+      s.append(g); field(s, `${d.key}.notes`, T('Notes', 'รายละเอียด'), a.notes, true, d.key === 'arrest' ? 6000 : 3000);
+      if (d.key === 'birth') s.append(el('p', 'dz-k', T('Full name uses your private real name — only you can see it.', 'ชื่อ-นามสกุลใช้ชื่อจริงของคุณ ซึ่งเห็นได้เฉพาะคุณเท่านั้น')));
     });
     const status = el('p', 'dz-edstatus'); status.setAttribute('role', 'status');
-    const save = el('button', 'dz-solid', 'SAVE FILE'); save.type = 'submit';
+    const save = el('button', 'dz-solid', T('SAVE FILE', 'บันทึกแฟ้ม')); save.type = 'submit';
     const foot = el('div', 'dz-edfoot'); foot.append(status, save); form.append(foot);
     form.onsubmit = async (e) => {
-      e.preventDefault(); save.disabled = true; status.textContent = 'Saving…';
-      try { await saveEditor(new FormData(form), r); status.textContent = 'Saved.'; dlg.close(); await load(r); }
-      catch (err) { status.textContent = 'Save failed: ' + (err.message || err); }
+      e.preventDefault(); save.disabled = true; status.textContent = T('Saving…', 'กำลังบันทึก…');
+      try { await saveEditor(new FormData(form), r); status.textContent = T('Saved.', 'บันทึกแล้ว'); dlg.close(); await load(r); }
+      catch (err) { status.textContent = T('Save failed: ', 'บันทึกไม่สำเร็จ: ') + (err.message || err); }
       finally { save.disabled = false; }
     };
     dlg.append(form); document.body.append(dlg); dlg.showModal();
@@ -507,6 +508,46 @@
     if (q.error) throw q.error;
     if (!q.data?.length) throw Error('Not authorized to edit this file');
     if (old && old !== path) await d.storage.from('custia-themes').remove([old]).catch(() => {});
+  }
+
+  /* ---------- character editor popup: language + concept ---------- */
+  const ceDlg = document.getElementById('online-create-dialog'), ceForm = document.getElementById('directory-create-form');
+  function relabelEditor() {
+    if (!ceForm) return;
+    ceForm.setAttribute('data-no-translate', '');
+    ceForm.querySelectorAll('input,textarea').forEach(n => { if (n.dataset.dzPh) return; n.dataset.dzPh = '1'; Object.defineProperty(n, 'placeholder', { configurable: true, get() { return this.getAttribute('placeholder') || ''; }, set() {} }); }); // site translator must not override our bilingual placeholders
+    const setPh = (n, v) => n && n.setAttribute('placeholder', v);
+    ceDlg.classList.add('dz-intake');
+    const setText = (node, text) => { if (!node) return; const t = [...node.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = text; else node.prepend(document.createTextNode(text)); };
+    const labelOf = name => ceForm.elements[name]?.closest?.('label');
+    const L = { registry_type: ['Registry', 'ทะเบียน'], illustration: ['Character illustration (5 MB)', 'ภาพประกอบตัวละคร (5 MB)'], rp_description: ['Roleplay description', 'รายละเอียดการโรลเพลย์'], real_name: ['Real name', 'ชื่อจริง'], alias: ['Alias', 'นามแฝง'], number: ['Prisoner number', 'หมายเลขนักโทษ'], age: ['Age', 'อายุ'], height: ['Height', 'ส่วนสูง'], weight: ['Weight', 'น้ำหนัก'], quote: ['Character quote', 'คำโปรย'], zone: ['Zone', 'โซน'], bio: ['Background', 'ภูมิหลัง'] };
+    for (const [n, [en, th]] of Object.entries(L)) setText(labelOf(n), T(en, th));
+    if (ceForm.elements.registry_type && ceForm.elements.registry_type.value !== 'prisoner') setText(labelOf('number'), T('Personnel number', 'หมายเลขบุคลากร'));
+    for (let i = 1; i <= 4; i++) { setText(labelOf('skilltitle' + i), T('SKILL 0' + i, 'ทักษะ 0' + i)); const a = ceForm.elements['skilltitle' + i], b = ceForm.elements['skill' + i]; setPh(a, T('Skill name', 'ชื่อความสามารถ')); setPh(b, T('Skill details', 'รายละเอียดความสามารถ')); }
+    setText(labelOf('remove_illustration'), T(' Remove illustration', ' ลบภาพประกอบ'));
+    const ph = { real_name: ['Enter real name', 'กรอกชื่อจริง'], alias: ['Enter alias', 'กรอกนามแฝง'], age: ['years', 'ปี'], height: ['cm', 'ซม.'], weight: ['kg', 'กก.'], quote: ['Write something about your character…', 'เขียนคำโปรยของตัวละคร…'] };
+    for (const [n, [en, th]] of Object.entries(ph)) setPh(ceForm.elements[n], T(en, th));
+    const smalls = { '01': ['01 / PORTRAIT', '01 / รูปโปรไฟล์'], '02': ['02 / FULL BODY', '02 / รูปเต็มตัว'], 'CHARACTER PREVIEW': ['CHARACTER PREVIEW', 'ตัวอย่างตัวละคร'], '03': ['03 / PERSONAL INFORMATION', '03 / ข้อมูลส่วนตัว'], '04': ['04 / SKILLS', '04 / ทักษะ'], '05': ['05 / CONTACT (OOC)', '05 / ช่องทางติดต่อ (OOC)'], lock: ['🔒 Only the character owner can see this', '🔒 มองเห็นได้เฉพาะเจ้าของตัวละคร'], fixed: ['Cannot be changed after creation', 'ไม่สามารถเปลี่ยนได้หลังสร้างตัวละคร'], multi: ['You can pick more than one', 'เลือกได้หลายรายการ'] };
+    ceForm.querySelectorAll('small').forEach(sm => {
+      if (!sm.dataset.dzKey) { const t = sm.textContent; sm.dataset.dzKey = /^01/.test(t) ? '01' : /^02/.test(t) ? '02' : /^03/.test(t) ? '03' : /^04/.test(t) ? '04' : /^05/.test(t) ? '05' : /PREVIEW|ตัวอย่าง/.test(t) ? 'CHARACTER PREVIEW' : /🔒/.test(t) ? 'lock' : /เปลี่ยน|changed/.test(t) ? 'fixed' : /หลาย|more than/.test(t) ? 'multi' : ''; }
+      const m = smalls[sm.dataset.dzKey]; if (m) sm.textContent = T(m[0], m[1]);
+    });
+    ceForm.querySelectorAll('.ce-upload').forEach((u, i) => setText(u, i === 0 ? T('↑ Upload portrait', '↑ อัปโหลดรูปโปรไฟล์') : T('↑ Upload full body', '↑ อัปโหลดรูปเต็มตัว')));
+    setText(ceForm.querySelector('.ce-gender legend'), T('Gender', 'เพศ'));
+    setText(ceForm.querySelector('.ce-rp legend'), T('Roleplay style', 'แนวทางการเล่น'));
+    ceForm.querySelectorAll('.ce-gender label').forEach(l => { const v = l.querySelector('input')?.value; setText(l, ({ Male: T('Male', 'ชาย'), Female: T('Female', 'หญิง'), Unspecified: T('Unspecified', 'ไม่ระบุ') })[v] || ''); });
+    const save = document.getElementById('directory-save'); if (save) save.textContent = T('SAVE CHARACTER', 'บันทึกตัวละคร');
+    const title = document.getElementById('directory-editor-title');
+    if (title) { const edit = /EDIT|แก้ไข/.test(title.textContent); title.textContent = edit ? T('EDIT CHARACTER.', 'แก้ไขตัวละคร.') : T('CREATE CHARACTER.', 'สร้างตัวละคร.'); }
+    let stamp = ceForm.querySelector('.dz-intakestamp'); if (!stamp) { stamp = el('span', 'dz-intakestamp'); ceForm.querySelector('.ce-right')?.prepend(stamp); }
+    stamp.textContent = T('CUSTIA · INTAKE FORM C-01', 'CUSTIA · แบบฟอร์มรับตัว C-01');
+  }
+  if (ceDlg) {
+    relabelEditor();
+    new MutationObserver(() => { if (ceDlg.open) { relabelEditor(); setTimeout(relabelEditor, 80); } }).observe(ceDlg, { attributes: true, attributeFilter: ['open'] });
+    const title = document.getElementById('directory-editor-title');
+    if (title) new MutationObserver(() => { const want = /EDIT|แก้ไข/.test(title.textContent) ? T('EDIT CHARACTER.', 'แก้ไขตัวละคร.') : T('CREATE CHARACTER.', 'สร้างตัวละคร.'); if (title.textContent !== want) title.textContent = want; }).observe(title, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(() => { relabelEditor(); setTimeout(relabelEditor, 80); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   /* ---------- hook into profile ---------- */

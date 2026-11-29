@@ -214,3 +214,119 @@ body.dz-on #records .i93tabs,body.dz-on #records .hist,body.dz-on #records .inte
 .dz-root .dz-redbtn.dz-redline{background:transparent;border:1.5px solid #d10a43;color:#ffd6e0}
 .dz-relnote .dz-ghost{margin-top:14px}
 .dz-pulled .dz-docstamp{bottom:190px;right:28px}
+
+/* ---------- Stage 13.4: actions row + intake form ---------- */
+.dz-actions .profileactions080{gap:10px}
+.dz-actions .profileactions080 :is(button,a){all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid!important;place-items:center;min-height:44px;padding:0 18px;border:1.5px solid #8a8580;color:#ececec;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;transition:border-color .2s,color .2s,background .2s}
+.dz-actions .profileactions080 :is(button,a):hover{border-color:#ececec}
+.dz-actions .profileactions080 .mail-contact948{border-color:#e4003b!important;color:#ff5c84!important}
+.dz-actions .profileactions080 .mail-contact948:hover{background:#e4003b;color:#fff!important}
+.dz-actions .profileactions080 :is(.online-edit,.dz-editfile){background:#f2f1ed;color:#151515;border-color:#f2f1ed}
+.dz-actions .profileactions080 :is(.online-edit,.dz-editfile):hover{background:#fff}
+.dz-actions .profileactions080 .online-delete{border-color:#5a2030;color:#c77b8c}
+.dz-actions .profileactions080 .online-delete:hover{border-color:#e4003b;color:#ff5c84}
+
+#online-create-dialog.dz-intake{background:rgba(12,10,10,.92)!important;color:#141414!important;overflow:auto!important}
+#online-create-dialog.dz-intake .ce-form{height:auto;min-height:100%;max-width:1080px!important;margin:0 auto!important;padding:clamp(10px,3vw,36px) clamp(8px,2.5vw,28px)!important;font:15px/1.55 'IBM Plex Sans Thai','IBM Plex Mono',sans-serif}
+#online-create-dialog.dz-intake .ce-bar{position:sticky;top:0;z-index:3;background:#151515!important;color:#f2f1ed!important;min-height:56px;padding:10px 18px;border-bottom:3px solid #e4003b}
+#online-create-dialog.dz-intake .ce-bar h2{font:400 clamp(22px,4vw,32px)/1 'Anton',Impact,sans-serif!important;letter-spacing:.02em!important}
+#online-create-dialog.dz-intake .ce-bar button{color:#f2f1ed!important;font-family:'IBM Plex Mono',monospace}
+#online-create-dialog.dz-intake .ce-layout{display:grid;grid-template-columns:minmax(0,32%) minmax(0,68%);background:#f2f1ed;box-shadow:0 30px 70px rgba(0,0,0,.6);flex:none}
+#online-create-dialog.dz-intake :is(.ce-left,.ce-right){overflow:visible;padding:clamp(18px,3vw,34px)}
+#online-create-dialog.dz-intake .ce-left{background:#aaa49c;border-right:0;gap:14px}
+#online-create-dialog.dz-intake .ce-form small{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.2em!important;color:#555;text-transform:uppercase}
+#online-create-dialog.dz-intake :is(.ce-left,.ce-right)>small[data-dz-key="01"],#online-create-dialog.dz-intake :is(.ce-left,.ce-right)>small[data-dz-key="02"],#online-create-dialog.dz-intake :is(.ce-left,.ce-right)>small[data-dz-key="03"],#online-create-dialog.dz-intake :is(.ce-left,.ce-right)>small[data-dz-key="04"],#online-create-dialog.dz-intake :is(.ce-left,.ce-right)>small[data-dz-key="05"]{background:#151515;color:#f2f1ed;padding:9px 12px;margin:10px 0 4px}
+#online-create-dialog.dz-intake .ce-portrait{border-radius:0;background:#fff;border:0;padding:10px 10px 34px;width:min(100%,220px);aspect-ratio:3/4.3;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(-3deg)}
+#online-create-dialog.dz-intake .ce-portrait img{inset:10px 10px 34px;width:calc(100% - 20px);height:calc(100% - 44px)}
+#online-create-dialog.dz-intake .ce-body{border-radius:0;border:2px dashed #555;background:#f2f1ed}
+#online-create-dialog.dz-intake .ce-upload{border:1.5px solid #151515!important;border-radius:0!important;background:#f2f1ed!important;color:#151515!important;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em!important;padding:12px!important}
+#online-create-dialog.dz-intake .ce-right{position:relative}
+#online-create-dialog.dz-intake .dz-intakestamp{display:inline-block;margin-bottom:14px;font:400 18px 'Anton',Impact,sans-serif;letter-spacing:.06em!important;color:#e4003b;border:3px solid #e4003b;padding:3px 12px;transform:rotate(-2deg)}
+#online-create-dialog.dz-intake label{color:#555;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em!important;text-transform:uppercase}
+#online-create-dialog.dz-intake :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:transparent!important;border:0!important;border-bottom:1.5px dashed #9a9a9a!important;border-radius:0!important;box-shadow:none!important;color:#141414!important;font:15px 'IBM Plex Sans Thai',sans-serif!important;letter-spacing:normal!important;text-transform:none;padding:9px 2px!important}
+#online-create-dialog.dz-intake textarea{border:1.5px solid #c9c9c9!important;padding:10px!important;background:#faf9f6!important}
+#online-create-dialog.dz-intake :is(input,select,textarea):focus{outline:0!important;border-color:#e4003b!important}
+#online-create-dialog.dz-intake input[type=file]{font:12px 'IBM Plex Mono',monospace;color:#555}
+#online-create-dialog.dz-intake fieldset{border:1.5px solid #151515!important;border-radius:0!important;padding:12px 14px!important;margin:14px 0!important}
+#online-create-dialog.dz-intake legend{background:#151515;color:#f2f1ed;padding:4px 10px!important;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em!important;text-transform:uppercase}
+#online-create-dialog.dz-intake .ce-rp label span{border:1.5px solid #151515!important;border-radius:0!important;background:#f2f1ed!important;color:#151515!important}
+#online-create-dialog.dz-intake .ce-rp input:checked+span{background:#e4003b!important;border-color:#e4003b!important;color:#fff!important}
+#online-create-dialog.dz-intake hr{border:0;border-top:1.5px dashed #b5b5b5;margin:18px 0}
+#online-create-dialog.dz-intake .ce-skill{border-left:3px solid #e4003b;padding-left:12px;margin:12px 0}
+#online-create-dialog.dz-intake .ce-contact span{border-radius:0!important}
+#online-create-dialog.dz-intake .ce-save{background:#e4003b!important;color:#fff!important;border:0!important;border-radius:0!important;font:400 22px 'Anton',Impact,sans-serif!important;letter-spacing:.08em!important;padding:16px!important;width:100%;margin-top:18px;cursor:pointer}
+#online-create-dialog.dz-intake .ce-save:hover{background:#ff1a55!important}
+@media(max-width:760px){#online-create-dialog.dz-intake .ce-layout{grid-template-columns:1fr}}
+/* smaller cassette */
+.dz-root .dz-tapebtn{width:min(42%,190px);padding:6.5%;left:2%;bottom:14px;border-radius:8px}
+.dz-tape-title{font-size:8.5px;padding:3px 5px}
+.dz-reel{width:24px;height:24px}
+.dz-tape-state{font-size:8.5px}
+
+/* Thai mode: keep file typography (overrides restoration0917 html[lang=th] body *) */
+html[lang=th] body .dz-root{font-family:var(--mono)!important}
+html[lang=th] body .dz-root button{font-family:inherit!important}
+html[lang=th] body .dz-root .dz-tab{font:500 12px var(--mono)!important;letter-spacing:.2em!important}
+html[lang=th] body .dz-root .dz-edit{font:11px var(--mono)!important;letter-spacing:.2em!important}
+html[lang=th] body .dz-foldertab{letter-spacing:.14em!important}
+html[lang=th] body .dz-bodycap,html[lang=th] body .dz-bodyph{letter-spacing:.3em!important}
+html[lang=th] body .dz-polaroid figcaption{letter-spacing:.2em!important}
+html[lang=th] body .dz-tape-title{font:600 10px var(--mono)!important;letter-spacing:.1em!important}
+html[lang=th] body .dz-tape-state{font:600 10px var(--mono)!important;letter-spacing:.14em!important}
+html[lang=th] body .dz-root .dz-addtape{font:600 11px var(--mono)!important;letter-spacing:.16em!important}
+html[lang=th] body .dz-name{font:400 clamp(52px,7vw,76px)/.9 var(--cond)!important}
+html[lang=th] body .dz-sub{letter-spacing:.34em!important}
+html[lang=th] body .dz-zone{font-family:'Permanent Marker',cursive!important}
+html[lang=th] body .dz-no{font:400 clamp(40px,5.6vw,56px)/1 var(--cond)!important}
+html[lang=th] body .dz-class{letter-spacing:.2em!important}
+html[lang=th] body .dz-bar{font:500 12px var(--mono)!important;letter-spacing:.3em!important}
+html[lang=th] body .dz-root .dz-subtabs button{font:500 12px var(--mono)!important;letter-spacing:.18em!important}
+html[lang=th] body .dz-card strong{font:600 16px var(--thai)!important}
+html[lang=th] body .dz-card p{font:14px/1.6 var(--thai)!important}
+html[lang=th] body .dz-warden{font:italic 44px 'Instrument Serif',Georgia,serif!important}
+html[lang=th] body .dz-stamp{font:400 30px var(--cond)!important;letter-spacing:.05em!important}
+html[lang=th] body .dz-note{letter-spacing:.12em!important}
+html[lang=th] body .dz-empty{font:15px var(--thai)!important}
+html[lang=th] body .dz-table th{letter-spacing:.14em!important}
+html[lang=th] body .dz-table td{font-family:var(--thai)!important}
+html[lang=th] body .dz-para{font:15px/1.75 var(--thai)!important}
+html[lang=th] body .dz-root .dz-link{font:500 12px var(--mono)!important;letter-spacing:.16em!important}
+html[lang=th] body .dz-root .dz-replay{font:500 11px var(--mono)!important;letter-spacing:.18em!important}
+html[lang=th] body .dz-relempty{font:15px var(--thai)!important}
+html[lang=th] body .dz-pno{font:20px 'Instrument Serif',Georgia,serif!important}
+html[lang=th] body .dz-pkind{font:500 12px var(--mono)!important;letter-spacing:.12em!important}
+html[lang=th] body .dz-link2{letter-spacing:.2em!important}
+html[lang=th] body .dz-notehead b{font:400 28px var(--cond)!important}
+html[lang=th] body .dz-notehead span{letter-spacing:.16em!important}
+html[lang=th] body .dz-k{letter-spacing:.22em!important}
+html[lang=th] body .dz-root .dz-memlink{letter-spacing:.16em!important}
+html[lang=th] body .dz-root .dz-redbtn{font:600 15px var(--thai)!important}
+html[lang=th] body .dz-archtitle{font:400 clamp(40px,7vw,72px)/.95 var(--cond)!important}
+html[lang=th] body .dz-archlead{font:14px/1.7 var(--thai)!important}
+html[lang=th] body .dz-root .dz-folderrow{font:500 12px var(--mono)!important;letter-spacing:.16em!important}
+html[lang=th] body .dz-ftab{letter-spacing:.16em!important}
+html[lang=th] body .dz-docbar{letter-spacing:.24em!important}
+html[lang=th] body .dz-docen{font:400 clamp(26px,4vw,38px)/1.05 var(--cond)!important;letter-spacing:.02em!important}
+html[lang=th] body .dz-docth{font:600 18px var(--thai)!important}
+html[lang=th] body .dz-source{letter-spacing:.16em!important}
+html[lang=th] body .dz-v{font:15px/1.5 var(--thai)!important}
+html[lang=th] body .dz-docstamp{font:400 30px var(--cond)!important;letter-spacing:.06em!important}
+html[lang=th] body .dz-notfound strong{font:400 34px var(--cond)!important}
+html[lang=th] body .dz-notfound p{font:15px var(--thai)!important}
+html[lang=th] body .dz-root .dz-ghost,html[lang=th] body .dz-editor .dz-ghost{font:500 12px var(--mono)!important;letter-spacing:.16em!important}
+html[lang=th] body .dz-root .dz-solid,html[lang=th] body .dz-editor .dz-solid{font:500 12px var(--mono)!important;letter-spacing:.16em!important}
+html[lang=th] body .dz-editor{font-family:'IBM Plex Mono',monospace!important}
+html[lang=th] body .dz-edbar h2{font:500 13px 'IBM Plex Mono',monospace!important;letter-spacing:.2em!important}
+html[lang=th] body .dz-edsec legend{letter-spacing:.2em!important}
+html[lang=th] body .dz-field{letter-spacing:.14em!important}
+html[lang=th] body .dz-field :is(input,textarea){font:14px 'IBM Plex Sans Thai',sans-serif!important}
+@media(max-width:600px){html[lang=th] body .dz-root .dz-tab{letter-spacing:.08em!important}}
+html[lang=th] body .dz-filetab{font:500 11px var(--mono)!important;letter-spacing:.14em!important}
+html[lang=th] body .dz-filestate{font:500 10px var(--mono)!important;letter-spacing:.18em!important}
+html[lang=th] body .dz-hint{font:12px var(--thai)!important}
+@media(max-width:600px){html[lang=th] body .dz-filetab{letter-spacing:.08em!important}}
+html[lang=th] body .dz-editor .dz-kind{font:13px 'IBM Plex Mono',monospace!important}
+html[lang=th] body .dz-actions .profileactions080 :is(button,a){font:500 12px 'IBM Plex Mono',monospace!important;letter-spacing:.16em!important}
+@media(max-width:600px){html[lang=th] body .dz-filetab{font-size:9.5px!important}html[lang=th] body .dz-root .dz-tab{font-size:11px!important}}
+html[lang=th] body :is(.dz-root .dz-tab,.dz-sub,.dz-bar,.dz-root .dz-subtabs button,.dz-k,.dz-filestate,.dz-tape-state,.dz-note,.dz-table th,.dz-source,.dz-hint,.dz-root .dz-link,.dz-root .dz-ghost,.dz-root .dz-solid,.dz-actions .profileactions080 button,.dz-actions .profileactions080 a,.dz-root .dz-addtape,.dz-root .dz-replay,.dz-redbtn,.dz-edsec legend,.dz-field,.dz-edbar h2){letter-spacing:.02em!important}
+html[lang=th] #online-create-dialog.dz-intake :is(label,small,legend,.ce-upload,.dz-intakestamp){letter-spacing:.02em!important}

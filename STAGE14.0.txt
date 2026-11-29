@@ -1,0 +1,16 @@
+CUSTIA STAGE 14.0
+PRISONER FILE — archive drawer (database.html, dossier13.js/css)
+- Taller, more real filing drawer: side walls, upright folders with labels, deep front panel with case card + handle.
+- No fade: documents rise out of the drawer with a bounce and sink back in (paper motion only).
+- Close button is a red ✕ at the top-right of the document.
+- Two ways to open, switchable above the drawer ("OPEN BY: TAP / DRAG UP", remembered per browser):
+    TAP     : tap a folder -> document pops up.
+    DRAG UP : drag a folder up with mouse or finger; release past ~20% to open, otherwise it drops back.
+              Drag the document's black top bar down to put it back.
+HOME — tablet-only layout (index.html, tablet14.js/css, tab14-*.jpg)
+- Shown only on touch tablets 700–1400 px wide (iPad / Android tablets), landscape and portrait.
+  Phones and desktops keep the current home page.
+- Header, red menu (Mail / Leaderboard / Database / Mission / Announcements), side index, PRISONERS OF CUSTIA,
+  3-page photo collage (PG 01/03, arrows, auto every 8 s), notice strip -> Announcements, red feet photo.
+- TEXTURE button in the header turns the ink / grunge textures on or off (remembered per browser).
+- Language follows EN / TH.

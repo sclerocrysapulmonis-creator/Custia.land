@@ -1,0 +1,10 @@
+CUSTIA STAGE 13.4
+- Cassette tape on the prisoner file is smaller.
+- Edit buttons moved into the action row next to Contact Owner: [> CONTACT_OWNER] [EDIT CHARACTER] [EDIT FILE] [DELETE].
+  The old EDIT FILE button at the top of the file was removed. Buttons restyled to match the file.
+- Character edit popup restyled as a Custia intake form (paper sheet, black section bars, polaroid portrait,
+  dashed lines, red SAVE). Same fields and saving as before.
+- Language: every label follows the EN / TH switch instead of mixed "English — ไทย" text
+  (prisoner file, criminal records, relationships, archive, file editor, character edit popup).
+  Thai mode keeps the file's typography.
+Files: database.html, dossier13.js, dossier13.css (plus ink-shape.png, database13.css/js from 13.3).
