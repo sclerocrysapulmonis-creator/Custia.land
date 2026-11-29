@@ -8,7 +8,10 @@
   if (!rec || !document.body.classList.contains('db13')) return;
   const SB = 'https://mtupbtlqbjtladkogjrq.supabase.co/storage/v1/object/public/';
   const INK = 'ink-shape.png';
-  const KIND = { Friend: '#4fb7e0', Lover: '#e0608a', Enemy: '#ff1446', Another: '#9a9a9a' };
+  const KIND = { Friend: '#4fb7e0', Lover: '#e0608a', Enemy: '#ff1446', Other: '#9a9a9a' };
+  const kindOf = x => (KIND[x.kind] ? x.kind : 'Other');
+  const colorOf = x => (kindOf(x) === 'Other' && x.color ? x.color : KIND[kindOf(x)]);
+  const labelOf = x => (kindOf(x) === 'Other' ? (val(x.label) || 'Another') : kindOf(x));
   const DOCS = [
     { key: 'birth', en: 'BIRTH RECORD', th: 'จุดแรกเริ่ม — ใบแจ้งเกิด', source: 'CIVIL REGISTRY', stamp: 'VERIFIED',
       f: [['dob', 'DATE OF BIRTH', 'วันเกิด'], ['place', 'PLACE OF BIRTH', 'สถานที่เกิด'], ['father', 'FATHER', 'บิดา'], ['mother', 'MOTHER', 'มารดา'], ['siblings', 'SIBLINGS', 'พี่น้อง'], ['family', 'FAMILY STATUS', 'สถานะครอบครัว']] },
@@ -34,7 +37,7 @@
   const BODY = '<circle cx="22" cy="11" r="10"/><path d="M8 26h28l6 30H32v40H25V62h-6v34h-7V56H2z"/>';
 
   /* ---------- state ---------- */
-  const st = { uid: null, row: null, file: null, rels: [], real: null, view: 'file', sub: 'skills', doc: 0, user: null, seq: 0 };
+  const st = { uid: null, row: null, file: null, rels: [], real: null, view: 'file', sub: 'skills', doc: -1, user: null, seq: 0 };
   const audio = new Audio(); audio.preload = 'none'; audio.loop = true;
   let audioUrl = '';
 
@@ -52,7 +55,7 @@
   /* ---------- load ---------- */
   async function load(r) {
     const n = ++st.seq, d = db();
-    st.uid = r.uid; st.row = r.onlineRow || {}; st.file = null; st.rels = []; st.real = null; st.view = 'file'; st.doc = 0;
+    st.uid = r.uid; st.row = r.onlineRow || {}; st.file = null; st.rels = []; st.real = null; st.view = 'file'; st.doc = -1;
     stopAudio(); audio.removeAttribute('src'); audioUrl = '';
     render();
     if (!d) return;
@@ -204,7 +207,7 @@
       t.append(tb); wrap.append(t); a.append(wrap);
       a.append(el('h2', 'dz-bar', 'SENTENCE'), el('p', 'dz-para', val(c.sentence) || '—'));
     }
-    a.append(btn('dz-link', 'อ่านรายงานฉบับเต็ม → DOC 06', () => { st.doc = 5; render(); host.querySelector('.dz-doc')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    a.append(btn('dz-link', 'อ่านรายงานฉบับเต็ม → DOC 06', () => openDoc(5)));
   }
 
   /* ---------- relationships ---------- */
@@ -229,14 +232,14 @@
       rope.setAttribute('viewBox', '0 0 1000 40'); rope.setAttribute('preserveAspectRatio', 'none'); rope.setAttribute('data-anim', 'rope');
       const strip = el('div', 'dz-strip');
       list.forEach(({ x, o }, i) => {
-        const kind = KIND[x.kind] ? x.kind : 'Another', col = x.color && x.kind === 'Another' ? x.color : KIND[kind];
+        const col = colorOf(x);
         const c = btn('dz-pcard'); c.setAttribute('data-anim', 'card'); c.style.setProperty('--glow', col); c.style.setProperty('--rot', ((i * 37 + ri * 11) % 9 - 4) + 'deg');
         if (x === st.relSel) c.classList.add('is-sel');
-        c.setAttribute('aria-label', (o?.alias || 'Unknown') + ' ' + (o?.id || '') + ' ' + (x.label || kind));
+        c.setAttribute('aria-label', (o?.alias || 'Unknown') + ' ' + (o?.id || '') + ' ' + labelOf(x));
         c.append(el('span', 'dz-pin'));
         const ph = el('span', 'dz-pphoto'); if (o?.portrait) { const im = new Image(); im.src = o.portrait; im.alt = ''; im.onerror = () => im.remove(); ph.append(im); }
         c.append(ph, el('span', 'dz-pno', 'NO. ' + (o?.id || '???')));
-        const k = el('span', 'dz-pkind', '→ ' + (x.label || kind)); k.style.color = col; c.append(k);
+        const k = el('span', 'dz-pkind', '→ ' + labelOf(x)); k.style.color = col; c.append(k);
         c.onclick = () => { st.relSel = x; host.querySelectorAll('.dz-pcard').forEach(n => n.classList.toggle('is-sel', n === c)); drawNote(note, r); };
         strip.append(c);
       });
@@ -247,9 +250,8 @@
     lower.append(note, roommates(r));
     content.append(lower);
     const ctr = el('div', 'dz-relbtns'); ctr.setAttribute('data-anim', 'extra');
-    const openBoard = () => document.querySelector('.archivebutton')?.click();
-    if (isOwn()) ctr.append(btn('dz-redbtn', 'Add Relationship', openBoard), btn('dz-redbtn', 'Remove Relationship', openBoard));
-    else ctr.append(btn('dz-redbtn', 'Open Memory Board', openBoard));
+    if (isOwn()) ctr.append(btn('dz-redbtn', 'Add Relationship', () => openRelEditor('add')), btn('dz-redbtn', 'Remove Relationship', removeRel), btn('dz-redbtn dz-redline', 'Roommates', () => openRelEditor('room')));
+    else ctr.hidden = true;
     ink.append(content, ctr);
     wrap.append(ink);
     return wrap;
@@ -257,12 +259,13 @@
   function drawNote(note, r) {
     note.replaceChildren();
     const x = st.relSel; if (!x) { note.hidden = true; return; } note.hidden = false;
-    const o = recordOf(x.target), kind = KIND[x.kind] ? x.kind : 'Another';
-    note.style.setProperty('--glow', x.color && kind === 'Another' ? x.color : KIND[kind]);
+    const o = recordOf(x.target);
+    note.style.setProperty('--glow', colorOf(x));
     const link = el('div', 'dz-link2'); link.append(el('span', '', (r.alias || '').toUpperCase()), svg('<circle cx="6" cy="7" r="5"/><line x1="6" y1="7" x2="114" y2="7" stroke="currentColor" stroke-width="1.5"/><circle cx="114" cy="7" r="5"/>', 'dz-dots', '0 0 120 14'), el('span', '', (o?.alias || '?').toUpperCase()));
-    const h = el('p', 'dz-notehead'); h.append(el('b', '', (o?.alias || 'Unknown') + ' / ' + (o?.id || '???')), el('span', '', x.label || kind));
+    const h = el('p', 'dz-notehead'); h.append(el('b', '', (o?.alias || 'Unknown') + ' / ' + (o?.id || '???')), el('span', '', labelOf(x)));
     note.append(link, h, el('p', 'dz-k', 'THOUGHTS'), el('p', 'dz-para', val(x.note) || '—'));
     if (val(x.back_note)) note.append(el('p', 'dz-k', 'THEIR THOUGHTS'), el('p', 'dz-para', val(x.back_note)));
+    if (isOwn()) note.append(btn('dz-ghost dz-mt', '✎ EDIT THOUGHTS', () => openRelEditor('note')));
   }
   function roommates(r) {
     let list = [];
@@ -277,9 +280,74 @@
       s.append(ph, el('span', '', String(m.id || '—'))); row.append(s);
     }
     for (let i = mates.length; i < 3; i++) { const s = el('span', 'dz-mate is-empty'); s.append(el('span', 'dz-mateph'), el('span', '', '—')); row.append(s); }
-    const mem = btn('dz-memlink', '▸ MEMORIES / ADDITIONAL HISTORY', () => document.querySelector('.archivebutton')?.click());
-    box.append(row, mem, el('small', 'dz-k', 'Roommates are saved on this device.'));
+    box.append(row, el('small', 'dz-k', 'Roommates are saved on this device.'));
     return box;
+  }
+  const ROOM_KEY = 'custia.archives.v07';
+  const allRecords = () => (window.custiaAllRecords || records || []).filter(x => x.uid && x.kind !== 'personnel');
+  const findRecord = (q) => { q = val(q).toLowerCase(); if (!q) return null; const list = allRecords(); return list.find(x => (x.id + ' · ' + x.alias).toLowerCase() === q) || list.find(x => String(x.id).toLowerCase() === q) || list.find(x => String(x.alias || '').toLowerCase() === q) || null; };
+  async function relRpc(action, other, extra = {}) {
+    const d = db(); if (!d) throw Error('Online connection not ready');
+    const q = await d.rpc('custia_rel_change', { p_character: st.uid, p_other: other, p_action: action, p_kind: extra.kind || 'Friend', p_label: extra.label || '', p_color: extra.color || '#9a9a9a', p_note: extra.note || '', p_pos: null });
+    if (q.error) throw q.error;
+  }
+  async function reloadRels() {
+    const q = await db().rpc('custia_rel_list', { p_character: st.uid });
+    if (!q.error && Array.isArray(q.data)) st.rels = q.data;
+    render(); playRel();
+  }
+  async function removeRel() {
+    const x = st.relSel; if (!x) { alert('เลือกรูปบนเชือกก่อน — select a photo first'); return; }
+    const o = recordOf(x.target);
+    if (!confirm('Remove relationship with ' + (o?.alias || 'this prisoner') + '?')) return;
+    try { await relRpc('remove', x.target); st.relSel = null; await reloadRels(); } catch (e) { alert('Remove failed: ' + (e.message || e)); }
+  }
+  function openRelEditor(mode) {
+    const r = r0(); if (!r || !isOwn()) return;
+    dlg?.remove();
+    dlg = el('dialog', 'dz-editor dz-releditor');
+    const form = el('form'); form.method = 'dialog';
+    const titles = { add: 'ADD RELATIONSHIP', note: 'EDIT THOUGHTS', room: 'ROOMMATES' };
+    const bar = el('div', 'dz-edbar'); bar.append(el('h2', '', titles[mode] + ' — ' + (r.alias || '')), btn('dz-ghost', '×', () => dlg.close()));
+    form.append(bar);
+    const box = el('fieldset', 'dz-edsec'); form.append(box);
+    const status = el('p', 'dz-edstatus'); status.setAttribute('role', 'status');
+    const list = el('datalist'); list.id = 'dz-prisoners';
+    for (const x of allRecords()) if (x.uid !== r.uid) { const o = el('option'); o.value = x.id + ' · ' + (x.alias || x.name); list.append(o); }
+    const field = (label, input) => { const l = el('label', 'dz-field'); l.append(el('span', '', label), input); box.append(l); return input; };
+    const save = el('button', 'dz-solid', 'SAVE'); save.type = 'submit';
+    if (mode === 'add') {
+      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = 'Prisoner number or name'; field('PRISONER / นักโทษ', who); box.append(list);
+      const kinds = el('div', 'dz-kinds'); let kind = 'Friend';
+      for (const k of ['Friend', 'Lover', 'Enemy', 'Other']) { const b = btn('dz-kind', k === 'Other' ? 'Another' : k, () => { kind = k; kinds.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b))); custom.parentElement.hidden = color.parentElement.hidden = k !== 'Other'; }); b.style.setProperty('--glow', KIND[k]); b.setAttribute('aria-pressed', String(k === kind)); kinds.append(b); }
+      box.append(kinds);
+      const custom = el('input'); custom.maxLength = 40; custom.placeholder = 'Name for relationship'; field('LABEL', custom).parentElement.hidden = true;
+      const color = el('input'); color.type = 'color'; color.value = '#9a9a9a'; field('COLOR', color).parentElement.hidden = true;
+      const note = el('textarea'); note.maxLength = 3000; note.placeholder = 'Write your thoughts…'; field('THOUGHTS', note);
+      form.onsubmit = async (e) => { e.preventDefault(); const o = findRecord(who.value); if (!o || o.uid === r.uid) { status.textContent = 'Select a prisoner from the list.'; return; }
+        if (st.rels.some(x => x.target === o.uid)) { status.textContent = 'Already linked.'; return; }
+        save.disabled = true; status.textContent = 'Saving…';
+        try { await relRpc('add', o.uid, { kind, label: kind === 'Other' ? val(custom.value) : kind, color: kind === 'Other' ? color.value : KIND[kind] }); if (val(note.value)) await relRpc('note', o.uid, { note: val(note.value) }); dlg.close(); await reloadRels(); }
+        catch (err) { status.textContent = 'Save failed: ' + (err.message || err); } finally { save.disabled = false; } };
+    } else if (mode === 'note') {
+      const x = st.relSel; if (!x) return;
+      box.append(el('p', 'dz-k', (recordOf(x.target)?.alias || '') + ' · ' + labelOf(x)));
+      const note = el('textarea'); note.maxLength = 3000; note.value = x.note || ''; field('THOUGHTS', note);
+      form.onsubmit = async (e) => { e.preventDefault(); save.disabled = true; status.textContent = 'Saving…';
+        try { await relRpc('note', x.target, { note: val(note.value) }); dlg.close(); await reloadRels(); } catch (err) { status.textContent = 'Save failed: ' + (err.message || err); } finally { save.disabled = false; } };
+    } else {
+      let all = {}; try { all = JSON.parse(localStorage.getItem(ROOM_KEY) || '{}'); } catch {}
+      const entry = all[r.uid] || {}; const mates = (entry.roommates || []).slice(0, 3);
+      const ul = el('div', 'dz-matelist');
+      const draw = () => { ul.replaceChildren(); mates.forEach((k, i) => { const m = allRecords().find(x => x.uid === k); const row = el('div', 'dz-materow'); row.append(el('span', '', m ? m.id + ' · ' + m.alias : k), btn('dz-ghost', '×', () => { mates.splice(i, 1); draw(); })); ul.append(row); }); if (!mates.length) ul.append(el('p', 'dz-k', 'No roommates yet.')); };
+      draw(); box.append(ul);
+      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = 'Prisoner number or name'; field('ADD ROOMMATE (max 3)', who); box.append(list);
+      box.append(btn('dz-ghost', '+ ADD', () => { const o = findRecord(who.value); if (!o || o.uid === r.uid || mates.includes(o.uid)) { status.textContent = 'Select a new prisoner.'; return; } if (mates.length >= 3) { status.textContent = 'Max 3 roommates.'; return; } mates.push(o.uid); who.value = ''; status.textContent = ''; draw(); }));
+      box.append(el('p', 'dz-k', 'Saved on this device only.'));
+      form.onsubmit = (e) => { e.preventDefault(); try { all[r.uid] = { ...entry, roommates: mates }; localStorage.setItem(ROOM_KEY, JSON.stringify(all)); dlg.close(); render(); } catch { status.textContent = 'Browser storage unavailable.'; } };
+    }
+    const foot = el('div', 'dz-edfoot'); foot.append(status, save); form.append(foot);
+    dlg.append(form); document.body.append(dlg); dlg.showModal();
   }
   function playRel() {
     requestAnimationFrame(() => {
@@ -301,23 +369,45 @@
     const t = el('div'); t.append(el('p', 'dz-k', 'PERSONAL ARCHIVE · DEEP TRACE'), el('h2', 'dz-archtitle', 'ประวัติส่วนตัว.'));
     head.append(t, el('p', 'dz-archlead', 'ข้อมูลทั้งหมดถูกขุดค้นโดยหน่วยสืบสวน Custia จากฐานข้อมูลทั่วโลก ตั้งแต่ใบแจ้งเกิดจนถึงวันที่ถูกจับกุม ไม่มีสิ่งใดซ่อนจากเราได้'));
     sec.append(head);
-    const body = el('div', 'dz-archbody');
-    const drawer = el('div', 'dz-drawer');
+    const cab = el('div', 'dz-cabinet' + (st.doc >= 0 ? ' is-open' : ''));
+    if (st.doc >= 0) { const pulled = el('div', 'dz-pulled'); pulled.append(docView(r)); cab.append(pulled); }
+    const stack = el('div', 'dz-stack');
     DOCS.forEach((d, i) => {
       const filled = docFilled(d);
-      const b = btn('dz-folderrow' + (i === st.doc ? ' is-open' : '') + (filled ? '' : ' is-empty'));
-      b.style.setProperty('--inset', (5 - i) * 6 + 'px');
-      const tab = el('span', 'dz-ftab', 'DOC 0' + (i + 1)); tab.style.left = TAB_LEFT[i];
-      const line = el('span', 'dz-frow'); line.append(el('span', '', d.en), el('span', 'dz-fstate', filled ? 'RECOVERED' : 'NOT FOUND'));
-      b.append(tab, line);
-      b.onclick = () => { st.doc = i; render(); host.querySelector('.dz-doc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
-      drawer.append(b);
+      const b = btn('dz-file' + (filled ? '' : ' is-empty') + (i === st.doc ? ' is-out' : ''));
+      b.style.setProperty('--i', i);
+      if (st.doc >= 0 && i > st.doc && i >= 4) b.classList.add('is-front');
+      b.setAttribute('aria-expanded', String(i === st.doc));
+      b.setAttribute('aria-label', 'DOC 0' + (i + 1) + ' ' + d.en + ' — ' + (filled ? 'recovered' : 'not found'));
+      const tab = el('span', 'dz-filetab', '0' + (i + 1) + ' · ' + d.en); tab.style.left = TAB_LEFT[i];
+      b.append(tab, el('span', 'dz-filestate', filled ? 'RECOVERED' : 'NOT FOUND'));
+      b.onclick = () => openDoc(i);
+      stack.append(b);
     });
-    const front = el('div', 'dz-drawerfront'); front.append(el('span', 'dz-handle'), el('span', 'dz-k', 'CASE ' + (r.id || '—') + ' · 06 FILES'));
-    drawer.append(front);
-    body.append(drawer, docView(r));
-    sec.append(body);
+    const front = el('div', 'dz-front');
+    const handle = el('span', 'dz-handle3'); handle.append(el('i'), el('i'), el('i'));
+    front.append(handle, el('span', 'dz-k', 'CASE ' + (r.id || '—') + ' · 06 FILES'), el('span', 'dz-hint', st.doc >= 0 ? 'กดแฟ้มอื่นเพื่อสลับเอกสาร' : 'กดแฟ้มเพื่อหยิบเอกสารขึ้นมาอ่าน'));
+    cab.append(stack, front);
+    sec.append(cab);
     return sec;
+  }
+  let docBusy = false;
+  function animatePulled(dir) {
+    const p = host.querySelector('.dz-pulled'); if (!p || !p.animate) return Promise.resolve();
+    const up = [{ transform: 'translateY(62%) scale(.94)', opacity: 0 }, { transform: 'translateY(-4%) scale(1.005)', opacity: 1, offset: .72 }, { transform: 'none', opacity: 1 }];
+    const down = [{ transform: 'none', opacity: 1 }, { transform: 'translateY(65%) scale(.94)', opacity: 0 }];
+    return p.animate(dir === 'up' ? up : down, { duration: dir === 'up' ? 780 : 420, easing: dir === 'up' ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }).finished.catch(() => {});
+  }
+  async function openDoc(i) {
+    if (docBusy) return; docBusy = true;
+    try {
+      if (st.doc === i) { await animatePulled('down'); st.doc = -1; render(); return; }
+      if (st.doc >= 0) await animatePulled('down');
+      st.doc = i; render();
+      const p = host.querySelector('.dz-pulled');
+      p?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      await animatePulled('up');
+    } finally { docBusy = false; }
   }
   function docView(r) {
     const d = DOCS[st.doc], a = archive()[d.key] || {}, filled = docFilled(d);
@@ -338,7 +428,7 @@
     }
     if (!filled) { const e = el('div', 'dz-notfound'); e.append(el('strong', '', 'FILE NOT RECOVERED'), el('p', '', isOwn() ? 'ยังไม่มีข้อมูล — กด EDIT FILE เพื่อเพิ่ม' : 'ยังไม่พบข้อมูลในส่วนนี้')); pad.append(e); }
     const nav = el('div', 'dz-docnav');
-    nav.append(btn('dz-ghost', '← PREV', () => { st.doc = (st.doc + 5) % 6; render(); }), btn('dz-solid', 'NEXT →', () => { st.doc = (st.doc + 1) % 6; render(); }));
+    nav.append(btn('dz-ghost', '← PREV', () => openDoc((st.doc + 5) % 6)), btn('dz-ghost', '↓ RETURN', () => openDoc(st.doc)), btn('dz-solid', 'NEXT →', () => openDoc((st.doc + 1) % 6)));
     pad.append(nav); art.append(pad);
     return art;
   }

@@ -1,0 +1,20 @@
+CUSTIA STAGE 13.2 — PRISONER FILE (profile)
+Upload to site root (overwrite database.html):
+- database.html     : loads dossier13.css/js (+ Instrument Serif, Permanent Marker fonts)
+- dossier13.js/css  : new document-style profile for online characters
+    * Tabs: PRISONER FILE / CRIMINAL RECORDS / RELATIONSHIPS (fade in/out, watercolor ink drop)
+    * Cassette player: plays the character's theme mp3 only on its file page; stops when the page closes
+    * Personal archive drawer: 6 documents (birth, education, original power, outside ties, employment, arrest)
+    * Owner-only "EDIT FILE": mp3 upload (<=10 MB), criminal records (5 rows + sentence), 6 docs + notes
+- ink-shape.png     : relationships background (the jagged ink shape)
+- DOSSIER13.sql     : already applied in Supabase (table custia_dossier13 + bucket custia-themes)
+Kept: Edit/Delete/Comments/Contact buttons, Custia Bank, History/Item/Gallery/Quarters tabs, Memory Board
+(Add/Remove Relationship opens the existing Memory Board). Local/offline records keep the old profile.
+No changes to accounts, emails or auth.
+
+STAGE 13.3
+- Removed from the new file: old Memory Board popup and History / Item / Gallery / Quarters tabs + history paper.
+- Relationships: Add / Remove / Edit thoughts / Roommates now built into the file (same online data as before;
+  roommates still saved on the device).
+- Personal archive is now an interactive filing cabinet: click a folder tab and the document lifts out of the drawer;
+  PREV / RETURN / NEXT slide documents back in and out.
