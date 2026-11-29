@@ -1,0 +1,177 @@
+/* CUSTIA Stage 13.2 — Prisoner File profile */
+body.dz-on #records{background:#151414!important;color:#ececec!important}
+body.dz-on #records>.recordgrid,body.dz-on .historyhandle083,body.dz-on #records .recordfooter{display:none!important}
+.dz-root{--red:#e4003b;--paper:#f2f1ed;--folder:#aaa49c;--mono:'IBM Plex Mono',ui-monospace,monospace;--cond:'Anton',Impact,sans-serif;--thai:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;
+  max-width:1200px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(10px,3.5vw,44px) 0;color:#ececec;font-family:var(--mono);box-sizing:border-box}
+.dz-root *{box-sizing:border-box}
+.dz-root button{font-family:inherit}
+.dz-root :is(h1,h2,p,figure){margin:0}
+.dz-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding-left:clamp(0px,3vw,40px)}
+.dz-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.dz-root .dz-tab{all:unset;cursor:pointer;min-height:44px;display:grid;place-items:center;padding:0 18px;border-radius:10px 10px 0 0;background:#2a2828;color:#bdbdbd;font:500 12px var(--mono);letter-spacing:.2em}
+.dz-root .dz-tab[aria-pressed=true]{background:var(--red);color:#fff}
+.dz-root .dz-edit{all:unset;cursor:pointer;margin-bottom:8px;padding:9px 14px;border:1px solid #555;color:#ececec;font:11px var(--mono);letter-spacing:.2em}
+.dz-root .dz-edit:hover{border-color:var(--red);color:#ff5c84}
+.dz-root button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.dz-folder{background:var(--folder);border-radius:0 14px 14px 14px;padding:clamp(12px,2.4vw,28px);box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;gap:clamp(14px,2.4vw,28px)}
+
+/* left page */
+.dz-left{flex:1 1 300px;min-width:0;position:relative;min-height:620px}
+.dz-foldertab{position:absolute;left:0;top:-4px;display:flex;align-items:center;gap:10px;background:#c9c4bc;border-radius:10px 10px 0 0;padding:10px 18px;color:var(--red);font-size:12px;letter-spacing:.14em;z-index:1}
+.dz-logo{width:22px;height:22px;color:var(--red)}.dz-logo .hole{fill:#c9c4bc}
+.dz-body{position:absolute;left:4%;right:6%;top:52px;bottom:40px;background:var(--paper);box-shadow:0 3px 0 #8f8a83;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.dz-body img{width:100%;height:calc(100% - 34px);object-fit:contain;object-position:center bottom}
+.dz-bodyicon{width:44px;height:96px;fill:#c4c4c4}
+.dz-bodycap,.dz-bodyph{color:#777;font-size:12px;letter-spacing:.3em}
+.dz-clip{position:absolute;left:14%;top:30px;width:26px;height:86px;border:4px solid #2a2a2a;border-radius:13px;z-index:2}
+.dz-polaroid{position:absolute;right:2%;bottom:70px;width:min(46%,220px);background:#fff;padding:9px 9px 28px;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(-7deg);z-index:2}
+.dz-tape{position:absolute;top:-12px;left:38%;width:52px;height:24px;background:#2b2b2b;transform:rotate(-4deg)}
+.dz-photo{aspect-ratio:3/4;background:#ddd;overflow:hidden}.dz-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dz-polaroid figcaption{margin-top:8px;font-size:9px;letter-spacing:.2em;color:#555}
+.dz-root .dz-tapebtn{all:unset;cursor:pointer;position:absolute;left:-2%;bottom:6px;width:min(60%,280px);aspect-ratio:1.6;background:#1c1c1c;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(-14deg);padding:8%;display:flex;z-index:3;transition:transform .25s}
+.dz-root .dz-tapebtn:hover{transform:rotate(-12deg) translateY(-4px)}
+.dz-tape-shell{flex:1;display:flex}
+.dz-tape-label{flex:1;background:var(--red);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:6% 7%}
+.dz-tape-title{background:var(--paper);color:#222;font:600 10px var(--mono);letter-spacing:.1em;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-reels{display:flex;justify-content:center;gap:22%}
+.dz-reel{width:34px;height:34px}
+.dz-playing .dz-reel{animation:dzspin 1.6s linear infinite}
+@keyframes dzspin{to{transform:rotate(360deg)}}
+.dz-tape-state{color:#fff;font:600 10px var(--mono);letter-spacing:.14em}
+.dz-root .dz-addtape{all:unset;cursor:pointer;position:absolute;left:2%;bottom:14px;padding:12px 16px;border:2px dashed #2a2a2a;color:#2a2a2a;font:600 11px var(--mono);letter-spacing:.16em;z-index:3}
+
+/* sheet */
+.dz-sheet{flex:1.45 1 420px;min-width:0;background:var(--paper);color:#141414;padding:clamp(20px,3.4vw,40px);box-shadow:0 3px 0 #8f8a83;transform:rotate(.6deg)}
+.dz-sheethead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px solid #111;padding-bottom:12px}
+.dz-name{font:400 clamp(52px,7vw,76px)/.9 var(--cond)!important;color:#141414!important;overflow-wrap:anywhere}
+.dz-sub{margin-top:8px!important;font-size:12px;letter-spacing:.34em}
+.dz-idbox{text-align:right}
+.dz-ids{display:flex;gap:14px;align-items:baseline;justify-content:flex-end}
+.dz-zone{font-family:'Permanent Marker',cursive;font-size:clamp(34px,5vw,48px);color:var(--red)}
+.dz-no{font:400 clamp(40px,5.6vw,56px)/1 var(--cond);color:var(--red)}
+.dz-class{margin-top:4px!important;font-size:11px;letter-spacing:.2em}
+.dz-bar{margin:22px 0 4px!important;background:#111;color:var(--paper)!important;font:500 12px var(--mono)!important;letter-spacing:.3em!important;padding:10px 14px}
+.dz-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:32px;font-size:14px}
+.dz-info p{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1.5px dashed #b5b5b5}
+.dz-info span{color:#666}.dz-info b{text-align:right;overflow-wrap:anywhere}
+.dz-subtabs{margin:24px 0 10px;background:#111;padding:5px;display:flex;gap:5px}
+.dz-root .dz-subtabs button{all:unset;cursor:pointer;min-height:40px;padding:0 16px;display:grid;place-items:center;color:#d8d8d8;font:500 12px var(--mono);letter-spacing:.18em}
+.dz-root .dz-subtabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.dz-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.dz-card{border:1.5px solid #c9c9c9;padding:13px 15px}.dz-card.dz-wide{grid-column:1/-1}
+.dz-card strong{display:block;font:600 16px var(--thai)}
+.dz-card p{margin-top:4px!important;color:#555;font:14px/1.6 var(--thai);white-space:pre-line}
+.dz-sig{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 2px 0}
+.dz-warden{font:italic 44px 'Instrument Serif',Georgia,serif;color:#333}
+.dz-stamp{font:400 30px var(--cond);letter-spacing:.05em;color:var(--red);border:4px solid var(--red);padding:4px 16px;transform:rotate(-5deg)}
+.dz-note{margin-top:20px!important;font-size:12px;letter-spacing:.12em;color:#555}
+.dz-empty{margin-top:16px;border:2px dashed #999;padding:30px 16px;text-align:center;color:#666;font:15px var(--thai)}
+.dz-tablewrap{overflow-x:auto;margin-top:12px}
+.dz-table{width:100%;min-width:420px;border-collapse:collapse;font-size:13px;border:2px solid #111}
+.dz-table th{background:#111;color:var(--paper);text-align:left;padding:10px;font-weight:500;letter-spacing:.14em}
+.dz-table td{padding:11px 10px;border-bottom:1px solid #bbb;font-family:var(--thai)}
+.dz-red{color:var(--red);font-weight:600}
+.dz-para{font:15px/1.75 var(--thai);white-space:pre-line;overflow-wrap:anywhere}
+.dz-root .dz-link{all:unset;cursor:pointer;margin-top:20px;display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border:2px solid #111;color:#111;font:500 12px var(--mono);letter-spacing:.16em}
+.dz-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:18px}
+.dz-actions:empty{display:none}
+.dz-actions .profileactions080{display:flex;flex-wrap:wrap;gap:8px}
+.dz-actions .bankpanel{flex:1 1 260px}
+.dz-warn{margin-top:10px!important;color:#ff9ab0;font-size:12px}
+
+/* relationships */
+.dz-relwrap{flex:1 1 100%;min-width:0;position:relative;padding-top:40px}
+.dz-relwrap .dz-foldertab{top:0}
+.dz-ink{position:relative;background:#c9c4bc;min-height:640px;padding:clamp(54px,7vw,84px) clamp(18px,6vw,80px) 120px;overflow:hidden}
+.dz-inkbg{position:absolute;inset:0;width:100%;height:100%}
+.dz-root .dz-replay{all:unset;cursor:pointer;position:absolute;right:16px;top:14px;z-index:2;border:1px solid #6a3a48;background:rgba(29,7,16,.6);color:#e9dfe2;min-height:36px;padding:0 12px;display:grid;place-items:center;font:500 11px var(--mono);letter-spacing:.18em}
+.dz-inkcontent{position:relative;display:flex;flex-direction:column;gap:clamp(26px,5vw,52px)}
+.dz-relempty{color:#e9dfe2;font:15px var(--thai);text-align:center;padding:60px 0}
+.dz-rope{position:relative}
+.dz-ropeline{position:absolute;left:-6%;width:112%;top:4px;height:40px}
+.dz-strip{position:relative;display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;padding:18px 6px 26px;scrollbar-width:thin}
+.dz-root .dz-pcard{all:unset;cursor:pointer;flex:none;position:relative;width:clamp(124px,14vw,168px);background:#f4f3ef;padding:8px 8px 12px;text-align:center;transform:rotate(var(--rot));box-shadow:0 0 26px color-mix(in srgb,var(--glow) 70%,transparent),0 0 3px var(--glow);transition:box-shadow .3s}
+.dz-root .dz-pcard.is-sel{box-shadow:0 0 30px var(--glow),0 0 0 3px #fff}
+.dz-pin{position:absolute;left:50%;top:-18px;width:16px;height:34px;margin-left:-8px;background:#b9a48f;border-radius:3px}
+.dz-pphoto{display:block;aspect-ratio:3/4;background:#d6d4cf;overflow:hidden}.dz-pphoto img{width:100%;height:100%;object-fit:cover}
+.dz-pno{display:block;margin-top:8px;font:20px 'Instrument Serif',Georgia,serif;color:#151515}
+.dz-pkind{display:block;font:500 12px var(--mono);letter-spacing:.12em}
+.dz-lower{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.dz-relnote{flex:1 1 300px;min-width:0;background:#f4f3ef;color:#151515;padding:20px 22px;transform:rotate(-1deg);box-shadow:0 0 22px color-mix(in srgb,var(--glow,#999) 60%,transparent)}
+.dz-link2{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;color:#555}
+.dz-dots{width:120px;height:14px;fill:#151515;color:#151515}
+.dz-notehead{margin-top:12px!important;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dz-notehead b{font:400 28px var(--cond);overflow-wrap:anywhere}.dz-notehead span{font-size:12px;letter-spacing:.16em;color:var(--glow)}
+.dz-k{font-size:10px;letter-spacing:.22em;color:#777;margin-top:10px!important}
+.dz-room{flex:1 1 240px;min-width:0;border:1.5px solid #6a3a48;color:#e9dfe2;padding:18px 20px}
+.dz-room .dz-k{color:#c79aa8;margin-top:0!important}
+.dz-mates{display:flex;gap:14px;margin-top:14px}
+.dz-mate{text-align:center;font-size:12px;color:#ff5c84}
+.dz-mateph{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--red);background:#2a1018}
+.dz-mateph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dz-mate.is-empty{color:#8e6a76}.dz-mate.is-empty .dz-mateph{border:2px dashed #8e6a76;background:none}
+.dz-root .dz-memlink{all:unset;cursor:pointer;display:block;margin:16px 0 6px;color:#e9dfe2;font-size:12px;letter-spacing:.16em;text-decoration:underline}
+.dz-relbtns{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:0 16px}
+.dz-root .dz-redbtn{all:unset;cursor:pointer;min-height:48px;padding:0 26px;display:grid;place-items:center;border-radius:14px;background:#d10a43;color:#fff;font:600 15px var(--thai)}
+.dz-root .dz-redbtn:hover{background:#ff1a55}
+
+/* archive */
+.dz-archive{margin:clamp(40px,7vw,80px) calc(-1 * clamp(10px,3.5vw,44px)) 0;background:#ebe7df;color:#151515;padding:clamp(28px,5vw,60px) clamp(12px,4vw,48px) clamp(40px,6vw,72px)}
+.dz-archhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:2px solid #151515;padding-bottom:14px}
+.dz-archive .dz-k{color:#555;margin-top:0!important}
+.dz-archtitle{margin-top:6px!important;font:400 clamp(40px,7vw,72px)/.95 var(--cond)!important;color:#151515!important}
+.dz-archlead{max-width:420px;font:14px/1.7 var(--thai);color:#333}
+.dz-archbody{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,44px);align-items:flex-start}
+.dz-drawer{flex:1 1 320px;min-width:0;padding-top:24px}
+.dz-root .dz-folderrow+.dz-folderrow{margin-top:-14px}
+.dz-root .dz-folderrow{all:unset;cursor:pointer;position:relative;display:block;box-sizing:border-box;width:calc(100% - var(--inset) * 2);margin:0 var(--inset) -6px;min-height:68px;border:1.5px solid #151515;border-radius:6px 6px 0 0;padding:12px 16px 36px;background:#f6f4ef;color:#151515;font:500 12px var(--mono);letter-spacing:.16em;transition:transform .25s,background .25s}
+.dz-root .dz-folderrow:hover{transform:translateY(-4px)}
+.dz-root .dz-folderrow.is-open{background:#fff;transform:translateX(14px)}
+.dz-ftab{position:absolute;top:-23px;height:22px;padding:0 18px;display:flex;align-items:center;font-size:11px;letter-spacing:.16em;background:#151515;color:#fff;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+.dz-folderrow.is-empty .dz-ftab{background:#d9d5cc;color:#555}
+.dz-folderrow.is-open .dz-ftab{background:var(--red);color:#fff}
+.dz-frow{display:flex;justify-content:space-between;gap:10px}
+.dz-fstate{color:#c4002f}.dz-folderrow.is-empty .dz-fstate{color:#777}
+.dz-drawerfront{position:relative;border:1.5px solid #151515;background:#f6f4ef;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.dz-handle{width:110px;height:16px;border:1.5px solid #151515;border-radius:8px;box-shadow:inset 0 -6px 0 #f6f4ef,inset 0 -7.5px 0 #151515}
+.dz-doc{flex:1.6 1 440px;min-width:0;background:#fbfaf7;border:1.5px solid #151515;box-shadow:10px 10px 0 #151515;position:relative;scroll-margin-top:80px}
+.dz-docbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#151515;color:#f6f4ef;padding:10px 18px;font-size:11px;letter-spacing:.24em}
+.dz-docpad{padding:clamp(18px,3vw,32px);position:relative}
+.dz-doctitles{display:flex;flex-wrap:wrap;gap:12px}
+.dz-docen{flex:1 1 260px;background:#151515;color:#fbfaf7;padding:12px 16px;font:400 clamp(26px,4vw,38px)/1.05 var(--cond);letter-spacing:.02em}
+.dz-docth{flex:1 1 160px;border:1.5px solid #151515;padding:12px 16px;font:600 18px var(--thai);display:flex;align-items:center}
+.dz-source{margin-top:12px!important;font-size:11px;letter-spacing:.16em;color:#555;border-bottom:1.5px dotted #151515;padding-bottom:12px}
+.dz-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-left:1.5px solid #151515;border-top:1.5px solid #151515;margin-top:18px}
+.dz-fields>div{border-right:1.5px solid #151515;border-bottom:1.5px solid #151515;padding:10px 12px}
+.dz-fields .dz-k{margin-top:0!important}
+.dz-v{margin-top:5px!important;font:15px/1.5 var(--thai);overflow-wrap:anywhere}
+.dz-redact{display:inline-block;width:170px;max-width:100%;height:16px;background:#111;vertical-align:middle}
+.dz-mt{margin-top:18px!important}
+.dz-docstamp{position:absolute;right:24px;bottom:70px;font:400 30px var(--cond);letter-spacing:.06em;color:rgba(228,0,59,.85);border:4px solid rgba(228,0,59,.85);padding:2px 14px;transform:rotate(-10deg);pointer-events:none}
+.dz-notfound{margin-top:18px;border:2px dashed #151515;padding:44px 20px;text-align:center}
+.dz-notfound strong{display:block;font:400 34px var(--cond)}.dz-notfound p{margin-top:8px!important;font:15px var(--thai);color:#555}
+.dz-docnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.dz-root .dz-ghost,.dz-editor .dz-ghost{all:unset;cursor:pointer;min-height:44px;padding:0 16px;display:inline-grid;place-items:center;border:1.5px solid #151515;color:#151515;font:500 12px var(--mono);letter-spacing:.16em}
+.dz-root .dz-solid,.dz-editor .dz-solid{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-grid;place-items:center;background:#151515;color:#fbfaf7;font:500 12px var(--mono);letter-spacing:.16em}
+
+/* editor */
+.dz-editor{width:min(920px,96vw);max-height:92dvh;padding:0;border:1.5px solid #151515;background:#fbfaf7;color:#151515;font-family:'IBM Plex Mono',monospace}
+.dz-editor::backdrop{background:rgba(10,8,8,.75)}
+.dz-editor form{display:flex;flex-direction:column}
+.dz-edbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#151515;color:#fff;padding:10px 16px}
+.dz-edbar h2{margin:0;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.2em}
+.dz-edbar .dz-ghost{border-color:#fff;color:#fff;min-height:36px}
+.dz-edsec{margin:14px 16px 0;border:1.5px solid #151515;padding:12px 14px}
+.dz-edsec legend{padding:0 6px;font-size:11px;letter-spacing:.2em;font-weight:600}
+.dz-edgrid,.dz-edrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.dz-edrow{grid-template-columns:1fr 2fr 1fr;margin-bottom:8px}
+@media(max-width:560px){.dz-edrow{grid-template-columns:1fr}}
+.dz-field{display:flex;flex-direction:column;gap:4px;font-size:10px;letter-spacing:.14em;color:#555;margin-top:8px}
+.dz-field :is(input,textarea){font:14px 'IBM Plex Sans Thai',sans-serif;color:#151515;background:#fff;border:1px solid #999;border-radius:0;padding:9px 10px}
+.dz-field textarea{min-height:90px;resize:vertical}
+.dz-check{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px}
+.dz-edfoot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fbfaf7;border-top:1.5px solid #151515;padding:12px 16px;margin-top:14px}
+.dz-edstatus{font-size:12px;color:#c4002f}
+
+@media(max-width:600px){.dz-tabs{width:100%}.dz-root .dz-tab{flex:1 1 auto;padding:0 10px;font-size:11px;letter-spacing:.08em}.dz-left{min-height:560px}.dz-sheet{transform:none}.dz-ink{padding-bottom:150px}}
+@media(prefers-reduced-motion:reduce){.dz-playing .dz-reel{animation:none}.dz-root *{transition:none!important}}
