@@ -34,6 +34,9 @@
   const svg = (markup, cls, vb) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); if (vb) s.setAttribute('viewBox', vb); s.innerHTML = markup; return s; };
   const val = v => String(v ?? '').trim();
   const db = () => window.custia093db || window.custiaRelationshipDB;
+  // Stage 14.4: staff + The Seven files get their own look, for every viewer.
+  const themeOf = r => { const role = String(r?.Role || r?.onlineRow?.character_class || ''); if (/^guard$/i.test(role)) return 'guard'; if (/^teacher$/i.test(role)) return 'teacher'; if (r?.onlineRow?.the_seven) return 'manager'; return ''; };
+  const seatOf = r => { const m = String(r?.id ?? '').match(/^([1-7])\1\1$/); return m ? ['I','II','III','IV','V','VI','VII'][+m[1] - 1] : ''; };
   const LOGO = '<g fill="currentColor"><circle cx="60" cy="31" r="29"/><circle cx="31" cy="60" r="29"/><circle cx="89" cy="60" r="29"/><circle cx="60" cy="89" r="29"/></g><rect class="hole" x="52" y="52" width="16" height="16"/>';
   const BODY = '<circle cx="22" cy="11" r="10"/><path d="M8 26h28l6 30H32v40H25V62h-6v34h-7V56H2z"/>';
 
@@ -91,10 +94,15 @@
     host.replaceChildren();
     if (!r || !r.uid) return;
     const row = st.row || {};
+    const theme = themeOf(r);
+    if (theme) host.dataset.theme = theme; else delete host.dataset.theme;
+    if (theme && st.view === 'crime') st.view = 'file';
     // top bar + tabs
     const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
-    for (const [k, label] of [['file', T('PRISONER FILE', 'แฟ้มนักโทษ')], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')]]) {
+    const fileLabel = { guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
+    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')]].filter(([k]) => !(theme && k === 'crime'));
+    for (const [k, label] of tabs) {
       const b = btn('dz-tab', label, () => switchView(k)); b.setAttribute('aria-pressed', String(st.view === k)); nav.append(b);
     }
     top.append(nav);
@@ -134,7 +142,7 @@
     const pol = el('figure', 'dz-polaroid'); pol.append(el('span', 'dz-tape'));
     const ph = el('div', 'dz-photo');
     if (r.portrait) { const im = new Image(); im.src = r.portrait; im.alt = 'Portrait of ' + (r.alias || r.name || ''); im.onerror = () => im.remove(); ph.append(im); }
-    pol.append(ph, el('figcaption', '', 'SUBJECT ' + (r.alias || r.name || '—').toUpperCase() + ' — NO.' + (r.id || '—')));
+    pol.append(ph, el('figcaption', '', themeOf(r) === 'guard' ? 'PERSONNEL ' + (r.alias || r.name || '—').toUpperCase() + ' — GUARD' : 'SUBJECT ' + (r.alias || r.name || '—').toUpperCase() + ' — NO.' + (r.id || '—')));
     page.append(pol);
     if (audioUrl) page.append(cassette());
     else if (isOwn()) page.append(btn('dz-addtape', T('+ ADD THEME (MP3)', '+ เพิ่มเพลงประจำตัว (MP3)'), openEditor));
@@ -163,17 +171,21 @@
   function sheet(r, row) {
     const a = el('article', 'dz-sheet');
     const head = el('div', 'dz-sheethead');
-    const left = el('div'); left.append(el('h1', 'dz-name', r.alias || r.name || 'UNKNOWN'), el('p', 'dz-sub', st.view === 'crime' ? T('CRIMINAL RECORD', 'ประวัติอาชญากรรม') : T('FILE OF PRISONER', 'แฟ้มประวัตินักโทษ')));
+    const left = el('div'); const theme = themeOf(r);
+    const subLabel = { guard: T('FILE OF PERSONNEL', 'แฟ้มประวัติผู้คุม'), teacher: T('FILE OF FACULTY', 'แฟ้มประวัติครู'), manager: T('FILE OF MANAGER', 'แฟ้มประวัติผู้จัดการ') }[theme] || T('FILE OF PRISONER', 'แฟ้มประวัตินักโทษ');
+    left.append(el('h1', 'dz-name', r.alias || r.name || 'UNKNOWN'), el('p', 'dz-sub', st.view === 'crime' ? T('CRIMINAL RECORD', 'ประวัติอาชญากรรม') : subLabel));
     const right = el('div', 'dz-idbox');
-    const ids = el('p', 'dz-ids'); ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no', String(r.id || '—')));
-    right.append(ids, el('p', 'dz-class', 'CUSTIA · CLASSIFIED'));
+    const ids = el('p', 'dz-ids'); if (theme === 'guard') ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no dz-role', 'GUARD'));
+    else if (theme === 'manager') ids.append(el('span', 'dz-zone', seatOf(r) || 'A'), el('span', 'dz-no', '· ' + String(r.id || '—')));
+    else ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no', String(r.id || '—')));
+    right.append(ids, el('p', 'dz-class', theme === 'manager' ? T('THE SEVEN · SEAT ', 'THE SEVEN · ที่นั่ง ') + (seatOf(r) || '—') : 'CUSTIA · CLASSIFIED'));
     head.append(left, right); a.append(head);
 
     if (st.view === 'crime') { crimeBody(a, r); }
     else {
       a.append(el('h2', 'dz-bar', T('INFORMATION', 'ข้อมูลทั่วไป')));
       const info = el('div', 'dz-info');
-      const pairs = [[T('Age', 'อายุ'), r.Age], [T('Gender', 'เพศ'), r.Gender], [T('Height', 'ส่วนสูง'), r.Height ? r.Height + ' cm' : ''], [T('Weight', 'น้ำหนัก'), r.Weight ? r.Weight + ' kg' : ''], [T('Class', 'คลาส'), r.Class || 'Prisoner'], [T('Status', 'สถานะ'), row.status_label || ''], [T('Zone', 'โซน'), r.Zone], [T('Owner', 'เจ้าของ'), r.Discord ? '@' + String(r.Discord).replace(/^@/, '') : '']];
+      const pairs = [[T('Age', 'อายุ'), r.Age], [T('Gender', 'เพศ'), r.Gender], [T('Height', 'ส่วนสูง'), r.Height ? r.Height + ' cm' : ''], [T('Weight', 'น้ำหนัก'), r.Weight ? r.Weight + ' kg' : ''], [T('Class', 'คลาส'), theme === 'manager' ? 'Manager · The Seven' : (r.Class || 'Prisoner')], [T('Status', 'สถานะ'), row.status_label || ''], [T('Zone', 'โซน'), r.Zone], [T('Owner', 'เจ้าของ'), r.Discord ? '@' + String(r.Discord).replace(/^@/, '') : '']];
       for (const [k, v] of pairs) { const p = el('p'); p.append(el('span', '', k + ':'), el('b', '', val(v) || '—')); info.append(p); }
       a.append(info);
       const sub = el('div', 'dz-subtabs');

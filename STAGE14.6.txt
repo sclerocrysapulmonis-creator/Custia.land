@@ -1,0 +1,24 @@
+CUSTIA — Stage 14.6 : Guard / Teacher / Manager themes
+=======================================================
+Upload every file in this zip over the old ones (it already contains the
+changes from 14.3, 14.4 and 14.5 for the pages listed).
+
+Role themes (only for logged-in staff with the personnel code unlocked)
+- Guard    : "Nightwatch Grid"  — purple / black techno
+- Teacher  : "Locker Room"      — Snow / Electric Rose school
+- Manager  : "The Seven"        — black & white editorial (Judge + Special Manager use it too for now)
+Pages: Home (+ Information, Terminal, Pyramid), Database, Leaderboard, Mail,
+Missions, Announcements, Account profile. Database prisoner side = same layout, colours only.
+
+Visible to EVERYONE (prisoners included)
+- Personnel zone of the database: Nightwatch look. Guard cards show "GUARD" instead of a number.
+- Guard / Teacher / The Seven character files: own folder style, no Criminal Records tab.
+  Guard file: Z-<zone> GUARD (no number). Teacher: Z-<zone> <number>. The Seven: seat + number.
+  Theme players: Guard = memory card, Teacher = pink cassette, Manager = vinyl sleeve.
+
+Files
+- personnel-theme.js  (Teacher now gets its own theme key)
+- roles14.css, roles14.js, dossier-roles14.css, r14-*.jpg / r14-*.png
+- dossier13.js, database13.js
+- index.html, leaderboard.html, mail.html, missions.html, announcement.html, database.html, portal.html
+No database, auth, user or email changes.

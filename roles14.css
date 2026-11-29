@@ -1,0 +1,335 @@
+/* CUSTIA Stage 14.4 — role themes: Guard (Nightwatch Grid), Teacher (Locker Room), Manager (The Seven · Monochrome).
+   Page themes apply only while personnel-theme.js sets html[data-personnel=guard|teacher|manager].
+   Built from roles14.src.css: "R " = any of the three, "G " guard, "T " teacher, "M " manager. */
+
+/* ---------- tokens ---------- */
+html[data-personnel=guard]{--r-bg:#040607;--r-bg2:#0b0816;--r-panel:#0e0a1a;--r-ink:#E3D9FC;--r-muted:#a99bd6;--r-line:rgba(227,217,252,.28);--r-accent:#BF40FA;--r-accent-ink:#040607;--r-accent2:#4928C2;--r-live:#6CF29A;
+  --r-head:'Orbitron','Chakra Petch',sans-serif;--r-body:'Chakra Petch','IBM Plex Sans Thai',sans-serif;--r-label:'JetBrains Mono','IBM Plex Mono',monospace;--r-rad:0px;--r-btn:0px;--r-glow:0 0 0 1px rgba(227,217,252,.55),0 0 22px rgba(191,64,250,.28)}
+html[data-personnel=teacher]{--r-bg:#FFF3F2;--r-bg2:#FFCAE4;--r-panel:#FFFFFF;--r-ink:#250209;--r-muted:#89235B;--r-line:#f0bcd3;--r-accent:#F10291;--r-accent-ink:#FFF3F2;--r-accent2:#89235B;--r-live:#F10291;
+  --r-head:'Bricolage Grotesque','Kanit',sans-serif;--r-body:'Kanit',sans-serif;--r-label:'Silkscreen','Kanit',monospace;--r-rad:18px;--r-btn:999px;--r-glow:0 10px 24px rgba(137,35,91,.16)}
+html[data-personnel=manager]{--r-bg:#0a0a0a;--r-bg2:#efeeec;--r-panel:#141414;--r-ink:#f2f1ef;--r-muted:#8a8a8a;--r-line:#2a2a2a;--r-accent:#f2f1ef;--r-accent-ink:#0a0a0a;--r-accent2:#3a3a3a;--r-live:#f2f1ef;
+  --r-head:'Inter Tight','IBM Plex Sans Thai',sans-serif;--r-serif:'Instrument Serif','IBM Plex Sans Thai',serif;--r-body:'Inter Tight','IBM Plex Sans Thai',sans-serif;--r-label:'IBM Plex Mono',monospace;--r-rad:0px;--r-btn:0px;--r-glow:0 0 0 1px #3a3a3a}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]){background:var(--r-bg)!important;
+  --c12-red:var(--r-accent);--c12-bg:var(--r-bg);--c12-panel:var(--r-panel);--c12-ink:var(--r-ink);--staff-bg:var(--r-bg);--staff-panel:var(--r-panel);--staff-ink:var(--r-ink);--staff-head:var(--r-panel);--staff-head-ink:var(--r-ink);--staff-line:var(--r-line);--staff-muted:var(--r-muted);--staff-accent:var(--r-accent);--logo-hole:var(--r-bg)}
+
+/* ---------- shared surface ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 {background:var(--r-bg)!important;color:var(--r-ink)!important;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 ::selection{background:var(--r-accent);color:var(--r-accent-ink)}
+html[data-personnel=guard] body.r14 {background-image:repeating-linear-gradient(0deg,rgba(227,217,252,.035) 0 1px,transparent 1px 3px)!important}
+html[data-personnel=teacher] body.r14 {background-image:none!important}
+html[data-personnel=manager] body.r14 {background-image:url(r14-m-grain.png)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(h1,h2,h3){font-family:var(--r-head)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #custia-lang{border-color:var(--r-accent)!important;background:var(--r-panel)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #custia-lang button{color:var(--r-ink)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #custia-lang button[aria-pressed=true]{background:var(--r-accent)!important;color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 a[aria-label="Custia Mail"]{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;font-family:var(--r-label)!important;border-radius:var(--r-btn)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(.ann-notify-toggle,.navicon){background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-notify-panel{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 dialog{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]){background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:min(var(--r-rad),14px)!important;font-family:var(--r-body)!important}
+html[data-personnel=teacher] body.r14 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]){border:2px solid #250209!important}
+.r14-band{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,36%);gap:clamp(20px,5vw,64px);align-items:end;max-width:1180px;margin:0 auto;padding:clamp(34px,6vw,80px) clamp(18px,4.5vw,56px) clamp(18px,3vw,32px);box-sizing:border-box;text-align:left}
+.r14-band .k{margin:0;font:500 12px var(--r-label);letter-spacing:.24em;color:var(--r-muted)}
+.r14-band h1{margin:12px 0 0!important;font-size:clamp(46px,8.4vw,104px)!important;line-height:.94!important;color:var(--r-ink)!important}
+.r14-band p.s{margin:16px 0 0;max-width:520px;font:300 clamp(15px,1.6vw,18px)/1.7 var(--r-body);color:var(--r-ink);opacity:.82}
+.r14-band figure{margin:0;position:relative;height:clamp(180px,26vw,320px);overflow:hidden}
+.r14-band figure img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:720px){.r14-band{grid-template-columns:1fr}.r14-band figure{height:200px}}
+html[data-personnel=guard] body.r14 .r14-band h1{font-weight:900!important;letter-spacing:.02em!important;text-shadow:0 0 18px rgba(191,64,250,.75),0 0 2px #fff}
+html[data-personnel=guard] body.r14 .r14-band figure{border-radius:38px/30px;box-shadow:var(--r-glow)}
+html[data-personnel=guard] body.r14 .r14-band figure::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(227,217,252,.06) 0 1px,transparent 1px 3px)}
+html[data-personnel=teacher] body.r14 .r14-band h1{font-weight:800!important}
+html[data-personnel=teacher] body.r14 .r14-band figure{border:10px solid #fff;box-shadow:0 10px 24px rgba(37,2,9,.18);transform:rotate(2deg)}
+html[data-personnel=teacher] body.r14 .r14-band .k{font-size:11px;letter-spacing:.04em}
+html[data-personnel=manager] body.r14 .r14-band h1{font-weight:400!important;letter-spacing:-.045em!important}
+html[data-personnel=manager] body.r14 .r14-band h1 em{font:italic 400 1.1em var(--r-serif);letter-spacing:-.01em}
+html[data-personnel=manager] body.r14 .r14-band figure{-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.r14-cut span{display:inline-block;padding:.02em .12em;margin:0 .02em;line-height:1.05}
+.r14-cut span.w{padding:0;margin:0 .22em .08em 0;background:none!important;white-space:nowrap;transform:none!important}
+
+/* ---------- HOME ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-home>header.beta-header{background:var(--r-bg)!important;color:var(--r-ink)!important;border-bottom:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-home>header.beta-header *{color:var(--r-ink)!important;border-color:var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-wordmark{font-family:var(--r-head)!important;letter-spacing:.28em!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-brand svg{color:var(--r-accent)!important;fill:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-meta span,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-description{font-family:var(--r-label)!important;letter-spacing:.14em!important;font-size:11px!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-online::before{background:var(--r-live)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home{background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>:is(.hero,.intro,.portals,#cv14-none){background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero{position:relative;border:0!important;overflow:hidden}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .carousel{background:transparent!important;min-height:clamp(560px,74vh,820px)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero :is(.beta-hero-picture,.beta-archive,.slidecontrols),html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .carousel img.slide{visibility:hidden!important;opacity:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .beta-archive,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .slidecontrols{display:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .carousel::after{display:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-copy{z-index:3!important;background:none!important;color:var(--r-ink)!important;max-width:min(620px,54%)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-kicker{font:500 12px var(--r-label)!important;letter-spacing:.24em!important;color:var(--r-muted)!important;background:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-title,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-title span{font-family:var(--r-head)!important;color:var(--r-ink)!important;white-space:normal!important;letter-spacing:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home :is(.beta-hero-motto,.beta-hero-note){color:var(--r-muted)!important;font-family:var(--r-label)!important;border-color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-rule{background:var(--r-accent)!important}
+.r14-hero{position:absolute;right:clamp(16px,5vw,64px);top:clamp(30px,6vh,70px);bottom:clamp(110px,14vh,140px);width:min(42vw,520px);z-index:2;pointer-events:none}
+.r14-hero img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.r14-hero{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:340px;margin:0 16px 24px}html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home .beta-hero-copy{max-width:none!important;position:relative!important;inset:auto!important;padding:34px 18px 24px!important}html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.hero .carousel{min-height:0!important;height:auto!important}}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals{background:transparent!important;border-top:1px solid var(--r-line)!important;border-bottom:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals .portalbutton{background:transparent!important;color:var(--r-ink)!important;border-color:var(--r-line)!important;font-family:var(--r-label)!important;letter-spacing:.14em!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals .portalbutton span:first-child{background:transparent!important;color:var(--r-accent)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals .portalbutton svg{stroke:currentColor!important;color:inherit!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals .portalbutton.central{background:var(--r-accent)!important;color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .portals .portalbutton.central span:first-child{color:var(--r-accent-ink)!important;border-color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .beta-nav-index{color:var(--r-muted)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro{border-color:var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article{background:transparent!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article small{font:500 12px var(--r-label)!important;letter-spacing:.2em!important;color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article h2{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article h2::after{background:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article p{color:var(--r-ink)!important;opacity:.85;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro article :is(a,button){color:var(--r-accent)!important;border-color:var(--r-accent)!important;background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro .number{border:0!important;overflow:hidden!important;border-radius:var(--r-rad)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro .number img{opacity:1!important;filter:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home>.intro .number span{font-family:var(--r-head)!important;opacity:1!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information{background:var(--r-bg)!important;color:var(--r-ink)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-intro small{font:500 12px var(--r-label)!important;letter-spacing:.2em!important;color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-intro h2{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-intro h2::after{background:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-intro :is(p,li){color:var(--r-ink)!important;opacity:.85;border-color:var(--r-line)!important;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .tablet{border:0!important;box-shadow:var(--r-glow)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .screen{background:var(--r-panel)!important;color:var(--r-ink)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .screen *{border-color:var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-status,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-status *{color:var(--r-muted)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-subtitle{font-family:var(--r-label)!important;color:var(--r-muted)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #desktop h3{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #apps .app{background:transparent!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:min(var(--r-rad),14px)!important;box-shadow:none!important;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #apps .app :is(svg,img,i){filter:none!important;color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-dock{background:var(--r-bg)!important;border-radius:999px!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-dock button{color:var(--r-ink)!important;background:transparent!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information .terminal-dock button.active{background:var(--r-accent)!important;color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #appwindow{background:var(--r-panel)!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #appwindow .windowbar{background:var(--r-accent)!important;color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #information #appwindow :is(h3,p,li,span,small){color:inherit!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy{background:var(--r-bg)!important;color:var(--r-ink)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy header{background:transparent!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy header small{font:500 12px var(--r-label)!important;color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy header h2{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy text{font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #home #hierarchy :is(.hierarchy-caption,p){color:var(--r-muted)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(#contact,.contact){background:var(--r-bg)!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .contactgrid button{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14>footer{background:transparent!important;color:var(--r-muted)!important;border-top:1px solid var(--r-line)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #navigation{background:var(--r-bg)!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #navigation :is(a,button){color:var(--r-ink)!important;font-family:var(--r-head)!important;border-color:var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #navigation small{color:var(--r-accent)!important;font-family:var(--r-label)!important}
+
+/* guard home */
+html[data-personnel=guard] body.r14 #home .beta-hero-title,html[data-personnel=guard] body.r14 #home .beta-hero-title span{font-weight:900!important;text-shadow:0 0 18px rgba(191,64,250,.75),0 0 2px #fff;font-size:clamp(40px,6.4vw,92px)!important;line-height:.95!important}
+html[data-personnel=guard] body.r14 .r14-hero{width:min(38vw,460px)}
+html[data-personnel=guard] body.r14 #home .beta-hero-copy{max-width:min(600px,52%)!important}
+html[data-personnel=guard] body.r14 .r14-hero{border-radius:44px;overflow:hidden;box-shadow:var(--r-glow)}
+html[data-personnel=guard] body.r14 .r14-hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(227,217,252,.07) 0 1px,transparent 1px 3px)}
+.r14-hud{position:absolute;left:20px;right:20px;top:16px;display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#E3D9FC;z-index:2}
+.r14-hud b{color:#ff5d8f;font-weight:500}
+.r14-reticle{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border:1px solid rgba(227,217,252,.8);z-index:2}
+html[data-personnel=guard] body.r14 .portals .portalbutton{border-radius:0!important}
+html[data-personnel=guard] body.r14 #home>.intro .number{box-shadow:var(--r-glow)}
+html[data-personnel=guard] body.r14 #home>.intro .number span{color:#E3D9FC!important;text-shadow:0 0 18px rgba(191,64,250,.75)}
+html[data-personnel=guard] body.r14 #home #information .tablet{background:#120c22!important;border-radius:36px!important}
+html[data-personnel=guard] body.r14 #home #information #apps .app{border-color:rgba(227,217,252,.45)!important;box-shadow:0 0 14px rgba(191,64,250,.18)!important}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art polygon{fill:#0b0816!important;stroke:rgba(227,217,252,.55)!important;stroke-width:1!important}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art path{stroke:rgba(227,217,252,.35)!important}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art rect{fill:#0b0816!important}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art text{fill:#E3D9FC!important}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(4) polygon{fill:#BF40FA!important;filter:drop-shadow(0 0 12px rgba(191,64,250,.8))}
+html[data-personnel=guard] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(4) text{fill:#040607!important}
+
+/* teacher home */
+html[data-personnel=teacher] body.r14.beta-home>header.beta-header{border-bottom:3px solid #250209!important}
+html[data-personnel=teacher] body.r14 #home .beta-hero-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+.r14-ransom{display:block;font:800 clamp(30px,5.2vw,76px)/1.1 'Bricolage Grotesque',sans-serif;color:#250209;margin:18px 0 10px}
+html[data-personnel=teacher] body.r14 .r14-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;background:#89235B;border-radius:6px;box-shadow:0 20px 40px rgba(137,35,91,.25);box-sizing:border-box}
+.r14-locker{position:relative;background:linear-gradient(90deg,#d8027f,#F10291 30%,#e00287);border-radius:4px;display:flex;flex-direction:column;align-items:center;padding-top:20px;gap:6px;overflow:hidden}
+.r14-locker i{width:70%;height:5px;background:#9b0560;border-radius:3px}
+.r14-locker b{position:absolute;right:12px;top:48%;width:10px;height:40px;background:#FFF3F2;border-radius:3px}
+.r14-locker small{position:absolute;left:16px;bottom:18px;font:400 13px 'Silkscreen',monospace;color:#FFF3F2}
+.r14-sticker{position:absolute;left:14%;top:34%;background:#FFF3F2;color:#250209;padding:8px 10px;transform:rotate(4deg);font:800 clamp(14px,1.6vw,20px)/1 'Bricolage Grotesque',sans-serif;border-radius:10px;box-shadow:0 3px 0 #250209}
+.r14-locker img{position:absolute;left:12%;top:30%;width:74%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #fff;transform:rotate(-8deg)}
+html[data-personnel=teacher] body.r14 .portals{border-top:0!important;border-bottom:3px solid #250209!important;align-items:end}
+html[data-personnel=teacher] body.r14 .portals .portalbutton{border-radius:16px 16px 0 0!important;background:#FFCAE4!important;margin:0 4px!important;border:0!important;font-family:'Kanit',sans-serif!important;letter-spacing:.02em!important;font-weight:600!important}
+html[data-personnel=teacher] body.r14 .portals .portalbutton.central{background:#F10291!important;color:#FFF3F2!important}
+html[data-personnel=teacher] body.r14 .portals .portalbutton span:first-child{border:0!important;color:#89235B!important}
+html[data-personnel=teacher] body.r14 #home>.intro{background-image:url(r14-t-paper.jpg)!important;background-size:600px!important}
+html[data-personnel=teacher] body.r14 #home>.intro article{background:#FFF3F2!important;border-radius:0 20px 20px 20px;padding:clamp(20px,3vw,36px)!important;box-shadow:var(--r-glow)}
+html[data-personnel=teacher] body.r14 #home>.intro .number{border:10px solid #fff!important;transform:rotate(1.5deg);box-shadow:0 10px 24px rgba(37,2,9,.16)!important;border-radius:0!important}
+html[data-personnel=teacher] body.r14 #home>.intro .number span{color:#fff!important;text-shadow:0 2px 10px rgba(37,2,9,.4)}
+html[data-personnel=teacher] body.r14 #home #information .tablet{background:#89235B!important;border-radius:36px!important}
+html[data-personnel=teacher] body.r14 #home #information .screen{background-image:linear-gradient(#f6c9dc 1px,transparent 1px),linear-gradient(90deg,#f6c9dc 1px,transparent 1px)!important;background-size:32px 32px!important}
+html[data-personnel=teacher] body.r14 #home #information #apps .app{background:#fff!important;border:2px solid #250209!important}
+html[data-personnel=teacher] body.r14 #home #information .terminal-dock{background:#250209!important}
+html[data-personnel=teacher] body.r14 #home #information .terminal-dock button{color:#FFCAE4!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy{background:#250209!important;color:#FFF3F2!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy header h2{color:#FFF3F2!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art polygon{fill:#5c1f3c!important;stroke:#FFCAE4!important;stroke-width:1!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art path{stroke:#FFCAE4!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art rect{fill:#5c1f3c!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art text{fill:#FFCAE4!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(5) polygon{fill:#F10291!important}
+html[data-personnel=teacher] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(5) text{fill:#FFF3F2!important}
+html[data-personnel=teacher] body.r14 .contactgrid button{border:2px solid #250209!important}
+
+/* manager home */
+html[data-personnel=manager] body.r14 #home>:is(.hero,#cv14-none){background:#efeeec url(r14-m-grain.png)!important;color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home>.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,#0a0a0a);z-index:2;pointer-events:none}
+html[data-personnel=manager] body.r14 #home .beta-hero-copy,html[data-personnel=manager] body.r14 #home .beta-hero-copy *,html[data-personnel=manager] body.r14 #home .beta-hero-title,html[data-personnel=manager] body.r14 #home .beta-hero-title span,html[data-personnel=manager] body.r14 #home :is(.beta-hero-kicker,.beta-hero-motto,.beta-hero-note){color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home .beta-hero-title span:first-child{font:400 clamp(70px,13vw,180px)/.86 var(--r-serif)!important;text-transform:capitalize!important;letter-spacing:-.02em!important;display:block}
+html[data-personnel=manager] body.r14 #home .beta-hero-title span:last-child{font:500 clamp(48px,9vw,124px)/.9 'Inter Tight',sans-serif!important;letter-spacing:-.05em!important;text-transform:none!important;display:block}
+html[data-personnel=manager] body.r14 #home .beta-hero-kicker::before{content:'( '}html[data-personnel=manager] body.r14 #home .beta-hero-kicker::after{content:' )'}
+html[data-personnel=manager] body.r14 .r14-hero{left:50%;right:auto;width:min(46vw,620px);margin-left:max(-23vw,-310px);top:0;bottom:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);z-index:1}
+@media(max-width:760px){html[data-personnel=manager] body.r14 .r14-hero{left:auto;margin:0 16px 24px;width:auto}html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .r14-hero{width:auto!important}}
+html[data-personnel=manager] body.r14 .portals{background:#0a0a0a!important;position:relative;z-index:3}
+html[data-personnel=manager] body.r14 .portals .portalbutton{font:400 clamp(18px,2vw,26px) 'Instrument Serif',serif!important;letter-spacing:0!important;border-radius:0!important}
+html[data-personnel=manager] body.r14 .portals .portalbutton span:first-child{border:0!important;color:var(--r-muted)!important}
+html[data-personnel=manager] body.r14 .portals .portalbutton.central{font-style:italic!important}
+html[data-personnel=manager] body.r14 #home>.intro article h2{font-weight:400!important;letter-spacing:-.04em!important}
+html[data-personnel=manager] body.r14 #home>.intro article small::before{content:'['}html[data-personnel=manager] body.r14 #home>.intro article small::after{content:']'}
+html[data-personnel=manager] body.r14 #home>.intro .number img{filter:grayscale(1) contrast(1.1)!important}
+html[data-personnel=manager] body.r14 #home>.intro .number span{font:italic 400 clamp(70px,9vw,120px) var(--r-serif)!important;color:#f2f1ef!important}
+html[data-personnel=manager] body.r14 #home #information .tablet{background:transparent!important;border:1px solid #f2f1ef!important;border-radius:30px!important;box-shadow:none!important}
+html[data-personnel=manager] body.r14 #home #information #apps .app{border-radius:0!important}
+html[data-personnel=manager] body.r14 #home #information #apps .app :is(svg,img,i){filter:grayscale(1)!important;color:#f2f1ef!important}
+html[data-personnel=manager] body.r14 #home #hierarchy{background:#efeeec url(r14-m-grain.png)!important;color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home #hierarchy header :is(h2,small){color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art polygon{fill:#d9d8d5!important;stroke:#0a0a0a!important;stroke-width:.6!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art path{stroke:#9a9997!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art rect{fill:#efeeec!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art text{fill:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(3) polygon{fill:#0a0a0a!important}
+html[data-personnel=manager] body.r14 #home #hierarchy .beta-rank-art:nth-of-type(3) text{fill:#efeeec!important}
+
+/* ---------- STAGE 12 SHELL: mail / missions / announcements ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-shell{background:var(--r-bg)!important;color:var(--r-ink)!important;border-bottom:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-brand{color:var(--r-ink)!important;font-family:var(--r-head)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-brand svg{color:var(--r-accent)!important;fill:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-brand small{color:var(--r-muted)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-tabs{border-top:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-tabs a{color:var(--r-muted)!important;font-family:var(--r-label)!important;letter-spacing:.12em!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .c12-tabs a[aria-current=page]{color:var(--r-ink)!important;border-color:var(--r-accent)!important}
+html[data-personnel=teacher] body.r14 .c12-shell{border-bottom:3px solid #250209!important}
+html[data-personnel=teacher] body.r14 .c12-tabs a{font-family:'Kanit',sans-serif!important;font-weight:600!important;letter-spacing:.02em!important;background:#FFCAE4;border-radius:12px 12px 0 0;margin:0 2px;color:#250209!important}
+html[data-personnel=teacher] body.r14 .c12-tabs a[aria-current=page]{background:#F10291;color:#FFF3F2!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.c12 :is(main,.ann-main,.routepage,#mail){background:transparent!important;color:var(--r-ink)!important;border:0!important;box-shadow:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(.missionbrand,.ann-header,.ann-brand,#mail>.brand){display:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.c12 button{font-family:var(--r-label)!important}
+html[data-personnel=teacher] body.r14.c12 button{font-family:'Kanit',sans-serif!important;font-weight:600}
+/* missions */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionfilters{background:transparent!important;border:0!important;box-shadow:none!important;gap:6px!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionfilters button{background:transparent!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionfilters button[aria-pressed=true]{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border-color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(#create-toggle,.mission-create-wrap>button){background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border:0!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missioncard{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important;box-shadow:var(--r-glow)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missioncard h3{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missioncard small{color:var(--r-muted)!important;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionenvelope{color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionstatus{font-family:var(--r-label)!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missioncount{font-family:var(--r-head)!important;color:var(--r-ink)!important;background:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionaccept{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border:0!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .missionremove13{border-color:var(--r-accent)!important;color:var(--r-accent)!important;border-radius:var(--r-btn)!important;background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #missiondetail,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #create{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #missiondetail svg{color:var(--r-accent)!important}
+html[data-personnel=guard] body.r14 .missioncard{border:0!important}
+html[data-personnel=guard] body.r14 .missioncard h3{font-family:'Orbitron',sans-serif!important;font-weight:700!important}
+html[data-personnel=guard] body.r14 .missionstatus i{box-shadow:0 0 8px currentColor}
+html[data-personnel=teacher] body.r14 .missioncard{background-image:repeating-linear-gradient(#fff 0 30px,#f6c9dc 30px 31px)!important;border:0!important;transform:rotate(-.6deg)}
+html[data-personnel=teacher] body.r14 .missioncard:nth-child(even){transform:rotate(.8deg)}
+html[data-personnel=teacher] body.r14 .missioncard h3{font-weight:800!important}
+html[data-personnel=manager] body.r14 .missioncard{border:0!important;border-top:1px solid #f2f1ef!important;box-shadow:none!important;background:transparent!important}
+html[data-personnel=manager] body.r14 .missioncard h3{font-weight:500!important;letter-spacing:-.03em!important}
+html[data-personnel=manager] body.r14 .missionstatus{font-size:11px!important;letter-spacing:.08em!important}
+/* announcements */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #ann-filters{display:flex!important;gap:6px!important;flex-wrap:wrap}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #ann-filters button{background:transparent!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #ann-filters button[aria-pressed=true]{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border-color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-actions button{background:transparent!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important;box-shadow:var(--r-glow)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card::before{display:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card small{color:var(--r-muted)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card h2{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card p{color:var(--r-ink)!important;opacity:.85;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .ann-card button{background:transparent!important;color:var(--r-accent)!important;border:0!important;border-bottom:1px solid var(--r-accent)!important;border-radius:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #ann-detail,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #ann-form{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important}
+html[data-personnel=guard] body.r14 .ann-card{border:0!important}
+html[data-personnel=guard] body.r14 .ann-card h2{font-family:'Orbitron',sans-serif!important;font-weight:700!important}
+html[data-personnel=guard] body.r14 .ann-card.pinned{box-shadow:0 0 0 1px #BF40FA,0 0 50px rgba(191,64,250,.35)!important;border-radius:34px/26px!important}
+html[data-personnel=teacher] body.r14 .ann-card{border:0!important;transform:rotate(-.8deg)}
+html[data-personnel=teacher] body.r14 .ann-card:nth-child(even){transform:rotate(1deg);--staff-panel:#FFCAE4;background:#FFCAE4!important}
+html[data-personnel=teacher] body.r14 .ann-card.pinned{--staff-panel:#fff;background:#fff!important;box-shadow:0 12px 26px rgba(37,2,9,.18)!important}
+html[data-personnel=teacher] body.r14 .ann-card h2{font-weight:800!important}
+html[data-personnel=manager] body.r14 .ann-card{background:#141414!important;border:0!important;box-shadow:none!important}
+html[data-personnel=manager] body.r14 .ann-card.pinned{--staff-panel:#efeeec;--staff-ink:#0a0a0a;background:#efeeec!important;color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 .ann-card.pinned :is(h2,p,small){color:#0a0a0a!important}
+html[data-personnel=manager] body.r14 .ann-card h2{font:italic 400 clamp(28px,3.4vw,44px)/1.05 var(--r-serif)!important}
+/* mail */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail{max-width:1100px!important;margin:0 auto!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail button{background:transparent!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-btn)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail button:hover{background:var(--r-accent)!important;color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail .entry{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important;box-shadow:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail .entry strong{color:var(--r-ink)!important;font-family:var(--r-head)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail .entry small{color:var(--r-muted)!important;font-family:var(--r-body)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail .bubble{background:var(--r-panel)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:min(var(--r-rad),16px)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail :is(.bubble.mine,.mine .bubble){background:var(--r-accent2)!important;color:#fff!important}
+html[data-personnel=teacher] body.r14 #mail :is(.bubble.mine,.mine .bubble){background:#F10291!important}
+html[data-personnel=manager] body.r14 #mail :is(.bubble.mine,.mine .bubble){background:#f2f1ef!important;color:#0a0a0a!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #mail .day{color:var(--r-muted)!important;font-family:var(--r-label)!important}
+html[data-personnel=guard] body.r14 #mail .entry{border:0!important;box-shadow:var(--r-glow)!important}
+html[data-personnel=teacher] body.r14 #mail .entry{border:0!important;box-shadow:0 6px 14px rgba(37,2,9,.08)!important}
+html[data-personnel=manager] body.r14 #mail .entry{--staff-panel:transparent;border:0!important;border-bottom:1px solid #3a3a3a!important;background:transparent!important}
+html[data-personnel=manager] body.r14 #mail .entry small{font:italic 400 18px var(--r-serif)!important}
+
+/* ---------- LEADERBOARD ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09>header{background:var(--r-bg)!important;color:var(--r-ink)!important;border-bottom:1px solid var(--r-line)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09>header *{color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 .routepage{background:transparent!important;color:var(--r-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 .routepage>h1{display:none!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 .routepage>a{color:var(--r-accent)!important;font-family:var(--r-label)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 table{border-collapse:collapse!important;background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 th{font:500 11px var(--r-label)!important;letter-spacing:.16em!important;color:var(--r-muted)!important;border-bottom:1px solid var(--r-accent)!important;background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 td{border-bottom:1px solid var(--r-line)!important;color:var(--r-ink)!important;font:400 clamp(15px,1.6vw,18px) var(--r-body)!important;padding:16px 8px!important;background:transparent!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 td:first-child{font:700 clamp(18px,2vw,24px) var(--r-head)!important;color:var(--r-accent)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.beta-rank09 td a{color:var(--r-ink)!important}
+html[data-personnel=manager] body.r14.beta-rank09 td:first-child{font:italic 400 28px var(--r-serif)!important;color:#f2f1ef!important}
+.r14-podium{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(10px,2.4vw,30px);align-items:end;max-width:960px;margin:6px auto 44px;padding:0 clamp(0px,2vw,20px);text-align:center}
+.r14-podium article{min-width:0}
+.r14-podium .box{display:grid;place-items:center;font:900 clamp(40px,8vw,96px)/1 var(--r-head)}
+.r14-podium b{display:block;margin-top:12px;font:700 clamp(13px,1.8vw,22px) var(--r-head);overflow-wrap:anywhere;color:var(--r-ink)}
+.r14-podium span.m{display:block;margin-top:4px;font:500 clamp(11px,1.3vw,14px) var(--r-label);color:var(--r-muted)}
+html[data-personnel=guard] body.r14 .r14-podium .box{border-radius:30px/24px;background:#1b1036;box-shadow:var(--r-glow);color:#E3D9FC;text-shadow:0 0 18px rgba(191,64,250,.75)}
+html[data-personnel=guard] body.r14 .r14-podium .p1 .box{background:url(r14-g-halftone.jpg) center/cover;box-shadow:0 0 0 2px #BF40FA,0 0 40px rgba(191,64,250,.55)}
+html[data-personnel=teacher] body.r14 .r14-podium .box{background:linear-gradient(90deg,#d8027f,#F10291 30%,#e00287);border-radius:6px;color:#FFF3F2;box-shadow:inset 0 0 0 10px #89235B}
+html[data-personnel=teacher] body.r14 .r14-podium .p1 .box{box-shadow:inset 0 0 0 10px #89235B,0 0 0 4px #FFCAE4}
+html[data-personnel=manager] body.r14 .r14-podium .box{font:italic 400 clamp(48px,9vw,110px)/1 'Instrument Serif',serif;color:#f2f1ef;border-top:1px solid #f2f1ef;background:transparent}
+html[data-personnel=manager] body.r14 .r14-podium .p1 .box{background:url(r14-m-dither2.png) center/cover;color:#0a0a0a;filter:invert(1)}
+html[data-personnel=manager] body.r14 .r14-podium .p1 .box span{filter:invert(1)}
+
+/* ---------- DATABASE: prisoner side recolor only ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.db13{background-color:var(--db-bg)!important;color:var(--db-ink)!important;--staff-bg:var(--db-bg);--staff-panel:var(--db-bg);--staff-ink:var(--db-ink);--staff-line:var(--db-line);--staff-muted:var(--db-muted);--staff-head:var(--db-bg);--staff-head-ink:var(--db-ink);--logo-hole:var(--db-bg)}
+html[data-personnel=teacher] body.r14.db13{background-image:none!important}
+html[data-personnel=guard] body.db13.db13{--db-red:#BF40FA;--db-seven:#5B2A62;--db-seven-deep:#2a0f3d;--db-bg:#0c0816;--db-ink:#E3D9FC;--db-muted:#a99bd6;--db-line:#3a2a5c;--db-chip:transparent;--db-cap:#1d1433;--db-win:#140d24;--db-logo:#4b3d78;--db-hole:#0c0816}
+html[data-personnel=guard][data-custia-theme] body.db13.db13{--db-bg:#0c0816;--db-ink:#E3D9FC;--db-muted:#a99bd6;--db-line:#3a2a5c;--db-cap:#1d1433;--db-win:#140d24;--db-logo:#4b3d78;--db-hole:#0c0816}
+html[data-personnel=teacher] body.db13.db13{--db-red:#F10291;--db-seven:#89235B;--db-seven-deep:#5c1f3c;--db-bg:#FFF3F2;--db-ink:#250209;--db-muted:#89235B;--db-line:#e9b3cc;--db-chip:#FFFFFF;--db-cap:#FFCAE4;--db-win:#FFFFFF;--db-logo:#e9a8c6;--db-hole:#FFF3F2}
+html[data-personnel=teacher][data-custia-theme=dark] body.db13.db13{--db-bg:#250209;--db-ink:#FFF3F2;--db-muted:#f0b8d4;--db-line:#5c1f3c;--db-chip:transparent;--db-cap:transparent;--db-win:transparent;--db-logo:#89235B;--db-hole:#250209}
+html[data-personnel=manager] body.db13.db13{--db-red:#0a0a0a;--db-seven:#efeeec;--db-seven-deep:#cfcecb;--db-bg:#efeeec;--db-ink:#0a0a0a;--db-muted:#5a5a5a;--db-line:#cfcecb;--db-chip:#f7f6f4;--db-cap:#dcdbd8;--db-win:#f7f6f4;--db-logo:#9a9997;--db-hole:#efeeec}
+html[data-personnel=manager][data-custia-theme=dark] body.db13.db13{--db-red:#f2f1ef;--db-seven:#efeeec;--db-bg:#0a0a0a;--db-ink:#f2f1ef;--db-muted:#8a8a8a;--db-line:#2a2a2a;--db-chip:transparent;--db-cap:transparent;--db-win:transparent;--db-logo:#3a3a3a;--db-hole:#0a0a0a}
+html[data-personnel=manager] body.db13 .db13-seven,html[data-personnel=manager] body.db13 .db13-seven *{color:#0a0a0a!important}
+html[data-personnel=manager] body.db13 .db13-seven .db13-scard{filter:grayscale(1)}
+html[data-personnel=manager] body.db13 .db13-glow{background:currentColor!important;box-shadow:none!important}
+
+/* ---------- PORTAL / USER PROFILE ---------- */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .pf13 .pf13-logout{color:var(--r-accent-ink)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 #online-create,html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .online-create{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border-radius:var(--r-btn)!important;border:0!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .pf13{--bg:var(--r-bg);--ink:var(--r-ink);--muted:var(--r-muted);--line:var(--r-line);--field:var(--r-panel);--ring:var(--r-line);--disc:var(--r-panel);--logo:var(--r-muted);--hole:var(--r-bg);--red:var(--r-accent);font-family:var(--r-label)!important}
+html[data-personnel][data-custia-theme=dark] body.r14 .pf13{--bg:var(--r-bg);--ink:var(--r-ink);--muted:var(--r-muted);--line:var(--r-line);--field:var(--r-panel);--disc:var(--r-panel)}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .pf13 :is(h1,h2,.pf13-name,.pf13-user){font-family:var(--r-head)!important}
+html[data-personnel=guard] body.r14 .pf13 .pf13-avatar{box-shadow:0 0 0 2px #E3D9FC,0 0 36px rgba(191,64,250,.6)!important}
+html[data-personnel=teacher] body.r14 .pf13{background-image:url(r14-t-paper.jpg)!important;background-size:600px!important}
+html[data-personnel=teacher] body.r14 .pf13 textarea{background-image:repeating-linear-gradient(#fff 0 29px,#f6c9dc 29px 30px)!important;line-height:30px!important}
+html[data-personnel=manager] body.r14 .pf13 :is(h1,.pf13-name,.pf13-user){font-family:'Anton',sans-serif!important;letter-spacing:.01em!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .fp13{--fp-red:var(--r-accent)}
+
+/* Thai: no wide tracking */
+html[lang=th]:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 :is(.r14-band .k,.c12-tabs a,.missionstatus,.ann-card small,th,.portals .portalbutton,.beta-hero-kicker){letter-spacing:.03em!important}

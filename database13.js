@@ -172,6 +172,7 @@
   function card(r, i, code) {
     const b = btn('db13-card');
     if (isNpc(r)) b.classList.add('is-npc');
+    if (isStaff(r)) { b.classList.add('is-staff'); b.dataset.role = String(r.Role || '').toLowerCase(); }
     b.setAttribute('aria-label', `${nameOf(r)} ${r.id || ''}`);
     b.append(el('span', 'db13-no', pad(i + 1)));
     const cap = el('span', 'db13-cap');
@@ -187,7 +188,7 @@
     meta.append(el('span', '', 'C-' + pad(code)), zoneTag);
     win.append(meta);
     const plate = el('span', 'db13-plate');
-    plate.append(barcode(r.id), el('strong', 'db13-name', nameOf(r)), el('b', 'db13-num', String(r.id ?? '—')));
+    plate.append(barcode(r.id), el('strong', 'db13-name', nameOf(r)), el('b', 'db13-num', isStaff(r) && /^guard$/i.test(r.Role || '') ? 'GUARD' : String(r.id ?? '—')));
     const h = handleOf(r);
     plate.append(el('small', 'db13-handle', h || ' '));
     cap.append(win, plate);
@@ -265,6 +266,7 @@
     sevenBtn.setAttribute('aria-pressed', String(seventh));
     catRow.hidden = state.side === 'personnel';
     body.classList.toggle('db13-in-seven', seventh);
+    body.classList.toggle('db13-personnel', state.side === 'personnel');
 
     host.replaceChildren();
     host.dataset.view = seventh ? 'seven' : 'grid';

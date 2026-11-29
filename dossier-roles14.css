@@ -1,0 +1,125 @@
+/* CUSTIA Stage 14.4 — staff & The Seven files + Personnel zone.
+   Shown to EVERY viewer (prisoners included): the look follows the character, not the viewer. */
+
+/* ===== Guard file — Nightwatch Grid ===== */
+#dossier13[data-theme=guard]{--red:#BF40FA;--paper:#0e0a1a;--folder:#120c22;--mono:'JetBrains Mono','IBM Plex Mono',monospace;--cond:'Orbitron','Chakra Petch',sans-serif;--thai:'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:#E3D9FC}
+#dossier13[data-theme=guard] .dz-tab{background:#0b0816!important;color:#a99bd6!important;border-radius:0!important;box-shadow:0 0 0 1px #3a2a5c}
+#dossier13[data-theme=guard] .dz-tab[aria-pressed=true]{background:#BF40FA!important;color:#040607!important}
+#dossier13[data-theme=guard] .dz-folder{box-shadow:0 0 0 1px #4928C2,0 0 50px rgba(73,40,194,.35)!important;background-image:repeating-linear-gradient(0deg,rgba(227,217,252,.04) 0 1px,transparent 1px 3px)}
+#dossier13[data-theme=guard] .dz-foldertab{background:#120c22;color:#BF40FA;box-shadow:0 -1px 0 #4928C2}
+#dossier13[data-theme=guard] .dz-body{background:#040607 url(r14-g-halftone.jpg) center/cover;box-shadow:0 0 0 1px rgba(227,217,252,.5)}
+#dossier13[data-theme=guard] .dz-body[data-empty]::after{content:'';position:absolute;inset:0;background:rgba(4,6,7,.55)}
+#dossier13[data-theme=guard] :is(.dz-bodyicon,.dz-bodycap){position:relative;z-index:1;color:#E3D9FC;fill:#E3D9FC}
+#dossier13[data-theme=guard] .dz-clip{border-color:#E3D9FC;filter:drop-shadow(0 0 6px #BF40FA)}
+#dossier13[data-theme=guard] .dz-polaroid{background:#E3D9FC;box-shadow:0 0 24px rgba(191,64,250,.45)}
+#dossier13[data-theme=guard] .dz-tape{background:#4928C2}
+#dossier13[data-theme=guard] .dz-polaroid figcaption{color:#4928C2}
+#dossier13[data-theme=guard] .dz-sheet{box-shadow:0 0 0 1px rgba(227,217,252,.6),0 0 40px rgba(191,64,250,.25),10px 12px 0 #E3D9FC;color:#E3D9FC;background-image:repeating-linear-gradient(0deg,rgba(227,217,252,.04) 0 1px,transparent 1px 3px)}
+#dossier13[data-theme=guard] .dz-sheethead{border-color:#E3D9FC}
+#dossier13[data-theme=guard] .dz-name{color:#fff!important;font-weight:900!important;font-size:clamp(34px,5vw,56px)!important;text-shadow:0 0 18px rgba(191,64,250,.75)}
+#dossier13[data-theme=guard] .dz-sub{color:#a99bd6}
+#dossier13[data-theme=guard] .dz-zone{font:900 clamp(28px,4vw,42px) 'Orbitron',sans-serif;color:#BF40FA}
+#dossier13[data-theme=guard] .dz-no{font:900 clamp(18px,2.6vw,28px) 'Orbitron',sans-serif;color:#E3D9FC}
+#dossier13[data-theme=guard] .dz-class{color:#a99bd6}
+#dossier13[data-theme=guard] .dz-bar{background:#E3D9FC!important;color:#040607!important}
+#dossier13[data-theme=guard] .dz-info p{border-color:rgba(227,217,252,.3)}
+#dossier13[data-theme=guard] .dz-info span{color:#a99bd6}
+#dossier13[data-theme=guard] .dz-subtabs{background:#E3D9FC!important}
+#dossier13[data-theme=guard] .dz-subtabs button{color:#040607!important}
+#dossier13[data-theme=guard] .dz-subtabs button[aria-pressed=true]{background:#BF40FA!important;color:#040607!important}
+#dossier13[data-theme=guard] .dz-card{border-color:rgba(227,217,252,.45)}
+#dossier13[data-theme=guard] .dz-card p{color:#a99bd6}
+#dossier13[data-theme=guard] .dz-warden{color:#E3D9FC}
+#dossier13[data-theme=guard] .dz-stamp{font-family:'Orbitron',sans-serif;font-weight:900;box-shadow:0 0 16px rgba(191,64,250,.5)}
+/* guard player: memory card */
+#dossier13[data-theme=guard] .dz-tapebtn{background:linear-gradient(160deg,rgba(60,52,78,.96),rgba(18,14,30,.98));border-radius:0;clip-path:polygon(8% 0,40% 0,44% 5%,96% 5%,100% 12%,100% 86%,94% 100%,6% 100%,0 90%,0 10%);box-shadow:none;padding:9% 7% 16%;transform:rotate(-6deg)}
+#dossier13[data-theme=guard] .dz-tapebtn::after{content:'';position:absolute;right:6%;bottom:9%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9b8ff,#9a6ae0);box-shadow:0 0 0 3px #040607,0 0 14px rgba(191,64,250,.8)}
+#dossier13[data-theme=guard] .dz-tape-label{background:#c9a6ff;border-radius:0;clip-path:polygon(0 0,100% 0,100% 74%,88% 74%,84% 100%,0 100%);box-shadow:0 0 18px rgba(191,64,250,.6)}
+#dossier13[data-theme=guard] .dz-tape-title{background:transparent;color:#040607;font:900 italic 11px 'Orbitron',sans-serif;border-bottom:1px solid #040607}
+#dossier13[data-theme=guard] .dz-reels{justify-content:flex-start;gap:8%}
+#dossier13[data-theme=guard] .dz-reel:first-child{filter:invert(1) hue-rotate(200deg)}
+#dossier13[data-theme=guard] .dz-reel:last-child{display:none}
+#dossier13[data-theme=guard] .dz-tape-state{color:#040607}
+
+/* ===== Teacher file — Locker Room ===== */
+#dossier13[data-theme=teacher]{--red:#F10291;--paper:#FFF3F2;--folder:#e9a9c6;--mono:'IBM Plex Mono',monospace;--cond:'Bricolage Grotesque','Kanit',sans-serif;--thai:'Kanit',sans-serif}
+#dossier13[data-theme=teacher] .dz-tab{background:#FFCAE4!important;color:#250209!important;font-family:'Kanit',sans-serif!important;font-weight:600!important;letter-spacing:.02em!important;border-radius:14px 14px 0 0!important}
+#dossier13[data-theme=teacher] .dz-tab[aria-pressed=true]{background:#F10291!important;color:#FFF3F2!important}
+#dossier13[data-theme=teacher] .dz-foldertab{background:#e9a9c6;color:#89235B;font-family:'Kanit',sans-serif;font-weight:600}
+#dossier13[data-theme=teacher] .dz-body{background-color:#FFF3F2;background-image:linear-gradient(#f6c9dc 1px,transparent 1px),linear-gradient(90deg,#f6c9dc 1px,transparent 1px);background-size:28px 28px;box-shadow:0 6px 16px rgba(37,2,9,.18)}
+#dossier13[data-theme=teacher] .dz-bodyicon{fill:#250209}
+#dossier13[data-theme=teacher] .dz-clip{border-color:#9a9aa2}
+#dossier13[data-theme=teacher] .dz-tape{background:rgba(255,202,228,.9)}
+#dossier13[data-theme=teacher] .dz-polaroid figcaption{font:600 16px 'Caveat',cursive;letter-spacing:0;color:#89235B}
+#dossier13[data-theme=teacher] .dz-sheet{box-shadow:0 10px 24px rgba(37,2,9,.25),-10px 10px 0 #89235B;color:#250209}
+#dossier13[data-theme=teacher] .dz-sheethead{border-color:#250209;border-bottom-width:2px}
+#dossier13[data-theme=teacher] .dz-name{font:800 clamp(40px,6vw,64px)/1 'Bricolage Grotesque',sans-serif!important;color:#250209!important}
+#dossier13[data-theme=teacher] .dz-sub{color:#89235B}
+#dossier13[data-theme=teacher] .dz-zone{font:800 clamp(30px,4.4vw,44px) 'Bricolage Grotesque',sans-serif;color:#F10291}
+#dossier13[data-theme=teacher] .dz-no{font:800 clamp(30px,4.4vw,44px) 'Bricolage Grotesque',sans-serif;color:#250209}
+#dossier13[data-theme=teacher] .dz-bar{background:#250209!important;color:#FFCAE4!important}
+#dossier13[data-theme=teacher] .dz-info p{border-color:#e3a5c4}
+#dossier13[data-theme=teacher] .dz-info span{color:#89235B}
+#dossier13[data-theme=teacher] .dz-subtabs{background:#250209!important}
+#dossier13[data-theme=teacher] .dz-subtabs button{color:#FFCAE4!important}
+#dossier13[data-theme=teacher] .dz-card{border-color:#e3a5c4}
+#dossier13[data-theme=teacher] .dz-card p{color:#89235B}
+#dossier13[data-theme=teacher] .dz-warden{color:#250209}
+#dossier13[data-theme=teacher] .dz-stamp{font:800 26px 'Bricolage Grotesque',sans-serif;border-width:3px}
+/* teacher player: pink cassette */
+#dossier13[data-theme=teacher] .dz-tapebtn{background:#F5218F;border-radius:12px;box-shadow:0 10px 22px rgba(37,2,9,.35),inset 0 0 0 3px #ff4fa8;transform:rotate(5deg);padding:6% 5% 16%}
+#dossier13[data-theme=teacher] .dz-tapebtn::after{content:'';position:absolute;left:16%;right:16%;bottom:0;height:16%;background:#e8127f;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+#dossier13[data-theme=teacher] .dz-tape-label{background:#ff6db6;border-radius:6px}
+#dossier13[data-theme=teacher] .dz-tape-title{background:#FFF3F2;color:#F10291;font:400 10px 'Silkscreen',monospace;border-radius:4px}
+#dossier13[data-theme=teacher] .dz-reels{background:#d1007a;border-radius:30px;padding:4px 10px;margin:0 6%;box-shadow:inset 0 2px 4px rgba(37,2,9,.35)}
+#dossier13[data-theme=teacher] .dz-tape-state{color:#FFF3F2;font-family:'Silkscreen',monospace;font-weight:400}
+
+/* ===== Manager file — The Seven · Monochrome ===== */
+#dossier13[data-theme=manager]{--red:#0a0a0a;--paper:#f2f1ef;--folder:#8f8d89;--mono:'IBM Plex Mono',monospace;--cond:'Inter Tight','IBM Plex Sans Thai',sans-serif;--thai:'Inter Tight','IBM Plex Sans Thai',sans-serif}
+#dossier13[data-theme=manager] .dz-tab{background:#1a1a1a!important;color:#9a9a9a!important;border-radius:0!important}
+#dossier13[data-theme=manager] .dz-tab[aria-pressed=true]{background:#f2f1ef!important;color:#0a0a0a!important}
+#dossier13[data-theme=manager] .dz-foldertab{color:#0a0a0a;background:#a19e99}
+#dossier13[data-theme=manager] .dz-body{background:#efeeec url(r14-m-monolith.jpg) center/cover}
+#dossier13[data-theme=manager] .dz-body[data-empty]::after{content:'';position:absolute;inset:0;background:rgba(239,238,236,.82)}
+#dossier13[data-theme=manager] :is(.dz-bodyicon,.dz-bodycap){position:relative;z-index:1}
+#dossier13[data-theme=manager] .dz-photo img,#dossier13[data-theme=manager] .dz-body img{filter:grayscale(1) contrast(1.05)}
+#dossier13[data-theme=manager] .dz-sheet{box-shadow:0 10px 24px rgba(0,0,0,.35),-10px 10px 0 #2a2a2a}
+#dossier13[data-theme=manager] .dz-sheethead{border-bottom:1.5px solid #0a0a0a}
+#dossier13[data-theme=manager] .dz-name{font:400 clamp(44px,6.4vw,72px)/1 'Instrument Serif',serif!important}
+#dossier13[data-theme=manager] .dz-zone{font:500 clamp(30px,4.4vw,44px) 'Inter Tight',sans-serif;color:#0a0a0a;letter-spacing:-.04em}
+#dossier13[data-theme=manager] .dz-no{font:italic 400 clamp(30px,4.4vw,44px) 'Instrument Serif',serif;color:#0a0a0a}
+#dossier13[data-theme=manager] .dz-class{color:#6a6a6a}
+#dossier13[data-theme=manager] .dz-bar{background:transparent!important;color:#6a6a6a!important;padding:6px 0!important;letter-spacing:.08em!important}
+#dossier13[data-theme=manager] .dz-bar::before{content:'[ '}#dossier13[data-theme=manager] .dz-bar::after{content:' ]'}
+#dossier13[data-theme=manager] .dz-info p{border-bottom:1px solid #d9d8d5}
+#dossier13[data-theme=manager] .dz-subtabs{background:transparent!important;border-bottom:1px solid #d9d8d5}
+#dossier13[data-theme=manager] .dz-subtabs button{color:#8a8a8a!important}
+#dossier13[data-theme=manager] .dz-subtabs button[aria-pressed=true]{background:transparent!important;color:#0a0a0a!important;box-shadow:inset 0 -2px 0 #0a0a0a}
+#dossier13[data-theme=manager] .dz-card{border-color:#d9d8d5;border-width:1px}
+#dossier13[data-theme=manager] .dz-stamp{font:600 22px 'Inter Tight',sans-serif;letter-spacing:.14em;border-width:2px}
+/* manager player: vinyl sleeve */
+#dossier13[data-theme=manager] .dz-tapebtn{background:transparent;border-radius:0;aspect-ratio:1;width:min(44%,190px);transform:none;padding:0;box-shadow:none;overflow:visible}
+#dossier13[data-theme=manager] .dz-tape-shell{position:relative;z-index:1;background:#0a0a0a;padding:12%;box-shadow:4px 6px 14px rgba(0,0,0,.45)}
+#dossier13[data-theme=manager] .dz-tapebtn::before{content:'';position:absolute;left:46%;top:4%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efeeec 0 13%,#0a0a0a 13.5% 15%,transparent 15.5%),repeating-radial-gradient(circle,#111 0 2px,#1f1f1f 2px 4px);z-index:0;transition:transform .5s}
+#dossier13[data-theme=manager].dz-playing .dz-tapebtn::before{animation:r14spin 2.4s linear infinite}
+@keyframes r14spin{to{transform:rotate(360deg)}}
+#dossier13[data-theme=manager] .dz-tape-label{background:transparent;padding:0}
+#dossier13[data-theme=manager] .dz-tape-title{background:transparent;color:#efeeec;font:italic 400 22px 'Instrument Serif',serif;letter-spacing:0;padding:0;white-space:normal}
+#dossier13[data-theme=manager] .dz-reels{display:none}
+#dossier13[data-theme=manager] .dz-tape-state{color:#efeeec;font:400 10px 'IBM Plex Mono',monospace}
+
+/* ===== Personnel zone (database) — Nightwatch grid for everyone ===== */
+html body.db13.db13-personnel.db13{--db-red:#BF40FA;--db-bg:#040607;--db-ink:#E3D9FC;--db-muted:#a99bd6;--db-line:#3a2a5c;--db-chip:transparent;--db-cap:transparent;--db-win:#120c22;--db-logo:#4b3d78;--db-hole:#040607;background-image:repeating-linear-gradient(0deg,rgba(227,217,252,.035) 0 1px,transparent 1px 3px)!important}
+html[data-custia-theme] body.db13.db13-personnel.db13{--db-bg:#040607;--db-ink:#E3D9FC;--db-muted:#a99bd6;--db-line:#3a2a5c;--db-cap:transparent;--db-win:#120c22}
+body.db13.db13-personnel .db13-title{font-family:'Orbitron','Chakra Petch',sans-serif!important;font-weight:900!important;text-shadow:0 0 18px rgba(191,64,250,.7)}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-cap{border-radius:38px/30px!important;border:0!important;box-shadow:0 0 0 1px rgba(227,217,252,.55),0 0 22px rgba(191,64,250,.28)!important;padding:0!important;overflow:hidden}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-win{position:relative}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-win::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(227,217,252,.06) 0 1px,transparent 1px 3px);pointer-events:none;z-index:3}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-plate{background:transparent!important;color:#E3D9FC!important;padding:12px 14px 14px!important}
+body.db13.db13-personnel #gallery .db13-card.is-staff :is(.db13-name){font-family:'Orbitron',sans-serif!important;font-weight:700!important;letter-spacing:.04em!important}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-num{font-family:'JetBrains Mono',monospace!important;color:#BF40FA!important;font-size:clamp(14px,1.8vw,20px)!important}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-no{font-family:'JetBrains Mono',monospace!important;color:#a99bd6!important}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-status{font-family:'JetBrains Mono',monospace!important;color:#a99bd6!important}
+body.db13.db13-personnel #gallery .db13-card.is-staff .db13-status::before{content:'//STATUS_ '}
+body.db13.db13-personnel #gallery .db13-card[data-role=teacher] .db13-num{color:#FFCAE4!important}
+body.db13.db13-personnel :is(.db13-filters button[aria-pressed=true]){background:#BF40FA!important;color:#040607!important}
