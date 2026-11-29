@@ -1,0 +1,168 @@
+/* Canonical home: independent of account/role body classes. */
+/* BETA 10.0.0 — homepage header only */
+html[data-custia-home] body > header.beta-header{--logo-hole:#e8e8e8;display:flex!important;align-items:stretch!important;justify-content:initial!important;gap:0!important;padding:0!important;height:76px!important;background:#e8e8e8!important;color:#111!important;border-bottom:1px solid #777!important;box-shadow:none!important;font-family:Arial,sans-serif;position:sticky;top:0;z-index:100;}
+.beta-header > *{flex-shrink:0;align-self:stretch!important;}
+html[data-custia-home] body > header.beta-header #menutoggle{display:grid!important;place-items:center;width:5.5%;min-width:48px;margin:0!important;padding:0!important;border:0;border-right:1px solid #999;color:#111!important;background:transparent!important;}
+html[data-custia-home] body > header.beta-header a.beta-brand{display:flex!important;align-items:center;gap:14px;padding:0 24px;color:#111!important;text-decoration:none;margin:0!important;}
+.beta-brand svg{width:54px!important;height:54px!important;color:#ed003d!important;flex:none;}
+.beta-wordmark{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(28px,3.2vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1;}
+.beta-header .beta-description,.beta-header .beta-meta,.beta-header .beta-online{display:flex;align-items:center;font:14px/1.35 'Courier New',monospace;white-space:nowrap;}
+.beta-description{padding:0 24px;border-left:1px solid #888;}
+.beta-meta{margin-left:auto;gap:0;}.beta-meta span{padding:0 20px;border-right:1px solid #888;}
+.beta-online{padding:0 24px;color:#ed003d;gap:8px;}.beta-online::before{content:'';width:12px;height:12px;border-radius:50%;background:currentColor;}
+html[data-custia-home] body > header.beta-header a.beta-account{display:flex!important;align-items:center;justify-content:center;padding:0 26px;border-left:1px solid #888;color:#111!important;text-decoration:none;font:16px 'Courier New',monospace;margin:0!important;}
+.beta-header [hidden],.beta-header .accountlinks{display:none!important;}
+html[data-custia-home] body #navigation{top:76px;}
+@media(max-width:1200px){.beta-meta span{padding:0 10px}.beta-description{padding:0 14px}.beta-online{padding:0 12px}.beta-header a.beta-brand{padding:0 12px!important}}
+@media(max-width:1000px){.beta-header .beta-meta{display:none}.beta-header .beta-online{margin-left:auto}.beta-wordmark{letter-spacing:3px;font-family:Arial,sans-serif;font-size:26px}.beta-header .beta-description{font-size:11px}}
+@media(max-width:600px){html[data-custia-home] body > header.beta-header{height:60px!important}.beta-header .beta-description{display:none}.beta-header .beta-brand svg{width:32px!important;height:32px!important}.beta-header .beta-wordmark{font-size:19px;letter-spacing:1px}.beta-header a.beta-brand{gap:7px!important;padding:0 8px!important}.beta-header .beta-online{font-size:10px;padding:0 7px;gap:4px}.beta-online::before{width:7px;height:7px}html[data-custia-home] body > header.beta-header a.beta-account{font-size:11px;padding:0 9px}html[data-custia-home] body #navigation{top:60px}}
+@media(max-width:350px){.beta-header .beta-online{font-size:0}.beta-header .beta-online::before{width:8px;height:8px}}
+
+html[data-custia-home] body .hero .carousel {background:#e8e8e8;aspect-ratio:2.8;}
+html[data-custia-home] body .hero .carousel .slide {object-fit:cover;object-position:center 47%;}
+html[data-custia-home] body .hero .carousel .beta-hero-picture {display:contents;}
+@media(max-width:767px){html[data-custia-home] body .hero .carousel{aspect-ratio:1.35;}html[data-custia-home] body .hero .carousel .slide{object-position:center 50%;}}
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap');
+html[data-custia-home] body .beta-wordmark{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400}
+html[data-custia-home] body .hero .portals{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;max-width:none!important;width:100%;margin:0!important;border:1px solid #888;background:#e8e8e8;align-items:stretch!important}
+html[data-custia-home] body .hero .portals a.portalbutton{position:relative;display:flex!important;flex-direction:row;justify-content:center;align-items:center;gap:clamp(8px,1.5vw,24px);min-width:0;min-height:86px;padding:12px 12px 20px;margin:0!important;border:0;border-right:1px solid #888;border-radius:0;background:#e8e8e8;color:#111;text-decoration:none;font:700 clamp(14px,1.5vw,23px)/1.1 'Barlow Condensed',Impact,'Arial Narrow',sans-serif;overflow-wrap:normal;grid-column:auto;grid-row:auto;transition:background .18s,color .18s}
+html[data-custia-home] body .hero .portals a:last-child{border-right:0}
+html[data-custia-home] body .hero .portals a.portalbutton>span:first-child{display:grid;place-items:center;width:44px!important;height:44px!important;flex:none;background:transparent!important;color:#ed003d;outline:none!important;border-radius:0;transform:none!important}
+html[data-custia-home] body .hero .portals a.portalbutton svg{width:100%;height:100%}
+html[data-custia-home] body .hero .portals a.central,html[data-custia-home] body .hero .portals a:hover{background:#ed003d;color:white}
+html[data-custia-home] body .hero .portals a.central>span:first-child,html[data-custia-home] body .hero .portals a:hover>span:first-child{color:white}
+html[data-custia-home] body .hero .portals .beta-nav-index{position:absolute;bottom:7px;right:12px;font:10px monospace}
+html[data-custia-home] body .hero .portals .portal-label0962{font:inherit;color:inherit;background:none;width:auto;height:auto}
+html[data-custia-home] body .hero .portals a:focus-visible{outline:3px solid #111;outline-offset:-4px}
+html[data-custia-home] body .hero .portals #mailCount0962:not([hidden]){position:absolute;top:5px;right:8px;background:#111;color:white;padding:3px 6px;border-radius:12px}
+@media(max-width:767px){html[data-custia-home] body .hero .portals a.portalbutton{flex-direction:column;gap:8px;min-height:112px;padding:10px 2px;font:600 clamp(10px,2.8vw,16px)/1.1 'Barlow Condensed',Arial,sans-serif;background:#e8e8e8;color:#111;overflow-wrap:anywhere}html[data-custia-home] body .hero .portals a.portalbutton>span:first-child{width:clamp(32px,10vw,60px)!important;height:clamp(32px,10vw,60px)!important;border-radius:50%;background:#ed003d!important;color:white!important}html[data-custia-home] body .hero .portals a.portalbutton svg{width:55%;height:55%}html[data-custia-home] body .hero .portals a.central>span:first-child{width:clamp(42px,13vw,75px)!important;height:clamp(42px,13vw,75px)!important}html[data-custia-home] body .hero .portals .beta-nav-index{display:none}}
+
+@font-face{font-family:Gondens;src:local('Gondens DEMO'),local('Gondens');font-display:swap;}
+/* Stage 04: editorial hero, homepage only */
+html[data-custia-home] body{background:#e8e8e8;color:#111}
+html[data-custia-home] body #home{max-width:none;width:100%;padding:0 0 64px;margin:0 auto}
+html[data-custia-home] body .hero{margin:0 clamp(0px,2vw,32px) 0 clamp(0px,5.5vw,84px);border-left:1px solid #888;border-right:1px solid #888}
+html[data-custia-home] body .hero .carousel{aspect-ratio:auto;height:clamp(420px,34vw,680px);isolation:isolate;border-bottom:1px solid #888}
+html[data-custia-home] body .hero .carousel .slide{left:29%;width:71%;object-position:center 47%}
+html[data-custia-home] body .hero .carousel:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#e8e8e8 0%,#e8e8e8 25%,rgba(232,232,232,.94) 31%,rgba(232,232,232,.2) 46%,transparent 58%)}
+.beta-hero-copy{position:absolute;z-index:2;inset:0 auto 0 0;width:55%;padding:clamp(18px,2vw,36px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.beta-hero-kicker,.beta-hero-motto,.beta-hero-note,.beta-archive{font-family:'Courier New',monospace;color:#111}
+.beta-hero-kicker{font-size:clamp(10px,1vw,15px)}
+html[data-custia-home] body .beta-hero-title{font-family:Gondens,Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(65px,9.5vw,180px);line-height:.91;letter-spacing:-.025em;margin:12px 0 18px;white-space:nowrap;color:#090909}
+.beta-hero-title span{display:block}.beta-hero-rule{width:55px;height:12px;background:#ed003d;margin-top:auto;margin-bottom:10px}.beta-hero-motto{font-size:clamp(12px,1.25vw,20px);letter-spacing:.15em;line-height:1.4}.beta-hero-note{font-size:10px;line-height:1.25;border-left:1px solid #111;padding-left:12px;margin:12px 0 0}.beta-archive{position:absolute;right:0;top:0;z-index:2;background:#e8e8e8;padding:18px;font-size:12px;line-height:1.4;pointer-events:none}.beta-archive i{display:block;width:34px;height:48px;margin:16px 0 0 auto;background:repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 4px)}
+html[data-custia-home] body .hero .slidecontrols{z-index:3;bottom:16px;right:12px}.beta-home .hero>.meta{display:none}.beta-home .beta-wordmark{font-family:Gondens,Anton,Impact,sans-serif}.beta-home .hero .portals a.portalbutton{font-family:Gondens,'Barlow Condensed',Arial,sans-serif}
+@media(max-width:767px){html[data-custia-home] body .hero{margin:0}html[data-custia-home] body .hero .carousel{height:clamp(270px,85vw,500px)}html[data-custia-home] body .hero .carousel .slide{left:38%;width:62%;object-position:center}html[data-custia-home] body .hero .carousel:after{background:linear-gradient(90deg,#e8e8e8 0%,#e8e8e8 24%,rgba(232,232,232,.9) 38%,transparent 75%)}.beta-hero-copy{width:100%;padding:20px 12px}html[data-custia-home] body .beta-hero-title{font-size:clamp(48px,13vw,100px);margin-top:22px}.beta-hero-rule{height:7px;width:34px}.beta-hero-motto{font-size:10px;letter-spacing:.06em;max-width:65%}.beta-hero-note,.beta-archive{display:none}.beta-home .hero .slidecontrols{bottom:8px;right:4px}.beta-home .hero .portals a.portalbutton{font-family:'Barlow Condensed',Arial,sans-serif}}
+
+/* Stage 05: preserve English display title regardless of interface language. */
+html[data-custia-home] body .hero .beta-hero-title,html[data-custia-home] body .hero .beta-hero-title span{font-family:Gondens,Anton,Impact,'Arial Narrow',sans-serif!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.025em!important;line-height:.91!important}
+html[lang="th"] html[data-custia-home] body .hero .portals a.portalbutton{font-family:Arial,sans-serif!important;font-size:clamp(11px,1.25vw,19px)}
+@media(max-width:767px){html[lang="th"] html[data-custia-home] body .hero .portals a.portalbutton{font-size:clamp(10px,2.6vw,15px)}}
+
+/* Stage 06: institutional editorial, scoped to home introductions */
+html[data-custia-home] body #home>.intro{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0;align-items:stretch;margin:0 clamp(0px,2vw,32px) 0 clamp(0px,5.5vw,84px);padding:0;border:1px solid #888;border-top:0;background:#e8e8e8;color:#111;max-width:none;width:auto}
+html[data-custia-home] body #home>.intro .number{position:relative;min-height:230px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;padding:0;margin:0;isolation:isolate;background:#222;border-right:1px solid #888;color:#ed003d;font-family:Impact,'Arial Narrow',sans-serif;font-weight:900;font-size:clamp(90px,14vw,220px);line-height:.75;text-align:left}
+html[data-custia-home] body #home>.intro .number img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);z-index:-1}
+html[data-custia-home] body #home>.intro .number span{position:relative;padding:0 12px 8px;color:#ed003d;opacity:1}
+html[data-custia-home] body #home>.intro article{min-width:0;padding:clamp(24px,4vw,64px);margin:0;align-self:center}
+html[data-custia-home] body #home>.intro article h2{font-family:Impact,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(26px,4vw,58px);line-height:1.05;margin:0 0 22px;text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:anywhere}
+html[data-custia-home] body #home>.intro article h2:after{content:'';display:block;width:44px;height:5px;background:#ed003d;margin-top:16px}
+html[data-custia-home] body #home>.intro article p{font-size:clamp(15px,1.2vw,19px);line-height:1.75;max-width:65ch;margin:0 0 12px;color:#222}
+html[data-custia-home] body #home>.intro.reverse{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+html[data-custia-home] body #home>.intro.reverse .number{border-right:0;border-left:1px solid #888}
+html[lang=th] html[data-custia-home] body #home>.intro article h2{font-family:Arial,sans-serif;letter-spacing:0}
+@media(max-width:767px){html[data-custia-home] body #home>.intro,html[data-custia-home] body #home>.intro.reverse{margin:0;grid-template-columns:minmax(0,1fr)}html[data-custia-home] body #home>.intro .number,html[data-custia-home] body #home>.intro.reverse .number{grid-row:1;min-height:190px;border:0;border-bottom:1px solid #888;font-size:110px}html[data-custia-home] body #home>.intro article{padding:24px 20px 32px}html[data-custia-home] body #home>.intro article h2{font-size:32px}html[data-custia-home] body #home>.intro article p{font-size:16px}}
+
+html[data-custia-home] body #information{display:grid;grid-template-columns:minmax(0, .7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);padding:clamp(24px,4vw,64px);margin:0;background:#e5e5e5;color:#111;align-items:start;max-width:none;width:auto;box-sizing:border-box}#information .terminal-intro{border-left:1px solid #777;padding-left:clamp(12px,2vw,28px)}#information .terminal-intro h2{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(30px,4vw,65px);line-height:1;margin:48px 0 24px;letter-spacing:-.02em}#information .terminal-intro h2:after{content:'';display:block;background:#ef003e;width:48px;height:7px;margin-top:28px}#information .terminal-intro p,#information .terminal-intro li{font-size:clamp(14px,1.4vw,19px);line-height:1.6}#information .terminal-intro ul{list-style:square;padding-left:20px;margin-top:48px}#information .terminal-intro li{border-bottom:1px solid #aaa;padding:10px 0}#information .tablet{width:100%;max-width:760px;box-sizing:border-box;margin:0 auto;background:#171717;border:2px solid #555;border-radius:clamp(24px,4vw,48px);padding:clamp(12px,2vw,26px)}#information .camera{margin:0 auto 12px}#information .screen{background:#e7e7e7;border-radius:22px;padding:clamp(12px,3vw,34px);min-height:0;color:#111}#information .terminal-status{display:flex;justify-content:space-between;border-bottom:1px solid #aaa;padding-bottom:14px;font:12px monospace}#information .terminal-status span{color:#ef003e}#information #desktop h3{font-size:clamp(22px,3vw,42px);margin:18px 0 3px;color:#111}#information .terminal-subtitle{font:11px monospace;letter-spacing:.18em}#information #apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}#information #apps .app{position:relative;display:flex;align-items:flex-start;text-align:left;min-width:0;min-height:112px;padding:14px 12px 25px;background:linear-gradient(145deg,#ededed,#dedede);border:1px solid #fafafa;border-radius:16px;box-shadow:0 2px 4px #0002;color:#111;font-weight:700;overflow-wrap:anywhere}#information #apps .app svg{width:36px;height:36px;padding:0;background:none;border-radius:0;color:#ef003e;stroke-width:1.8;fill:none}#information #apps .app:after{content:attr(data-terminal-index);position:absolute;bottom:8px;right:10px;font:10px monospace}#information .terminal-spec{display:flex;align-items:center;gap:12px;border-top:1px solid #aaa;padding:14px 0;font:12px monospace}#information .terminal-spec img{width:20%;aspect-ratio:1;object-fit:cover}#information .terminal-spec small{font-size:10px}#information .terminal-spec i{margin-left:auto;width:18%;height:30px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}#information .terminal-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border:2px solid #fff9;border-radius:40px;background:linear-gradient(#d8d8d8,#aaa);padding:5px;box-shadow:0 4px 8px #0003}#information .terminal-dock button,#information #homebar{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;height:auto;min-height:48px;margin:0;padding:5px;border:0;border-radius:30px;background:transparent;color:#222;font-size:10px;cursor:pointer}#information .terminal-dock button.active{background:#ef003e;color:white}#information .terminal-dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#information #appwindow[hidden],#information #desktop[hidden]{display:none!important}@media(max-width:767px){html[data-custia-home] body #information{grid-template-columns:1fr;padding:24px 12px;gap:20px}#information .terminal-intro h2{margin:16px 0;font-size:36px}#information .terminal-intro ul{margin-top:16px}#information #apps .app{padding:10px 7px 23px;min-height:100px;font-size:11px}#information #apps .app svg{width:30px;height:30px}#information .terminal-spec i{display:none}}
+
+/* Stage 08.3: compact terminal, preserving app interactions */
+html[data-custia-home] body #information{gap:clamp(12px,2vw,32px);padding:clamp(12px,2vw,28px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+#information .terminal-intro{min-width:0}
+#information .terminal-intro h2{font-size:clamp(24px,3vw,44px);margin:16px 0 12px;overflow-wrap:normal}
+#information .terminal-intro h2:after{margin-top:12px;height:4px}
+#information .terminal-intro p,#information .terminal-intro li{font-size:clamp(12px,1.1vw,15px);line-height:1.45}
+#information .terminal-intro ul{margin:16px 0 0}
+#information .terminal-intro li{padding:5px 0}
+#information .tablet{max-width:480px;padding:12px;border-radius:28px;min-width:0}
+#information .camera{margin-bottom:6px}
+#information .screen{padding:12px;border-radius:16px;min-height:0;height:auto}
+#information .terminal-status{padding-bottom:6px;font-size:10px}
+#information #desktop h3{font-size:clamp(18px,2vw,26px);margin:8px 0 3px}
+#information .terminal-subtitle{font-size:9px}
+#information #apps{gap:6px;margin:10px 0}
+#information #apps .app{min-height:66px;height:auto;padding:6px 6px 16px;font-size:11px;line-height:1.2;border-radius:10px;gap:3px}
+#information #apps .app svg{width:25px;height:25px;flex-shrink:0}
+#information #apps .app:after{font-size:8px;bottom:4px;right:6px}
+#information .terminal-spec{padding:6px 0;gap:7px;font-size:10px}
+#information .terminal-spec img{width:42px;height:42px}
+#information .terminal-spec small{font-size:9px}
+#information .terminal-dock{padding:3px;gap:3px}
+#information .terminal-dock button,#information #homebar{min-height:38px;padding:3px;font-size:10px}
+#information .terminal-dock svg{width:18px;height:18px}
+@media(min-width:768px) and (max-height:760px){#information .tablet{max-width:420px;padding:9px}#information .screen{padding:9px}#information #apps .app{min-height:58px}#information #apps .app svg{width:21px;height:21px}#information .terminal-spec img{width:30px;height:30px}}
+@media(max-width:767px){html[data-custia-home] body #information{grid-template-columns:minmax(0,1fr);padding:16px 12px;gap:14px}#information .terminal-intro h2{font-size:28px}#information .tablet{max-width:400px}#information #apps .app{min-height:70px}#information .terminal-intro ul{margin-top:10px}}
+
+html[data-custia-home] #hierarchy.beta-hierarchy{--hierarchy-red:#d00039;color:var(--hierarchy-red);background:#e7e7e7;padding:clamp(24px,4vw,64px) 0;border-top:1px solid currentColor;max-width:none;width:100%;box-sizing:border-box}html[data-custia-home] #hierarchy header{position:static;display:block;background:none;color:inherit;border:0;border-bottom:2px solid currentColor;padding:0 clamp(16px,4vw,64px) 24px;height:auto;box-shadow:none}html[data-custia-home] #hierarchy header small,.hierarchy-caption small{color:inherit;font:400 clamp(11px,2vw,16px)/1.5 monospace;letter-spacing:.15em}html[data-custia-home] #hierarchy h2{color:inherit;font-family:Arial,sans-serif;font-weight:950;font-size:clamp(38px,10vw,140px);line-height:1.1;letter-spacing:-.045em;margin:14px 0 0}html[data-custia-home] #hierarchy svg{display:block;width:min(100%,760px);height:auto;margin:clamp(24px,5vw,70px) auto 0;overflow:visible}html[data-custia-home] #hierarchy svg text{fill:currentColor;font-family:monospace}html[data-custia-home] #hierarchy .rank-num{font-size:17px;letter-spacing:2px}html[data-custia-home] #hierarchy .rank-label{font-size:23px;font-weight:700;letter-spacing:1.6px}html[lang=th] #hierarchy .rank-label{font-family:Arial,sans-serif;letter-spacing:0}html[data-custia-home] #hierarchy .rankhit{cursor:pointer;stroke:none;fill:transparent}html[data-custia-home] #hierarchy .rankhit:focus-visible{stroke:currentColor;stroke-width:2;outline:none}html[data-custia-home] #hierarchy .beta-rank-art.is-hover polygon{stroke-width:5}.hierarchy-caption{text-align:center;padding:0 12px 24px}html[data-custia-home] #hierarchy h3{color:inherit;font-size:clamp(17px,4vw,32px);font-weight:800;letter-spacing:.14em;margin:12px 0}
+
+/* Stage 08.1: isolate section heading from legacy global header layout */
+html[data-custia-home] #hierarchy.beta-hierarchy {display:block; min-width:0; max-width:100%;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header {display:block !important; position:static !important; width:100% !important; max-width:100%; min-width:0; box-sizing:border-box; height:auto !important; min-height:0; text-align:left; padding:0 clamp(16px,4vw,64px) clamp(18px,3vw,32px);}
+html[data-custia-home] #hierarchy.beta-hierarchy > header > small {display:block; width:auto; max-width:100%; margin:0; white-space:normal;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header > h2 {display:block !important; width:100% !important; max-width:100%; min-width:0; margin:12px 0 0; padding:0; font-size:clamp(24px,9vw,140px); line-height:1.22; white-space:nowrap !important; word-break:normal !important; overflow-wrap:normal !important; writing-mode:horizontal-tb !important; letter-spacing:-.045em; text-align:left;}
+html[lang=th] html[data-custia-home] #hierarchy.beta-hierarchy > header > h2 {letter-spacing:0; line-height:1.4;}
+html[data-custia-home] #hierarchy.beta-hierarchy > svg {width:min(100%,760px); max-width:100%; height:auto; overflow:hidden;}
+@media(max-width:767px){html[data-custia-home] #hierarchy.beta-hierarchy > header > h2 {font-size:clamp(24px,9.5vw,72px);}html[data-custia-home] #hierarchy.beta-hierarchy > svg {margin-top:24px;}}
+
+/* Stage 08.2: compact viewport-aware hierarchy */
+html[data-custia-home] #hierarchy.beta-hierarchy {padding:12px 0 16px !important; margin:0 auto !important; min-height:0 !important; height:auto !important; gap:0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header {padding:0 clamp(16px,4vw,48px) 10px !important; margin:0 !important; min-height:0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header > h2 {font-size:clamp(24px,5.5vw,52px) !important; line-height:1.15 !important; margin:4px 0 0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header > small {font-size:clamp(10px,1.4vw,13px) !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > svg {width:min(calc(100% - 24px), 520px, max(210px, calc((100svh - 250px) * .88))) !important; height:auto !important; max-height:none !important; margin:8px auto 0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy .hierarchy-caption {padding:0 12px !important; margin:0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy .hierarchy-caption h3 {font-size:clamp(14px,2.2vw,21px) !important; margin:3px 0 !important; line-height:1.25 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy .hierarchy-caption small {font-size:11px !important; line-height:1.2 !important;}
+@media(max-height:480px) and (orientation:landscape) {
+html[data-custia-home] #hierarchy.beta-hierarchy {display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; padding:8px 16px !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header {grid-column:1; border:0; padding:0 !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > header > h2 {font-size:clamp(22px,4vw,42px) !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy > svg {grid-column:2; grid-row:1 / span 2; width:min(100%,calc((100svh - 100px)*.88)) !important; margin:0 auto !important;}
+html[data-custia-home] #hierarchy.beta-hierarchy .hierarchy-caption {grid-column:1;}
+}
+
+@font-face{font-family:CustiaSapda;src:url('fonts/SOV_Sapda.ttf') format('truetype');font-display:swap}
+@font-face{font-family:CustiaPatigon;src:url('fonts/SOV_Patigon.ttf') format('truetype');font-display:swap}
+html[lang=th] html[data-custia-home] body #home{font-family:CustiaPatigon,Arial,sans-serif}
+html[lang=th] html[data-custia-home] body #home :is(p,li,button,.app span){font-family:CustiaPatigon,Arial,sans-serif!important}
+html[lang=th] html[data-custia-home] body #home :is(h2,h3){font-family:CustiaSapda,Arial,sans-serif!important;letter-spacing:0!important;line-height:1.35!important}
+html[data-custia-home] body #home .beta-hero-title,html[data-custia-home] body #home .beta-hero-title span{font-family:Gondens,Anton,Impact,'Arial Narrow',sans-serif!important;white-space:nowrap!important;word-break:normal!important;letter-spacing:-.025em!important}
+html[data-custia-home] body #home>.intro article{box-sizing:border-box;padding:clamp(28px,5vw,70px)!important;min-width:0}
+html[data-custia-home] body #home>.intro article h2{overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(24px,3.2vw,52px)}
+html[data-custia-home] body #home>.intro article p{font-size:clamp(15px,1.25vw,19px);line-height:1.7}
+html[data-custia-home] body #information :is(.tablet,.screen,#desktop,#apps){height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;flex-shrink:0!important}
+html[data-custia-home] body #information .screen{display:block!important}
+html[data-custia-home] body #information :is(#desktop,#appwindow){flex:none!important}
+html[data-custia-home] body #information #desktop:not([hidden]){display:block!important}
+html[data-custia-home] body #information #apps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(68px,auto);gap:8px!important;margin:12px 0!important}
+html[data-custia-home] body #information #apps .app{height:auto!important;min-height:68px!important;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-start;align-items:flex-start;white-space:normal;overflow-wrap:normal;word-break:normal;padding:8px 7px 18px!important;font-size:11px!important}
+html[data-custia-home] body #information .terminal-dock{position:static!important}
+html[data-custia-home] body #information #appwindow:not([hidden]){max-height:60vh;overflow:auto}
+html[data-custia-home] body #hierarchy.beta-hierarchy>header{display:block!important;text-align:left!important}
+html[data-custia-home] body #hierarchy.beta-hierarchy>header>h2{width:100%!important;max-width:100%!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:clamp(28px,8vw,86px)!important}
+@media(max-width:767px){html[data-custia-home] body #home>.intro article{padding:26px 24px 32px!important}html[data-custia-home] body #home>.intro article h2{font-size:clamp(22px,5.5vw,32px)}html[data-custia-home] body #home>.intro article p{font-size:15px}html[data-custia-home] body #home>.intro .number span{padding:0 20px 14px!important}html[data-custia-home] body #information .tablet{max-width:400px}html[data-custia-home] body #information #apps .app{font-size:10px!important}html[data-custia-home] body #home .beta-hero-title{font-size:clamp(36px,11vw,80px)!important}}
+
+
+html[data-custia-home] body{margin:0;background:#e7e7e7!important;color:#111!important;overflow-x:clip}
+html[data-custia-home] #home{width:100%;max-width:1600px;margin-inline:auto;box-sizing:border-box}
+html[data-custia-home] #home>.intro{margin:0!important;min-height:0!important;height:auto!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;align-items:stretch!important}
+html[data-custia-home] #home>.intro.reverse{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+html[data-custia-home] #home>.intro article{padding:clamp(24px,4vw,64px)!important;max-width:none!important;width:auto!important}
+html[data-custia-home] #home>.intro .number{min-height:clamp(200px,32vh,380px)!important;isolation:isolate;position:relative!important;background:#333!important}
+html[data-custia-home] #home>.intro .number img{display:block!important;position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+html[data-custia-home] #home>.intro .number span{position:relative;z-index:1;color:#ed003d!important;font-weight:900;opacity:1!important}
+html[data-custia-home] #home #information{min-height:0!important;height:auto!important;padding:clamp(16px,3vw,48px)!important}
+html[data-custia-home] #information .tablet{max-width:min(620px,max(320px,calc(100svh - 120px)))!important}
+html[data-custia-home] #hierarchy.beta-hierarchy{color:#d00039!important}
+html[data-custia-home] #hierarchy.beta-hierarchy>header>h2{font-size:clamp(26px,5vw,64px)!important;line-height:1.25!important;white-space:normal!important}
+html[data-custia-home] #hierarchy.beta-hierarchy>svg{width:min(94%,520px,max(180px,calc((100svh - 210px)*.83)))!important}
+@media(max-width:767px){html[data-custia-home] #home>.intro,html[data-custia-home] #home>.intro.reverse{grid-template-columns:minmax(0,1fr)!important}html[data-custia-home] #home>.intro .number{grid-row:1;min-height:190px!important}html[data-custia-home] #home>.intro article{padding:24px 20px 32px!important}html[data-custia-home] #information .tablet{max-width:400px!important}html[data-custia-home] #hierarchy.beta-hierarchy>svg{width:min(94%,420px)!important}}
