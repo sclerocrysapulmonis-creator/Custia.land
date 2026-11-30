@@ -1,0 +1,15 @@
+CUSTIA — Stage 14.12  (apply after Stage 14.11)
+Replace / add these files. No database changes.
+
+Guard file → new SHOOTING RANGE tab ("SHOTS")
+- One room. A guard leans on the left wall; tap him and he turns to look at you.
+- Jazz plays while you are in the tab (button "♪ Jazz on / Music off"; your choice is remembered).
+- Tap the booth (ENTER · SHOTS) to shoot:
+  · white range with a cut-out target — prisoners see the guard target, every other rank sees the Seven target
+  · the gun follows the mouse / finger; tap or click to fire (muzzle flash + gunshot sound)
+  · bullet holes stay where you hit (up to 60); "Clear holes" removes them
+  · 8 rounds per magazine, "Reload" (or the R key) as many times as you like, with a reload sound
+  · Range log: shots, hits, accuracy, best streak (best streak is kept on this device only)
+- Keyboard: arrows to aim, Space/Enter to fire, R to reload.
+- Sounds are generated in the browser (no audio files). Send MP3s later if you want real recordings.
+Files: range14.js, range14.css, gr14-*.png / gr14-*.jpg, dossier13.js, database.html

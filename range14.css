@@ -1,0 +1,66 @@
+/* CUSTIA Stage 14.12 — Guard SHOOTING RANGE */
+.gr14-left,.gr14-sheet{--gbg:#040607;--gpanel:#0e0a1a;--gink:#E3D9FC;--gmut:#a99bd6;--gacc:#BF40FA;--gacc2:#4928C2;--gline:rgba(227,217,252,.28)}
+#dossier13 .gr14-left{flex:1.3 1 360px;min-height:0;padding-top:44px}
+#dossier13 .gr14-sheet{flex:1 1 320px}
+.gr14-panel{background:var(--gbg);color:var(--gink);border:1px solid var(--gline);box-shadow:0 0 0 1px rgba(73,40,194,.5),0 0 30px rgba(191,64,250,.18);padding:clamp(10px,1.6vw,16px);display:flex;flex-direction:column;gap:12px;font-family:'Chakra Petch','Kanit',sans-serif}
+.gr14-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gr14-barr{display:flex;gap:8px;flex-wrap:wrap}
+.gr14-label{display:flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.gr14-rec{width:9px;height:9px;border-radius:50%;background:var(--gacc);box-shadow:0 0 10px var(--gacc);animation:gr14blink 1.4s infinite}
+@keyframes gr14blink{50%{opacity:.3}}
+html body #dossier13 .gr14-panel .gr14-btn,html body #dossier13 .gr14-tools .gr14-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;padding:0 14px;display:inline-grid;place-items:center;background:transparent!important;border:1px solid var(--gline)!important;color:var(--gink)!important;font:500 11px 'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:.12em!important;text-transform:uppercase;border-radius:0!important;box-shadow:none!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+html body #dossier13 .gr14-btn:hover{background:var(--gacc2)!important;color:#fff!important}
+html body #dossier13 .gr14-tools .gr14-btn.is-acc{background:var(--gacc)!important;border-color:var(--gacc)!important;color:var(--gbg)!important}
+#dossier13 .gr14-btn:focus-visible{outline:2px solid var(--gacc);outline-offset:3px}
+.gr14-scene{position:relative;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gr14-room{aspect-ratio:9/8;max-height:74vh;background:#222 url(gr14-range.jpg) center/100% 100% no-repeat}
+#dossier13 .gr14-guard{all:unset;cursor:pointer;position:absolute;left:5.5%;top:25.5%;height:55%;aspect-ratio:342/900;filter:drop-shadow(6px 10px 8px rgba(0,0,0,.35));transition:filter .2s}
+#dossier13 .gr14-guard:hover,#dossier13 .gr14-guard:focus-visible{filter:drop-shadow(0 0 10px rgba(191,64,250,.9))}
+.gr14-guard img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transition:opacity .25s}
+.gr14-g-look{opacity:0}
+.gr14-guard.is-look .gr14-g-look{opacity:1}.gr14-guard.is-look .gr14-g-idle{opacity:0}
+.gr14-bubble{position:absolute;left:21%;top:21%;padding:6px 10px;background:var(--gbg);color:var(--gink);border:1px solid var(--gacc);font:500 12px 'Chakra Petch',sans-serif;pointer-events:none}
+.gr14-bubble:empty{display:none}
+#dossier13 .gr14-booth{all:unset;cursor:pointer;position:absolute;left:27%;top:52%;width:58%;height:25.5%;display:grid;place-items:center;transition:box-shadow .2s}
+#dossier13 .gr14-booth:hover,#dossier13 .gr14-booth:focus-visible{box-shadow:inset 0 0 0 2px var(--gacc),0 0 24px rgba(191,64,250,.5)}
+.gr14-boothtag{padding:9px 16px;background:var(--gacc);color:var(--gbg);font:700 13px 'Orbitron','Chakra Petch',sans-serif;letter-spacing:.14em;animation:gr14pulse 2s infinite}
+@keyframes gr14pulse{50%{box-shadow:0 0 0 8px rgba(191,64,250,0),0 0 18px rgba(191,64,250,.7)}}
+.gr14-shootwrap{display:flex;flex-direction:column;gap:10px}
+.gr14-shoot{aspect-ratio:6/5;max-height:74vh;background:#eee url(gr14-white.jpg) center/100% 100% no-repeat;cursor:none;touch-action:none;outline:none}
+.gr14-shoot:focus-visible{box-shadow:inset 0 0 0 3px var(--gacc)}
+.gr14-target{position:absolute;left:50%;bottom:17.5%;height:64%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+.gr14-target.is-hit{animation:gr14hit .22s}
+@keyframes gr14hit{30%{transform:translateX(-50%) rotate(-2deg)}70%{transform:translateX(-50%) rotate(1.5deg)}}
+.gr14-holes{position:absolute;inset:0;pointer-events:none}
+.gr14-hole{position:absolute;width:5.5%;aspect-ratio:1;background:center/contain no-repeat}
+.gr14-table{position:absolute;left:0;right:0;bottom:0;height:16.7%;background:url(gr14-table.png) center/100% 100% no-repeat;pointer-events:none}
+.gr14-gunbase{position:absolute;left:36.6%;top:70.5%;width:22.2%;height:26.2%;background:url(gr14-gunbase.png) center/contain no-repeat;pointer-events:none}
+.gr14-gun{position:absolute;inset:0;pointer-events:none}
+.gr14-barrel{position:absolute;left:36.8%;top:50.5%;width:21.1%;height:42.9%;background:url(gr14-barrel.png) center/contain no-repeat;transform-origin:51.5% 77.3%}
+.gr14-flash{position:absolute;left:50%;top:0;width:170%;aspect-ratio:1032/997;transform:translate(-50%,-60%) scale(.6);background:url(gr14-flash.png) center/contain no-repeat;opacity:0;filter:sepia(1) saturate(6) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 12px #ffcf6a)}
+.gr14-flash.is-on{animation:gr14flash .14s ease-out}
+@keyframes gr14flash{0%{opacity:1;transform:translate(-50%,-60%) scale(.5)}100%{opacity:0;transform:translate(-50%,-60%) scale(1.05)}}
+.gr14-shoot.is-kick .gr14-gun{animation:gr14kick .12s}
+@keyframes gr14kick{40%{translate:0 2.5%}}
+.gr14-cross{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:2px solid #BF40FA;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.gr14-cross::before,.gr14-cross::after{content:'';position:absolute;background:#BF40FA;left:50%;top:50%;transform:translate(-50%,-50%)}
+.gr14-cross::before{width:2px;height:46px}.gr14-cross::after{width:46px;height:2px}
+.gr14-cross[hidden]{display:none}
+.gr14-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gr14-hud{display:flex;gap:4px;padding:8px 10px;border:1px solid var(--gline);margin-right:auto}
+.gr14-round{width:7px;height:20px;border-radius:3px 3px 1px 1px;background:linear-gradient(#ffd86b,#b9822b);box-shadow:0 0 6px rgba(255,200,90,.4)}
+.gr14-round.is-spent{background:#2a2340;box-shadow:none}
+.gr14-hud.is-empty{animation:gr14shake .25s}.gr14-hud.is-reload .gr14-round{animation:gr14load .6s}
+@keyframes gr14shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes gr14load{from{opacity:.2}}
+.gr14-foot{margin:0;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gmut);text-transform:uppercase}
+html body #dossier13 .gr14-sheet{background:#0b0816!important;color:var(--gink)!important;border:1px solid var(--gline)}
+.gr14-k{margin:0;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gacc)}
+.gr14-sheet .gr14-name.gr14-name{margin:4px 0 0!important;font:900 clamp(38px,4.6vw,58px)/1 'Orbitron','Chakra Petch',sans-serif!important;color:var(--gink)!important;text-shadow:0 0 18px rgba(191,64,250,.6)}
+.gr14-big{font:700 12px 'Orbitron',sans-serif;letter-spacing:.12em;color:var(--gbg);background:var(--gacc);padding:6px 10px;align-self:flex-start}
+.gr14-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.gr14-log p{margin:0;padding:12px;border:1px solid var(--gline);display:flex;flex-direction:column;gap:4px}
+.gr14-log span{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gmut)}
+.gr14-log b{font:900 30px/1 'Orbitron',sans-serif;color:var(--gink)}
+.gr14-note{margin:0;font:400 13px/1.6 'Chakra Petch','Kanit',sans-serif;color:var(--gmut)}
+@media(max-width:640px){#dossier13 .gr14-left{padding-top:40px}.gr14-log b{font-size:24px}}

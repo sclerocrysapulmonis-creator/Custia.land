@@ -99,13 +99,15 @@
     if (theme && st.view === 'crime') st.view = 'file';
     if ((theme || r.kind === 'personnel' || !window.custiaItems14) && (st.view === 'items' || st.view === 'room')) st.view = 'file';
     if (st.view === 'classroom' && (themeOf(r) !== 'teacher' || !window.custiaItems14)) st.view = 'file';
+    if (st.view === 'range' && (themeOf(r) !== 'guard' || !window.custiaItems14?.range)) st.view = 'file';
     // top bar + tabs
     const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
     const fileLabel = { guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
     const I14 = window.custiaItems14 && !theme && r.kind !== 'personnel';
     const C14 = window.custiaItems14 && theme === 'teacher';
-    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')], ...(I14 ? [['items', T('ITEMS', 'ไอเทม')], ['room', T('ROOM', 'ห้องพัก')]] : []), ...(C14 ? [['classroom', T('CLASSROOM', 'ห้องเรียน')]] : [])].filter(([k]) => !(theme && k === 'crime'));
+    const G14 = window.custiaItems14?.range && theme === 'guard';
+    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')], ...(I14 ? [['items', T('ITEMS', 'ไอเทม')], ['room', T('ROOM', 'ห้องพัก')]] : []), ...(C14 ? [['classroom', T('CLASSROOM', 'ห้องเรียน')]] : []), ...(G14 ? [['range', T('SHOOTING RANGE', 'สนามยิงปืน')]] : [])].filter(([k]) => !(theme && k === 'crime'));
     for (const [k, label] of tabs) {
       const b = btn('dz-tab', label, () => switchView(k)); b.setAttribute('aria-pressed', String(st.view === k)); nav.append(b);
     }
@@ -115,7 +117,7 @@
     const folder = el('div', 'dz-folder'); folder.setAttribute('data-no-translate', '');
     host.append(folder);
     if (st.view === 'rel') folder.append(relBoard(r));
-    else if (st.view === 'items' || st.view === 'room' || st.view === 'classroom') { folder.classList.add('it14-folder'); folder.append(...window.custiaItems14[st.view](r, items14api(r))); }
+    else if (st.view === 'items' || st.view === 'room' || st.view === 'classroom' || st.view === 'range') { folder.classList.add('it14-folder'); folder.append(...window.custiaItems14[st.view](r, items14api(r))); }
     else folder.append(leftPage(r), sheet(r, row));
 
     const actions = el('div', 'dz-actions');
