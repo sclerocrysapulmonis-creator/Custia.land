@@ -98,12 +98,14 @@
     if (theme) host.dataset.theme = theme; else delete host.dataset.theme;
     if (theme && st.view === 'crime') st.view = 'file';
     if ((theme || r.kind === 'personnel' || !window.custiaItems14) && (st.view === 'items' || st.view === 'room')) st.view = 'file';
+    if (st.view === 'classroom' && (themeOf(r) !== 'teacher' || !window.custiaItems14)) st.view = 'file';
     // top bar + tabs
     const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
     const fileLabel = { guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
     const I14 = window.custiaItems14 && !theme && r.kind !== 'personnel';
-    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')], ...(I14 ? [['items', T('ITEMS', 'ไอเทม')], ['room', T('ROOM', 'ห้องพัก')]] : [])].filter(([k]) => !(theme && k === 'crime'));
+    const C14 = window.custiaItems14 && theme === 'teacher';
+    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')], ...(I14 ? [['items', T('ITEMS', 'ไอเทม')], ['room', T('ROOM', 'ห้องพัก')]] : []), ...(C14 ? [['classroom', T('CLASSROOM', 'ห้องเรียน')]] : [])].filter(([k]) => !(theme && k === 'crime'));
     for (const [k, label] of tabs) {
       const b = btn('dz-tab', label, () => switchView(k)); b.setAttribute('aria-pressed', String(st.view === k)); nav.append(b);
     }
@@ -113,7 +115,7 @@
     const folder = el('div', 'dz-folder'); folder.setAttribute('data-no-translate', '');
     host.append(folder);
     if (st.view === 'rel') folder.append(relBoard(r));
-    else if (st.view === 'items' || st.view === 'room') { folder.classList.add('it14-folder'); folder.append(...window.custiaItems14[st.view](r, items14api(r))); }
+    else if (st.view === 'items' || st.view === 'room' || st.view === 'classroom') { folder.classList.add('it14-folder'); folder.append(...window.custiaItems14[st.view](r, items14api(r))); }
     else folder.append(leftPage(r), sheet(r, row));
 
     const actions = el('div', 'dz-actions');
@@ -205,10 +207,19 @@
       for (const [k, v] of pairs) { const p = el('p'); p.append(el('span', '', k + ':'), el('b', '', val(v) || '—')); info.append(p); }
       a.append(info);
       const sub = el('div', 'dz-subtabs');
-      for (const [k, label] of [['skills', T('SKILLS', 'ทักษะ')], ['rp', T('ROLEPLAY', 'โรลเพลย์')]]) { const b = btn('', label, () => { st.sub = k; render(); }); b.setAttribute('aria-pressed', String(st.sub === k)); sub.append(b); }
+      for (const [k, label] of [['skills', T('SKILLS', 'ทักษะ')], ['prefs', T('LIKES · DISLIKES', 'ชอบ · ไม่ชอบ')], ['rp', T('ROLEPLAY', 'โรลเพลย์')]]) { const b = btn('', label, () => { st.sub = k; render(); }); b.setAttribute('aria-pressed', String(st.sub === k)); sub.append(b); }
       a.append(sub);
       const list = el('div', 'dz-skills');
-      if (st.sub === 'rp') {
+      if (st.sub === 'prefs') {
+        const pf = archive().prefs || {};
+        for (const [key, en, th, cls] of [['likes', 'LIKES', 'สิ่งที่ชอบ', 'is-like'], ['dislikes', 'DISLIKES', 'สิ่งที่ไม่ชอบ', 'is-dislike']]) {
+          const c = el('div', 'dz-card dz-pref ' + cls); c.append(el('strong', '', T(en, th)));
+          const items = (Array.isArray(pf[key]) ? pf[key] : []).filter(x => val(x));
+          if (items.length) { const ul = el('ul', 'dz-chips'); for (const x of items) ul.append(el('li', '', x)); c.append(ul); }
+          else c.append(el('p', '', isOwn() ? T('— add in EDIT FILE', '— เพิ่มได้ที่ แก้ไขแฟ้ม') : '—'));
+          list.append(c);
+        }
+      } else if (st.sub === 'rp') {
         const tags = el('div', 'dz-card'); tags.append(el('strong', '', T('RP STYLE', 'แนวทางการเล่น')), el('p', '', (row.rp || []).join(' · ') || '—'));
         const desc = el('div', 'dz-card dz-wide'); desc.append(el('strong', '', T('DESCRIPTION', 'รายละเอียด')), el('p', '', val(row.rp_description) || '—'));
         list.append(tags, desc);
@@ -548,6 +559,13 @@
     const fl = el('label', 'dz-field'); fl.append(el('span', '', T('Upload .mp3', 'อัปโหลด .mp3'))); const fi = el('input'); fi.type = 'file'; fi.accept = 'audio/mpeg,.mp3'; fi.name = 'theme'; fl.append(fi); ts.append(fl);
     field(ts, 'theme_title', T('Song title', 'ชื่อเพลง'), st.file?.theme_title, false, 80);
     const rmL = el('label', 'dz-check'); const rm = el('input'); rm.type = 'checkbox'; rm.name = 'theme_remove'; rmL.append(rm, document.createTextNode(T(' Remove current song', ' ลบเพลงปัจจุบัน'))); ts.append(rmL);
+    // likes / dislikes
+    const ps = sec(T('LIKES & DISLIKES · one per line, up to 12 each', 'สิ่งที่ชอบ & ไม่ชอบ · บรรทัดละหนึ่งอย่าง ไม่เกิน 12'));
+    const pf = archive().prefs || {};
+    const pg = el('div', 'dz-edgrid');
+    field(pg, 'prefs.likes', T('Likes', 'สิ่งที่ชอบ'), (pf.likes || []).join('\n'), true, 1200);
+    field(pg, 'prefs.dislikes', T('Dislikes', 'สิ่งที่ไม่ชอบ'), (pf.dislikes || []).join('\n'), true, 1200);
+    ps.append(pg);
     // criminal
     const cs = sec(T('CRIMINAL RECORDS · before imprisonment', 'ประวัติอาชญากรรม · ก่อนเข้าเรือนจำ'));
     const cases = criminal().cases || [];
@@ -587,6 +605,9 @@
       for (const k of ['source', 'notes']) { const v = val(fd.get(`${doc.key}.${k}`)); if (v) o[k] = v; }
       if (Object.keys(o).length) archiveData[doc.key] = o;
     }
+    const lines = k => String(fd.get(k) || '').split(/\r?\n/).map(x => x.trim().slice(0, 80)).filter(Boolean).slice(0, 12);
+    const prefs = { likes: lines('prefs.likes'), dislikes: lines('prefs.dislikes') };
+    if (prefs.likes.length || prefs.dislikes.length) archiveData.prefs = prefs;
     const cases = [];
     for (let i = 0; i < 5; i++) { const x = { date: val(fd.get(`case${i}_date`)), charge: val(fd.get(`case${i}_charge`)), verdict: val(fd.get(`case${i}_verdict`)) }; if (x.date || x.charge || x.verdict) cases.push(x); }
     const payload = { character_id: r.uid, archive: archiveData, criminal: { cases, sentence: val(fd.get('sentence')) }, theme_title: val(fd.get('theme_title')) || null, updated_at: new Date().toISOString() };

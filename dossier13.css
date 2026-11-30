@@ -375,3 +375,11 @@ html[lang=th] body :is(.dz-root .dz-modesw button,.dz-cardslot span){letter-spac
 #dossier13 .dz-file:first-child{margin-top:0!important}
 #dossier13 .dz-file+.dz-file{margin-top:-66px!important}
 #dossier13 .dz-file::before,#dossier13 .dz-file::after,#dossier13 button::before,#dossier13 button::after{content:none!important;display:none!important}
+/* 14.10 likes / dislikes */
+.dz-subtabs{flex-wrap:wrap}
+.dz-pref strong{display:flex;align-items:center;gap:8px}
+.dz-pref strong::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--red)}
+.dz-pref.is-dislike strong::before{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.dz-chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dz-chips li{padding:5px 10px;border:1.5px solid currentColor;font:500 13px/1.3 var(--thai);overflow-wrap:anywhere}
+.dz-pref.is-like .dz-chips li{background:var(--red);border-color:var(--red);color:#fff}

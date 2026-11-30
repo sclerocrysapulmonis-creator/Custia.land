@@ -1,0 +1,31 @@
+CUSTIA — Stage 14.10  (includes Stage 14.9 file dossier-roles14.css)
+Upload every file in this zip to the site root, replacing old copies. No database changes.
+
+1) Likes / dislikes in every character file (prisoner, guard, teacher, manager)
+   - New sub-tab "LIKES · DISLIKES" next to SKILLS / ROLEPLAY.
+   - Owner adds them in ✎ EDIT FILE → "LIKES & DISLIKES" (one per line, up to 12 each).
+   - Saved inside the existing custia_dossier13.archive column (key "prefs").
+   Files: dossier13.js, dossier13.css, database.html
+
+2) Teacher file → new CLASSROOM tab
+   - Front view (desks) and back view (cabinet, no-touch sign, door).
+   - Cabinet: left 4 · middle 4 · right 3 = 11 places. Owner taps a dashed box to put an item;
+     visitors only see the items. Supply list on the right sheet.
+   - No-touch sign: drag the cover up to see inside (paper sound). Door: a guard behind the window.
+   - Items saved in custia_extras093.content.classroom (same table as prisoner items).
+   Files: items14.js, items14.css, cr14-*.jpg / cr14-*.png, dossier13.js
+
+3) Mail — separate Owner (out of character) and OC (in character) channels in every chat
+   - Tabs at the top of each chat; each tab shows only its own messages and has a new-message badge.
+   - Sending in Owner tab always sends as Owner; OC tab uses your character picker.
+   - Owner: dark bubbles both sides. OC: left white, right light red (tinted per role:
+     standard red, guard lilac, teacher pink, manager rose-grey, clairvoyant rose-gold).
+   - The "+ Image" button now has an image icon (sending images already worked).
+   Files: mail-split14.js, mail-split14.css, mail.html
+
+4) Login: "Forgot your Discord password?" help under "Continue with Discord"
+   (scan QR with the Discord phone app · passkey · reset by email), EN / TH.
+   Files: login-help14.js, portal.html, online.html, library.html, shared-database.html
+
+5) From 14.9: smaller music player / photo on staff files, calmer guard full-body background.
+   File: dossier-roles14.css

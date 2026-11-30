@@ -36,7 +36,7 @@
   const markFound = (uid, i) => { const f = found(uid); if (!f.includes(i)) { f.push(i); try { sessionStorage.setItem(foundKey(uid), JSON.stringify(f)); } catch {} } };
 
   /* ---------- data ---------- */
-  const items = r => { try { return (window.custiaExtras?.read(r)?.items) || []; } catch { return []; } };
+  const items = (r, key = 'items') => { try { const v = window.custiaExtras?.read(r)?.[key]; return Array.isArray(v) ? v : []; } catch { return []; } };
   function ensure(r, api) {
     const s = stOf(r.uid);
     if (s.loaded || !window.custiaExtras) return;
@@ -123,19 +123,19 @@
     return [left, sheet];
   }
 
-  async function saveItems(r, list, api) {
+  async function saveItems(r, list, api, key = 'items') {
     const ex = window.custiaExtras; if (!ex) throw Error('Storage not ready');
-    await ex.save(r, { ...ex.read(r), items: list });
+    await ex.save(r, { ...ex.read(r), [key]: list });
     api.rerender();
   }
-  function removeItem(r, i, api) {
+  function removeItem(r, i, api, key = 'items') {
     if (!confirm(T('Remove this item?', 'ลบไอเทมนี้?'))) return;
-    const list = items(r).slice(); list[i] = null;
-    saveItems(r, list, api).catch(e => alert(e.message));
+    const list = items(r, key).slice(); list[i] = null;
+    saveItems(r, list, api, key).catch(e => alert(e.message));
   }
-  function editItem(r, i, api) {
-    const old = items(r)[i] || {};
-    const d = el('dialog', 'it14-dialog'); d.setAttribute('data-no-translate', '');
+  function editItem(r, i, api, key = 'items', size = 5, title = null, cls = '') {
+    const old = items(r, key)[i] || {};
+    const d = el('dialog', 'it14-dialog' + (cls ? ' ' + cls : '')); d.setAttribute('data-no-translate', '');
     const name = el('input'); name.maxLength = 60; name.placeholder = T('Item name', 'ชื่อไอเทม'); name.value = old.name || '';
     const file = el('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp';
     const msg = el('p', 'it14-msg');
@@ -149,12 +149,12 @@
           else src = await new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.onerror = no; rd.readAsDataURL(fl); });
         }
         if (!src) throw Error(T('Choose an image', 'เลือกรูปภาพ'));
-        const list = items(r).slice(); while (list.length < 5) list.push(null); list[i] = { src, name: name.value.trim() };
-        await saveItems(r, list, api); d.close();
+        const list = items(r, key).slice(); while (list.length < size) list.push(null); list[i] = { src, name: name.value.trim() };
+        await saveItems(r, list, api, key); d.close();
       } catch (e) { msg.textContent = e.message; save.disabled = false; }
     });
     const lab = (t, inp) => { const l = el('label', '', t); l.append(inp); return l; };
-    d.append(el('h3', '', T('Item · ', 'ไอเทม · ') + T(SPOTS[i].en, SPOTS[i].th)), lab(T('Name', 'ชื่อ'), name), lab(T('Image', 'รูปภาพ'), file), msg);
+    d.append(el('h3', '', title || (T('Item · ', 'ไอเทม · ') + T(SPOTS[i].en, SPOTS[i].th))), lab(T('Name', 'ชื่อ'), name), lab(T('Image', 'รูปภาพ'), file), msg);
     const row = el('div', 'it14-acts'); row.append(bt('it14-btn is-line', T('Cancel', 'ยกเลิก'), () => d.close()), save); d.append(row);
     document.body.append(d); d.onclose = () => d.remove(); d.showModal();
   }
@@ -260,7 +260,117 @@
     try { window.custiaUniformDraw(box, () => play('cloth', true), stopSound); } catch {}
   }
 
+
+  /* ---------- CLASSROOM (teacher) ---------- */
+  const CAB = {
+    L: { en: 'Cabinet · left', th: 'ตู้ · ช่องซ้าย', img: 'cr14-cab-l.jpg', base: 0, pin: [11.4, 64], slots: [[17, 14, 36, 30], [60, 13, 38, 31], [18, 59, 32, 29], [57, 58, 40, 32]] },
+    M: { en: 'Cabinet · middle', th: 'ตู้ · ช่องกลาง', img: 'cr14-cab-m.jpg', base: 4, pin: [24, 63], slots: [[13, 14, 37, 31], [57, 13, 38, 32], [15, 59, 33, 30], [54, 57, 41, 34]] },
+    R: { en: 'Cabinet · right', th: 'ตู้ · ช่องขวา', img: 'cr14-cab-r.jpg', base: 8, pin: [37, 64], slots: [[9, 58, 26, 30], [4, 14, 75, 29], [50, 58, 26, 29]] }
+  };
+  const CR_SIZE = 11, CR_KEY = 'classroom';
+  const crOf = uid => { const s = stOf(uid); if (!s.cr) s.cr = { side: 'back', scene: '', lid: 0, sel: -1 }; return s.cr; };
+  const crCount = (list, k) => CAB[k].slots.filter((_, j) => list[CAB[k].base + j]?.src).length;
+  function crPin(cls, text, label, x, y, fn) { const b = bt('cr14-pin ' + cls, text, fn); b.style.left = x + '%'; b.style.top = y + '%'; b.setAttribute('aria-label', label); return b; }
+
+  function crScene(r, api, c, list) {
+    const k = c.scene, own = api.own;
+    if (CAB[k]) {
+      const cab = CAB[k], sc = el('div', 'cr14-scene cr14-cab'); sc.style.backgroundImage = 'url(' + cab.img + ')';
+      cab.slots.forEach(([x, y, w, h], j) => {
+        const idx = cab.base + j, it = list[idx];
+        if (!it?.src && !own) return;
+        const b = bt('cr14-slot' + (it?.src ? ' has-item' : ' is-empty') + (c.sel === idx ? ' is-on' : ''), null, () => { if (it?.src) { c.sel = idx; api.rerender(); } else editItem(r, idx, api, CR_KEY, CR_SIZE, T(cab.en, cab.th) + ' · ' + (j + 1), 'cr14-dialog'); });
+        Object.assign(b.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+        if (it?.src) { const im = el('img'); im.alt = it.name || ''; im.draggable = false; setSrc(im, it.src); b.append(im); b.setAttribute('aria-label', it.name || T('Item', 'ไอเทม')); }
+        else { b.append(el('span', '', '+')); b.setAttribute('aria-label', T('Add item here', 'วางของที่นี่')); }
+        sc.append(b);
+      });
+      return sc;
+    }
+    if (k === 'sign') {
+      const sc = el('div', 'cr14-scene cr14-sign' + (c.lid ? ' is-open' : ''));
+      const inside = el('span', 'it14-l'); inside.style.backgroundImage = 'url(cr14-inside.png)';
+      const lid = el('button', 'it14-l cr14-lid'); lid.type = 'button'; lid.dataset.tab = 'dz'; lid.style.backgroundImage = 'url(cr14-lid.png)';
+      lid.setAttribute('aria-label', c.lid ? T('Close the cover', 'ปิดฝา') : T('Slide the cover up', 'เลื่อนฝาขึ้น'));
+      const hint = el('span', 'cr14-hint', c.lid ? T('Tap to close', 'แตะเพื่อปิด') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'));
+      const setOpen = v => { c.lid = v ? 1 : 0; play('paper', !!v); sc.classList.toggle('is-open', !!v); lid.style.transform = ''; hint.textContent = v ? T('Tap to close', 'แตะเพื่อปิด') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'); clearTimeout(c.t); c.t = setTimeout(() => api.rerender(), 600); };
+      let y0 = null, dy = 0, moved = false;
+      lid.addEventListener('pointerdown', e => { if (c.lid) return; y0 = e.clientY; dy = 0; moved = false; lid.setPointerCapture(e.pointerId); lid.classList.add('is-drag'); });
+      lid.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.min(0, e.clientY - y0); if (dy < -6) moved = true; lid.style.transform = 'translateY(' + dy + 'px)'; });
+      const end = () => { if (y0 == null) return; y0 = null; if (!moved) return lid.classList.remove('is-drag'); lid.classList.remove('is-drag'); if (-dy > sc.clientHeight * .22) setOpen(1); else lid.style.transform = ''; };
+      lid.addEventListener('pointerup', end); lid.addEventListener('pointercancel', end);
+      lid.addEventListener('click', () => { if (moved) { moved = false; return; } setOpen(c.lid ? 0 : 1); });
+      lid.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); setOpen(1); } if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(0); } });
+      sc.append(inside, lid, hint);
+      return sc;
+    }
+    const sc = el('div', 'cr14-scene cr14-door'); sc.style.backgroundImage = 'url(cr14-back.jpg)';
+    sc.append(el('span', 'cr14-hint', T('Someone is watching', 'มีคนกำลังมองอยู่')));
+    return sc;
+  }
+
+  function classroomView(r, api) {
+    ensure(r, api);
+    const c = crOf(r.uid), list = items(r, CR_KEY), own = api.own, inScene = !!c.scene;
+    const total = list.slice(0, CR_SIZE).filter(x => x?.src).length;
+    const left = el('div', 'dz-left it14-left cr14-left');
+    left.append(folderTab(T('CLASSROOM · A', 'ห้องเรียน · A')));
+    const board = el('div', 'cr14-board');
+    const bar = el('div', 'cr14-bar');
+    const title = inScene ? (CAB[c.scene] ? T(CAB[c.scene].en, CAB[c.scene].th) : c.scene === 'sign' ? T('No-touch sign', 'ป้ายห้ามแตะ') : T('Classroom door', 'ประตูห้องเรียน')) : (c.side === 'front' ? T('Front · desks', 'ด้านหน้า · โต๊ะเรียน') : T('Back · cabinet & door', 'ด้านหลัง · ตู้และประตู'));
+    bar.append(el('span', 'cr14-label', title));
+    if (inScene) bar.append(bt('cr14-btn', T('← Back to class', '← กลับห้องเรียน'), () => { stopSound(); c.scene = ''; api.rerender(); }));
+    else { const g = el('span', 'cr14-seg'); for (const [k2, en, th] of [['front', 'Front', 'หน้า'], ['back', 'Back', 'หลัง']]) { const b = bt('cr14-segbtn' + (c.side === k2 ? ' is-on' : ''), T(en, th), () => { c.side = k2; api.rerender(); }); b.setAttribute('aria-pressed', String(c.side === k2)); g.append(b); } bar.append(g); }
+    board.append(bar);
+    if (inScene) board.append(crScene(r, api, c, list));
+    else {
+      const view = el('div', 'cr14-view'); view.style.backgroundImage = 'url(cr14-' + c.side + '.jpg)';
+      if (c.side === 'back') {
+        for (const k2 of ['L', 'M', 'R']) { const n = crCount(list, k2); const p = crPin('is-cab', String(n), T(CAB[k2].en, CAB[k2].th), CAB[k2].pin[0], CAB[k2].pin[1], () => { c.scene = k2; api.rerender(); }); if (!n) p.classList.add('is-zero'); view.append(p); }
+        view.append(crPin('is-sign', '!', T('No-touch sign', 'ป้ายห้ามแตะ'), 49.5, 34, () => { c.scene = 'sign'; api.rerender(); }));
+        view.append(crPin('is-door', '◉', T('Classroom door', 'ประตูห้องเรียน'), 64, 38, () => { c.scene = 'door'; api.rerender(); }));
+      }
+      board.append(view);
+      if (c.side === 'back') {
+        const rows = el('div', 'cr14-rows');
+        for (const k2 of ['L', 'M', 'R']) { const b = bt('cr14-row', null, () => { c.scene = k2; api.rerender(); }); b.append(el('b', '', T(CAB[k2].en, CAB[k2].th)), el('small', '', crCount(list, k2) + ' / ' + CAB[k2].slots.length)); rows.append(b); }
+        const sg = bt('cr14-row', null, () => { c.scene = 'sign'; api.rerender(); }); sg.append(el('b', '', T('No-touch sign', 'ป้ายห้ามแตะ')), el('small', '', '?')); rows.append(sg);
+        board.append(rows);
+      }
+    }
+    board.append(el('p', 'cr14-foot', inScene ? (CAB[c.scene] ? (own ? T('Tap a dashed box to put something on the shelf.', 'แตะกรอบเส้นประเพื่อวางของบนชั้น') : T('Tap an item to look closer.', 'แตะของเพื่อดูใกล้ๆ')) : c.scene === 'sign' ? T('Slide the cover up to see what is inside.', 'เลื่อนฝาขึ้นเพื่อดูข้างใน') : T('A guard stands behind the window.', 'มีผู้คุมยืนอยู่หลังหน้าต่าง')) : c.side === 'front' ? T('Turn to the back of the room to find the cabinet.', 'หันไปด้านหลังห้องเพื่อดูตู้') : T('Tap a marker: cabinet, sign or door.', 'แตะหมุด: ตู้ ป้าย หรือประตู')));
+    left.append(board);
+
+    const sheet = el('div', 'dz-sheet it14-sheet cr14-sheet');
+    const sh = el('div', 'dz-sheethead');
+    const t1 = el('div'); t1.append(el('p', 'cr14-k', T('Class record', 'บันทึกห้องเรียน')), el('h3', 'cr14-name', T('Class A', 'ห้อง A')));
+    const cnt = el('span', 'cr14-count', String(total)); cnt.append(el('small', '', ' / ' + CR_SIZE));
+    sh.append(t1, cnt); sheet.append(sh);
+    const card = el('div', 'cr14-card');
+    const it = c.sel >= 0 ? list[c.sel] : null;
+    if (it?.src) {
+      const where = Object.values(CAB).find(x => c.sel >= x.base && c.sel < x.base + x.slots.length);
+      card.append(el('p', 'cr14-k', T(where.en, where.th) + ' · ' + (c.sel - where.base + 1)));
+      const ph = el('span', 'cr14-photo'); const im = el('img'); im.alt = it.name || ''; setSrc(im, it.src); ph.append(im);
+      card.append(ph, el('b', 'cr14-cardtitle', it.name || T('Unnamed item', 'ไอเทมไม่มีชื่อ')));
+      if (own) { const a = el('div', 'it14-acts'); a.append(bt('cr14-btn is-pink', T('Change', 'เปลี่ยน'), () => editItem(r, c.sel, api, CR_KEY, CR_SIZE, T(where.en, where.th), 'cr14-dialog')), bt('cr14-btn', T('Remove', 'ลบ'), () => { removeItem(r, c.sel, api, CR_KEY); })); card.append(a); }
+    } else card.append(el('p', 'cr14-k', T('Note', 'โน้ต')), el('b', 'cr14-cardtitle', T('Pick something from the shelves', 'เลือกของจากชั้นวาง')), el('span', '', T('The cabinet holds 11 things: 4 on the left, 4 in the middle, 3 on the right.', 'ตู้วางของได้ 11 ชิ้น ซ้าย 4 กลาง 4 ขวา 3')));
+    sheet.append(card);
+    sheet.append(el('p', 'cr14-k', T('Supply list', 'รายการของในตู้')));
+    const grid = el('div', 'cr14-supplies');
+    for (const k2 of ['L', 'M', 'R']) CAB[k2].slots.forEach((_, j) => {
+      const idx = CAB[k2].base + j, x = list[idx];
+      const b = bt('cr14-supply' + (x?.src ? '' : ' is-empty') + (c.sel === idx ? ' is-on' : ''), null, () => { c.side = 'back'; c.scene = k2; if (x?.src) c.sel = idx; api.rerender(); });
+      if (x?.src) { const im = el('img'); im.alt = ''; im.loading = 'lazy'; setSrc(im, x.src); b.append(im); } else b.append(el('span', '', k2 + (j + 1)));
+      b.setAttribute('aria-label', (x?.name || T('Empty', 'ว่าง')) + ' · ' + T(CAB[k2].en, CAB[k2].th));
+      grid.append(b);
+    });
+    sheet.append(grid);
+    return [left, sheet];
+  }
+
   window.custiaItems14 = {
+    classroom: classroomView,
     items: itemsView, room: roomView, stop: stopSound,
     reset(uid) { const s = S.get(uid); if (s) { s.scene = -1; } }
   };
