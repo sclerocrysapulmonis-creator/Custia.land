@@ -1,0 +1,28 @@
+CUSTIA — Stage 14.8  (includes Stage 14.7)
+Upload every file in this zip to the site root, replacing old copies. No database changes.
+
+1) Standard theme for regular users (no staff role): Mission, Board (Announcements), Mail, Leaderboard
+   - Same look as Home / Database: light grey, black rules, Custia red, Anton titles.
+   - Mission: big "MISSION." title, 3-column cards with photo + red number, black Accept button.
+   - Board: pinned notice as a big black card with photo, other notices as numbered rows.
+   - Mail: bordered list + chat; on desktop (960px+) the list stays on the left while a chat is open.
+   - Leaderboard: top 3 as capsules (uses the character image when there is one), table with Custia bars.
+   - Guard / Teacher / Manager / Clairvoyant themes are untouched (the standard theme switches off for them).
+   Files: std14.css, std14.js (new) · missions.html, announcement.html, mail.html, leaderboard.html,
+          leaderboard938.js (adds image/alias data to each row)
+
+2) Prisoner file: ITEMS and ROOM tabs are back (prisoners only; staff files unchanged)
+   - ITEMS: evidence locker with 5 bags (under the blanket, under the bed, under the pillow, desk drawer,
+     behind the poster). Uses the SAME saved items as the old Item tab — nothing is lost.
+     Owner sees everything and can Add / Change / Remove an item (PNG/JPG/WEBP up to 3 MB).
+     Visitors see sealed bags until they find the item in the room.
+   - ROOM: CCTV view, Front / Back. Tap a ? marker to zoom in and open the spot:
+       blanket lifts (cloth sound) · torch under the bed · pillow lifts (cloth sound)
+       · drawer slides out (drawer sound) · poster peels (paper sound).
+     Back wall: mail slot (opens Mail), call button. Room record shows roommates (same device-saved list),
+     "Edit roommates" for the owner, and the Uniform folding view.
+     "Found" marks are kept only in the visitor's browser tab.
+   Files: items14.js, items14.css, it14-*.jpg/png/mp3 (new) · dossier13.js, database.html
+
+3) From Stage 14.7: database dark mode for Guard / Teacher / Manager themes.
+   File: roles14.css

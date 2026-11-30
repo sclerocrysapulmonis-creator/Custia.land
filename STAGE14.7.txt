@@ -1,0 +1,5 @@
+CUSTIA — Stage 14.7
+- Database dark mode for Guard / Teacher / Manager themes:
+  capsule borders, glow, SCAN button text and The Seven text now follow the role colours.
+- Manager + dark: The Seven page is black with white text (was dark text on black).
+File: roles14.css (replace)

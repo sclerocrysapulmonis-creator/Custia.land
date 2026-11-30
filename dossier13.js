@@ -97,11 +97,13 @@
     const theme = themeOf(r);
     if (theme) host.dataset.theme = theme; else delete host.dataset.theme;
     if (theme && st.view === 'crime') st.view = 'file';
+    if ((theme || r.kind === 'personnel' || !window.custiaItems14) && (st.view === 'items' || st.view === 'room')) st.view = 'file';
     // top bar + tabs
     const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
     const fileLabel = { guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
-    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')]].filter(([k]) => !(theme && k === 'crime'));
+    const I14 = window.custiaItems14 && !theme && r.kind !== 'personnel';
+    const tabs = [['file', fileLabel], ['crime', T('CRIMINAL RECORDS', 'ประวัติอาชญากรรม')], ['rel', T('RELATIONSHIPS', 'ความสัมพันธ์')], ...(I14 ? [['items', T('ITEMS', 'ไอเทม')], ['room', T('ROOM', 'ห้องพัก')]] : [])].filter(([k]) => !(theme && k === 'crime'));
     for (const [k, label] of tabs) {
       const b = btn('dz-tab', label, () => switchView(k)); b.setAttribute('aria-pressed', String(st.view === k)); nav.append(b);
     }
@@ -111,6 +113,7 @@
     const folder = el('div', 'dz-folder'); folder.setAttribute('data-no-translate', '');
     host.append(folder);
     if (st.view === 'rel') folder.append(relBoard(r));
+    else if (st.view === 'items' || st.view === 'room') { folder.classList.add('it14-folder'); folder.append(...window.custiaItems14[st.view](r, items14api(r))); }
     else folder.append(leftPage(r), sheet(r, row));
 
     const actions = el('div', 'dz-actions');
@@ -121,7 +124,20 @@
     if (st.file && st.file._error && isOwn()) host.append(el('p', 'dz-warn', T('Prisoner file storage not ready: ', 'ระบบแฟ้มประวัติยังไม่พร้อม: ') + st.file._error));
   }
 
+  function items14api(r) {
+    let list = [];
+    try { list = (JSON.parse(localStorage.getItem(ROOM_KEY) || '{}')[r.uid]?.roommates) || []; } catch {}
+    const mates = list.slice(0, 3).map(k => (window.custiaAllRecords || records || []).find(x => (x.uid || x.owner + '|' + x.id) === k)).filter(Boolean).map(m => ({ alias: m.alias, name: m.name, id: m.id, photo: m.portrait, rec: m }));
+    return {
+      own: isOwn(), photo: r.portrait || '', mates,
+      rerender: () => render(), go: k => switchView(k),
+      editMates: () => openRelEditor('room'),
+      openRecord: m => { if (!m?.rec) return; current = m.rec; renderRecord(); window.openCustiaProfile?.(); }
+    };
+  }
+
   function switchView(k) {
+    window.custiaItems14?.stop();
     if (k === st.view) { if (k === 'rel') playRel(); return; }
     const board = host.querySelector('.dz-ink');
     if (st.view === 'rel' && board && board.animate) {

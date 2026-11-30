@@ -315,9 +315,24 @@ html[data-personnel=teacher] body.db13.db13{--db-red:#F10291;--db-seven:#89235B;
 html[data-personnel=teacher][data-custia-theme=dark] body.db13.db13{--db-bg:#250209;--db-ink:#FFF3F2;--db-muted:#f0b8d4;--db-line:#5c1f3c;--db-chip:transparent;--db-cap:transparent;--db-win:transparent;--db-logo:#89235B;--db-hole:#250209}
 html[data-personnel=manager] body.db13.db13{--db-red:#0a0a0a;--db-seven:#efeeec;--db-seven-deep:#cfcecb;--db-bg:#efeeec;--db-ink:#0a0a0a;--db-muted:#5a5a5a;--db-line:#cfcecb;--db-chip:#f7f6f4;--db-cap:#dcdbd8;--db-win:#f7f6f4;--db-logo:#9a9997;--db-hole:#efeeec}
 html[data-personnel=manager][data-custia-theme=dark] body.db13.db13{--db-red:#f2f1ef;--db-seven:#efeeec;--db-bg:#0a0a0a;--db-ink:#f2f1ef;--db-muted:#8a8a8a;--db-line:#2a2a2a;--db-chip:transparent;--db-cap:transparent;--db-win:transparent;--db-logo:#3a3a3a;--db-hole:#0a0a0a}
-html[data-personnel=manager] body.db13 .db13-seven,html[data-personnel=manager] body.db13 .db13-seven *{color:#0a0a0a!important}
+html[data-personnel=manager]:not([data-custia-theme=dark]) body.db13 .db13-seven,html[data-personnel=manager]:not([data-custia-theme=dark]) body.db13 .db13-seven *{color:#0a0a0a!important}
+html[data-personnel=manager][data-custia-theme=dark] body.db13 .db13-seven,html[data-personnel=manager][data-custia-theme=dark] body.db13 .db13-seven *{color:#f2f1ef!important}
 html[data-personnel=manager] body.db13 .db13-seven .db13-scard{filter:grayscale(1)}
 html[data-personnel=manager] body.db13 .db13-glow{background:currentColor!important;box-shadow:none!important}
+
+
+/* database dark mode per role (fixes hard-coded red in dark) */
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager])[data-custia-theme=dark] body.r14.db13 .db13-cap{border-color:var(--r14-capline)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager])[data-custia-theme=dark] body.r14.db13 .db13-card:hover .db13-cap{box-shadow:0 0 28px var(--r14-caphover)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager])[data-custia-theme=dark] body.r14.db13 .db13-glow{box-shadow:0 0 8px var(--db-red),0 6px 14px var(--r14-caphover)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager])[data-custia-theme=dark] body.r14.db13 :is(.db13-bars,.db13-status){color:var(--db-muted)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager])[data-custia-theme=dark] body.r14 .dbtoolbar.db13-toolbar{background:var(--db-bg)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.db13 .db13-toolbar #searchform button{color:var(--db-bg)!important}
+html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14.db13 .db13-toolbar #searchform button:hover{background:var(--db-ink)!important}
+html[data-personnel=guard] body.r14.db13{--r14-capline:#4928C2;--r14-caphover:rgba(191,64,250,.35)}
+html[data-personnel=teacher] body.r14.db13{--r14-capline:#89235B;--r14-caphover:rgba(241,2,145,.35)}
+html[data-personnel=manager] body.r14.db13{--r14-capline:#3a3a3a;--r14-caphover:rgba(242,241,239,.15)}
+html[data-personnel=manager][data-custia-theme=dark] body.r14.db13 .db13-seven .db13-cap{border-color:#3a3a3a!important}
 
 /* ---------- PORTAL / USER PROFILE ---------- */
 html:is([data-personnel=guard],[data-personnel=teacher],[data-personnel=manager]) body.r14 .pf13 .pf13-logout{color:var(--r-accent-ink)!important}
