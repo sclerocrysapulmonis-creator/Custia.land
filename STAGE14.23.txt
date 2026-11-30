@@ -1,0 +1,6 @@
+STAGE 14.23 — Pyramid fix
+- Pyramid (Home > Hierarchy) now has 7 clickable tiers including DOCTOR.
+  Before: only 6 hit areas existed, so from DOCTOR down every tier showed the
+  next rank's text, and PRISONERS could not be clicked.
+- Added the DOCTOR description (EN/TH).
+Files: index.html, upgrade.js, content945.js
