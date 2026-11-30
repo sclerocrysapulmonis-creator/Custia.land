@@ -149,3 +149,50 @@ body.db13.db13-personnel :is(.db13-filters button[aria-pressed=true]){background
 #dossier13[data-theme=manager] .dz-body{background:#161616 radial-gradient(ellipse at 50% 38%,#4a4a4a 0%,#2a2a2a 48%,#121212 100%)!important;box-shadow:0 0 0 1px #3a3a3a,0 6px 16px rgba(0,0,0,.35)!important}
 #dossier13[data-theme=manager] .dz-body[data-empty]::after{background:transparent!important}
 #dossier13[data-theme=manager] :is(.dz-bodyicon,.dz-bodycap){color:#bdbdbd!important;fill:#8a8a8a!important}
+
+/* ===== Prison Doctor file (310) — clipboard + anatomy plate, no criminal record ===== */
+#dossier13[data-theme=doctor]{--red:#B71C1C;--paper:#ffffff;--folder:#3b2a24;--mono:'IBM Plex Mono',monospace;--cond:'Poppins',sans-serif;--thai:'IBM Plex Sans Thai',sans-serif;color:#1A1A1A}
+#dossier13[data-theme=doctor] .dz-tab{background:#fff!important;color:#1A1A1A!important;border-radius:14px 14px 0 0!important;font-family:'IBM Plex Mono',monospace!important}
+#dossier13[data-theme=doctor] .dz-tab[aria-pressed=true]{background:#B71C1C!important;color:#F4EFEC!important}
+#dossier13[data-theme=doctor] .dz-folder{position:relative;border-radius:28px!important;background:#3b2a24!important;padding-top:clamp(48px,6vw,64px)!important;box-shadow:0 30px 60px rgba(26,26,26,.45)!important}
+#dossier13[data-theme=doctor] .dz-folder::before{content:'';position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:clamp(140px,22%,200px);height:58px;border-radius:14px 14px 22px 22px;background:linear-gradient(#ececec,#a3a3a3);box-shadow:0 6px 12px rgba(0,0,0,.35);z-index:4}
+#dossier13[data-theme=doctor] .dz-folder::after{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:clamp(80px,12%,110px);height:12px;border-radius:7px;background:#777;z-index:5}
+#dossier13[data-theme=doctor] .dz-foldertab{background:#F4EFEC;color:#B71C1C;font-family:'IBM Plex Mono',monospace;border-radius:10px;top:14px;left:18px}
+#dossier13[data-theme=doctor] .dz-body{background:#B71C1C;border-radius:120px 0 0 0;box-shadow:none;outline:12px solid #F4EFEC}
+#dossier13[data-theme=doctor] .dz-body::before{content:'';position:absolute;left:-1px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 50% 50%,#F4EFEC 4px,transparent 5px) 0 0/18px 60px repeat-y;z-index:1}
+#dossier13[data-theme=doctor] :is(.dz-bodyicon,.dz-bodycap){color:#F4EFEC;fill:#F4EFEC;position:relative;z-index:1}
+#dossier13[data-theme=doctor] .dz-clip{display:none}
+#dossier13[data-theme=doctor] .dz-polaroid{background:#fff;transform:rotate(-3deg)}
+#dossier13[data-theme=doctor] .dz-polaroid::after{content:'';position:absolute;top:-14px;right:-14px;width:38px;height:38px;background:#B71C1C;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%);filter:drop-shadow(0 0 0 #fff)}
+#dossier13[data-theme=doctor] .dz-tape{background:rgba(183,28,28,.85)}
+#dossier13[data-theme=doctor] .dz-polaroid figcaption{color:#7A0D0D;font-family:'IBM Plex Mono',monospace}
+#dossier13[data-theme=doctor] .dz-sheet{transform:none;border-radius:6px;border-top:12px solid #B71C1C;box-shadow:0 6px 0 #d9d2cf;background-image:repeating-linear-gradient(transparent 0 31px,#F2DFDF 31px 32px)}
+#dossier13[data-theme=doctor] .dz-sheethead{border-color:#1A1A1A}
+#dossier13[data-theme=doctor] .dz-name{font-family:'Poppins',sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important;color:#1A1A1A!important}
+#dossier13[data-theme=doctor] .dz-name::before{content:'DR. ';color:#B71C1C}
+#dossier13[data-theme=doctor] .dz-sub,#dossier13[data-theme=doctor] .dz-class{color:#7A0D0D;font-family:'IBM Plex Mono',monospace}
+#dossier13[data-theme=doctor] .dz-zone{font:900 clamp(26px,3.6vw,40px) 'Poppins',sans-serif;color:#B71C1C}
+#dossier13[data-theme=doctor] .dz-no{font:900 clamp(18px,2.4vw,26px) 'Poppins',sans-serif;color:#1A1A1A}
+#dossier13[data-theme=doctor] .dz-bar{background:#1A1A1A!important;color:#F4EFEC!important;font-family:'IBM Plex Mono',monospace!important}
+#dossier13[data-theme=doctor] .dz-subtabs{background:#F2DFDF!important;border-radius:12px}
+#dossier13[data-theme=doctor] .dz-subtabs button{color:#7A0D0D!important}
+#dossier13[data-theme=doctor] .dz-subtabs button[aria-pressed=true]{background:#B71C1C!important;color:#F4EFEC!important}
+#dossier13[data-theme=doctor] .dz-card{border-color:#e2cfcf;border-radius:12px;background:#fff}
+#dossier13[data-theme=doctor] .dz-pref.is-like{border-top:6px solid #B71C1C}
+#dossier13[data-theme=doctor] .dz-pref.is-dislike{border-top:6px solid #1A1A1A}
+#dossier13[data-theme=doctor] .dz-pref strong::before{content:'℞ ';color:#B71C1C}
+#dossier13[data-theme=doctor] .dz-stamp{font-family:'Poppins',sans-serif;font-weight:900;color:#B71C1C;border-color:#B71C1C;border-radius:8px}
+#dossier13[data-theme=doctor] .dz-warden{font-family:'IBM Plex Mono',monospace}
+/* doctor player: crystal gramophone */
+#dossier13[data-theme=doctor] .dz-tapebtn.dz-gramophone{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(4px);border:1px solid #e2cfcf;border-radius:22px!important;transform:rotate(-4deg)!important;aspect-ratio:auto!important;width:min(62%,280px)!important;padding:12px!important;gap:10px;align-items:center;box-shadow:0 18px 36px rgba(122,13,13,.25)!important;clip-path:none!important}
+#dossier13[data-theme=doctor] .dz-gramo{width:66px;flex:none;fill:rgba(255,255,255,.75);stroke:#7A0D0D;stroke-width:1.4;stroke-linejoin:round;overflow:visible}
+#dossier13[data-theme=doctor] .dz-gramo .g-line{fill:none;stroke-width:1}
+#dossier13[data-theme=doctor] .dz-gramo .g-arm,#dossier13[data-theme=doctor] .dz-gramo .g-crank{fill:none;stroke-width:3}
+#dossier13[data-theme=doctor] .dz-gramo .g-dot{fill:#B71C1C;stroke:none}
+#dossier13[data-theme=doctor] .dz-gramophone .dz-tape-shell{background:transparent!important;flex-direction:column;min-width:0}
+#dossier13[data-theme=doctor] .dz-gramophone .dz-tape-label{background:transparent!important;color:#1A1A1A!important;display:flex;flex-direction:column;gap:6px;padding:0!important}
+#dossier13[data-theme=doctor] .dz-gramophone .dz-reels{display:none!important}
+#dossier13[data-theme=doctor] .dz-gramophone .dz-tape-title{font:700 12px 'Poppins',sans-serif;letter-spacing:.04em;color:#1A1A1A;white-space:normal}
+#dossier13[data-theme=doctor] .dz-gramophone .dz-tape-state{font:500 11px 'IBM Plex Mono',monospace;color:#B71C1C}
+#dossier13[data-theme=doctor] .dz-gramophone[aria-label^=Pause] .dz-gramo .g-disc{animation:dz-gspin 1.2s linear infinite;transform-origin:60px 108px}
+@keyframes dz-gspin{50%{transform:scaleX(.92)}}

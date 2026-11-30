@@ -1,4 +1,4 @@
-import {characterPayload,fillCharacter,previewExisting,configureRegistry,saveIllustration,illustrationURL} from "./character-fields.js?v=0960";
+import {characterPayload,fillCharacter,previewExisting,configureRegistry,saveIllustration,illustrationURL} from "./character-fields.js?v=1414";
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://mtupbtlqbjtladkogjrq.supabase.co','sb_publishable_BuroUNv_POvAOMO4Gf2JsQ_3o6sPyCu');
 const $=id=>document.getElementById(id), status=s=>$('status').textContent=s, f=$('character');let user, editing=null, channel, generation=0;

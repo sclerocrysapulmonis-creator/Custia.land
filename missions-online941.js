@@ -3,8 +3,8 @@ const db=createClient('https://mtupbtlqbjtladkogjrq.supabase.co','sb_publishable
 const $=id=>document.getElementById(id), form=$('create'), toggle=$('create-toggle'), dialog=$('missiondetail');
 let user=null, allowed=false, missions=[], own=[], sort='latest', busy=false, generation=0;
 const levels=['Very Easy','Easy','Medium','Hard','Life-threatening'], levelColors=['#38b849','#83c83c','#d6ab00','#f07819','#f0003c'];const slider=$('difficulty-slider');function difficultyInput(){const i=Number(slider.value)-1;form.elements.difficulty.value=levels[i];$('difficulty-value').textContent=levels[i];slider.style.accentColor=levelColors[i];$('difficulty-value').style.color=levelColors[i]}slider.addEventListener('input',difficultyInput);form.addEventListener('reset',()=>setTimeout(difficultyInput,0));difficultyInput();const rewardInput=form.elements.reward,capacityInput=form.elements.capacity;function capacityLimit(){const n=Math.max(1,Math.min(5,Number(rewardInput.value)||5));capacityInput.max=n;if(Number(capacityInput.value)>n)capacityInput.value=n}rewardInput.addEventListener('input',capacityLimit);form.addEventListener('reset',()=>setTimeout(capacityLimit,0));capacityLimit();
-const roles=['Manager','Guard','Teacher','Clairvoyant'];
-const colors={Guard:'#a66cff',Teacher:'#ed003b',Manager:'#222',Clairvoyant:'#c5a044'};
+const roles=['Manager','Guard','Teacher','Clairvoyant','Doctor'];
+const colors={Doctor:'#B71C1C',Guard:'#a66cff',Teacher:'#ed003b',Manager:'#222',Clairvoyant:'#c5a044'};
 const states={'Available':'#70e900','Ongoing':'#f5d900','Open on time':'#a600ff','Unavailable':'#ff003c'};
 function el(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
 function button(text,fn,cls='missionaccept'){const b=el('button',text,cls);b.type='button';b.onclick=()=>run(fn);return b}

@@ -1,0 +1,17 @@
+CUSTIA — STAGE 14.14 · PRISON DOCTOR (310) + PRISONER HEALTH
+Database (Supabase) — already applied:
+ - Staff code 310 -> role "Doctor". Doctor ranks above Guard; can post announcements and missions like other personnel.
+ - Character registry "doctor" (class Doctor, needs active Doctor access). Doctor files have no criminal record tab.
+ - New tables custia_health14 (health 0–100 per prisoner) and custia_health_calls14 (call doctor requests), RLS on, RPC only.
+ - Health % visible only to Guard / Teacher / Clairvoyant / Doctor (server-checked).
+Site:
+ - Doctor theme "Clinical Red" on Home, Mission, Leaderboard, Mail, Announcements, Portal, Database (roles14.*, r14-d-*.jpg).
+ - Doctor file: clipboard + anatomy-plate page, ℞ likes/dislikes, crystal gramophone music player (dossier13.js, dossier-roles14.css).
+ - Hierarchy on Home now 7 ranks: Clairvoyant, Judge, Manager, Doctor, Guard, Teacher, Prisoners.
+ - Call doctor: on a doctor's profile, players who own a prisoner get "✚ CALL DOCTOR": tap body parts on the silhouette
+   and/or describe the pain + blood loss %. One open call per prisoner, max 5 calls per 10 min.
+ - Doctor gets an on-screen popup for each new call + HEALTH shortcut (home tile / floating button) -> health.html.
+ - health.html (Prisoner Health): calls, patient chart (black silhouette = health left, red = lost), take case,
+   mark treated + set health, ward list. Guard/Teacher/Clairvoyant can view it read-only.
+ - Database cards and prisoner files show a health badge for the four roles above.
+Upload every file in this zip (overwrite). New files: health.html, health14.*, health-page14.*, health14-body.png, r14-d-*.jpg.

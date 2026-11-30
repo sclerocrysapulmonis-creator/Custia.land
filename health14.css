@@ -1,0 +1,63 @@
+/* CUSTIA Stage 14.14 — Prisoner Health (Prison Doctor · 310) */
+.h14-sil{display:inline-block;width:14px;aspect-ratio:186/499;flex:none;background:linear-gradient(to top,#1A1A1A 0 var(--h,100%),#B71C1C var(--h,100%));-webkit-mask:url(health14-body.png) center/contain no-repeat;mask:url(health14-body.png) center/contain no-repeat}
+.h14-badge{position:absolute;right:8px;top:8px;z-index:4;display:flex;align-items:center;gap:5px;padding:5px 8px 5px 6px;border-radius:999px;background:#F4EFEC;color:#1A1A1A;font:600 11px 'IBM Plex Mono',monospace;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.h14-badge .h14-sil{width:9px}
+.h14-badge.is-injured{background:#B71C1C;color:#F4EFEC}
+.h14-badge.is-injured .h14-sil{background:linear-gradient(to top,#F4EFEC 0 var(--h),#1A1A1A var(--h))}
+#dossier13 .h14-chip{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 12px 6px 8px;border-radius:999px;background:#F4EFEC;color:#1A1A1A;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;width:max-content;max-width:100%}
+#dossier13 .h14-chip .h14-sil{width:11px}
+#dossier13 .h14-chip.is-injured{background:#B71C1C;color:#F4EFEC}
+#dossier13 .h14-chip.is-injured .h14-sil{background:linear-gradient(to top,#F4EFEC 0 var(--h),#1A1A1A var(--h))}
+html body #dossier13 .dz-actions button.h14-call{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:#B71C1C!important;color:#F4EFEC!important;font:600 13px 'IBM Plex Mono',monospace!important;letter-spacing:.18em!important;box-shadow:0 10px 24px rgba(183,28,28,.3)}
+html body #records>.windowbar>button.h14-navcall{display:inline-flex!important;align-items:center;min-height:40px;padding:0 14px!important;margin-left:8px;border-radius:12px!important;background:#F4EFEC!important;color:#B71C1C!important;border:2px solid #B71C1C!important;font:600 12px 'IBM Plex Mono',monospace!important;letter-spacing:.08em!important;white-space:nowrap;width:auto!important;height:auto!important}
+/* dialog */
+dialog.h14-dlg{width:min(440px,94vw);max-height:92vh;padding:0;border:0!important;border-radius:20px!important;background:#F4EFEC!important;color:#1A1A1A!important;box-shadow:0 30px 80px rgba(26,26,26,.45);overflow:auto;font-family:'IBM Plex Mono',monospace}
+dialog.h14-dlg::backdrop{background:rgba(26,26,26,.55)}
+.h14-dlg-head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#B71C1C;color:#F4EFEC;font-size:11px;letter-spacing:.18em}
+.h14-dlg-head svg{width:18px;fill:#F4EFEC;flex:none}
+.h14-dlg-head small{order:3;flex-basis:100%;opacity:.85;letter-spacing:.1em;padding-left:28px}
+.h14-dlg-head>span{flex:1;min-width:0}
+.h14-dlg .h14-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(244,239,236,.18);font-size:22px;color:#F4EFEC}
+.h14-form{display:flex;flex-direction:column;gap:12px;padding:16px}
+.h14-lab{font-size:11px;letter-spacing:.18em;color:#7A0D0D}
+.h14-dlg select,.h14-dlg textarea{font:13px 'IBM Plex Mono',monospace!important;border:1.5px solid #1A1A1A!important;border-radius:12px!important;padding:10px!important;background:#fff!important;color:#1A1A1A!important}
+.h14-title{margin:0;font:900 26px/1.05 'Poppins',sans-serif;color:#1A1A1A;-webkit-text-fill-color:#1A1A1A}
+.h14-hint{margin:0;font-size:12px;line-height:1.6;color:#4a3a3a}
+.h14-body{position:relative;width:min(180px,48vw);aspect-ratio:186/499;align-self:center;margin:6px 0}
+.h14-bodyimg{position:absolute;inset:0;background:#1A1A1A;-webkit-mask:url(health14-body.png) center/contain no-repeat;mask:url(health14-body.png) center/contain no-repeat}
+.h14-dlg .h14-dot{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px dashed #F4EFEC;background:rgba(244,239,236,.25);transition:transform .15s}
+.h14-dlg .h14-dot:hover{transform:scale(1.12)}
+.h14-dlg .h14-dot:focus-visible{outline:3px solid #B71C1C;outline-offset:2px}
+.h14-dlg .h14-dot[aria-pressed=true]{border:3px solid #F4EFEC;background:#B71C1C;box-shadow:0 0 0 6px rgba(183,28,28,.35)}
+.h14-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.h14-chips span{font-size:11px;padding:6px 10px;border-radius:999px;background:#B71C1C;color:#F4EFEC}
+.h14-chips em{font-size:11px;color:#666;font-style:normal}
+.h14-brow{display:flex;justify-content:space-between;align-items:baseline}
+.h14-bv{font:900 22px 'Poppins',sans-serif;color:#B71C1C}
+.h14-range{accent-color:#B71C1C;width:100%}
+.h14-dlg .h14-send{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:52px;border-radius:14px;background:#B71C1C;color:#F4EFEC;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.2em;display:grid;place-items:center}
+.h14-dlg .h14-send:disabled{opacity:.45;cursor:default}
+.h14-msg{margin:0;min-height:18px;font-size:12px;color:#7A0D0D}
+.h14-form.is-sent .h14-send{display:none}
+/* doctor popup */
+.h14-pops{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;display:flex;flex-direction:column;gap:10px;width:min(380px,92vw)}
+.h14-pop{background:#fff;color:#1A1A1A;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(26,26,26,.35);border:2px solid #B71C1C;font-family:'IBM Plex Mono',monospace;animation:h14in .35s ease-out}
+@keyframes h14in{from{transform:translateY(-14px);opacity:0}}
+.h14-pop-top{display:flex;justify-content:space-between;background:#B71C1C;color:#F4EFEC;padding:9px 14px;font-size:10px;letter-spacing:.22em}
+.h14-pop p{margin:0 14px}
+.h14-pop-who{margin-top:12px!important;font:800 18px 'Poppins',sans-serif}
+.h14-pop-parts{margin-top:6px!important;font-size:12px;color:#7A0D0D}
+.h14-pop-blood{margin-top:4px!important;font-size:12px;font-weight:600}
+.h14-pop-pain{margin-top:8px!important;font-size:12px;line-height:1.5;color:#4a3a3a;background:#F4EFEC;border-radius:10px;padding:8px 10px}
+.h14-pop-row{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;padding:12px 14px 14px}
+.h14-pop-go,.h14-pop-later{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;border-radius:12px;display:grid;place-items:center;text-align:center;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+html body .h14-pop a.h14-pop-go{background:#7A0D0D!important;color:#F4EFEC!important;text-decoration:none!important}
+html body .h14-pop button.h14-pop-later{border:1.5px solid #1A1A1A!important;color:#1A1A1A!important;background:#fff!important}
+/* doctor shortcuts */
+html body #tab14 nav.t14-nav.has-d14{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #tab14 nav.t14-nav a.d14-health svg{width:clamp(22px,2.6vw,30px);height:auto}
+html body a.d14-fab{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:9000;min-height:46px;padding:0 16px 0 12px;border-radius:999px;background:#B71C1C!important;color:#F4EFEC!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:8px;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;box-shadow:0 10px 24px rgba(183,28,28,.4)}
+.d14-fab svg{width:18px;fill:#F4EFEC}
+@media (max-width:600px){html body #records>.windowbar>button.h14-navcall{font-size:0!important;padding:0 12px!important;min-width:44px;justify-content:center}html body #records>.windowbar>button.h14-navcall::before{content:'✚';font-size:16px}}
+html body #gallery button.db13-card{position:relative!important}
+.db13-card>.h14-badge{top:clamp(14px,2vw,26px);right:clamp(12px,2vw,22px)}
