@@ -1,0 +1,13 @@
+STAGE 14.27 — Relationship boards by role (includes 14.26 fixes)
+Relationships tab now changes with the character's role:
+- Guard   : hologram relation map — character on top, lines branch down to each relation type,
+            then to each person (like a website sitemap). Scroll sideways on phones.
+- Teacher : school yearbook — teacher photo + big name, everyone in red frames with handwritten
+            relation / name / number beside each photo.
+- Doctor  : relation cards on the left ← red marker arrows ← the doctor on the right.
+- Manager : space — the manager is the sun, people orbit (Lover inner → Friend → Enemy → Other outer).
+            Drag to spin, tap a planet to stop it.
+Tapping anyone opens their THOUGHTS note below (same as before). Add / Remove / Roommates
+buttons are unchanged. Prisoners keep the original ink board.
+Also from 14.26: iPad/iPhone ink board fix; doctor file save fix (DB, already applied).
+Files: rel-roles14.js, rel-roles14.css, dossier13.js, database.html (dossier13.js?v=13)

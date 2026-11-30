@@ -1,0 +1,7 @@
+STAGE 14.25 — Add Custia (roleplay)
+- Mission page: new "+ Add Custia" button for Manager, Clairvoyant, Judge and Guard.
+  Pick a prisoner, choose 1–20 Custia, write a reason, confirm. No mission needed.
+  Every grant is logged (who/role, amount, reason, new balance) — "Recent grants" in the dialog.
+Files: missions.html, grant14.js, grant14.css
+DB (already applied: custia_grant14_roleplay_custia): table custia_grants14,
+  RPC custia_grant14(p_character, p_amount, p_reason), custia_grant14_log(p_limit).

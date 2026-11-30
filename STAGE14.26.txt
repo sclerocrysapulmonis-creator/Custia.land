@@ -1,0 +1,9 @@
+STAGE 14.26 — fixes
+1) Doctor file "Save failed: row-level security" (custia_dossier13)
+   Cause: Dr. Scart was moved to another account; the file's song was stored under the
+   old account's folder, which the save rule rejected. DB rule fixed (already applied:
+   custia_dossier13_moved_owner_fix) — no upload needed for this part.
+2) iPad/iPhone: Relationships board stayed blank grey (ink never appeared, so
+   "NO LINKS ON FILE" was invisible). WebKit cannot draw the animated, filtered ink mask;
+   iOS now uses a plain mask.
+Files: dossier13.js, database.html (dossier13.js?v=12)

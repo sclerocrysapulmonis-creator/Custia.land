@@ -1,0 +1,41 @@
+/* CUSTIA Stage 14.25 — Add Custia */
+html body .mission-create-wrap{display:flex !important;flex-wrap:wrap !important;gap:10px !important}
+html body .g14-open{font:inherit !important;cursor:pointer !important;border:2px solid #d4a017 !important;background:#d4a017 !important;color:#1a1200 !important;font-weight:700 !important;letter-spacing:.06em !important;padding:10px 16px !important;border-radius:999px !important}
+html body .g14-open:hover{filter:brightness(1.08) !important}
+html body dialog.g14{border:0 !important;padding:0 !important;background:transparent !important;max-width:min(520px,94vw) !important;width:100% !important;color:#111 !important}
+html body dialog.g14::backdrop{background:rgba(8,8,10,.7) !important;backdrop-filter:blur(3px) !important}
+html body .g14-box{background:#f6f5f1 !important;border-radius:16px !important;padding:18px !important;display:grid !important;gap:10px !important;font:15px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif !important;max-height:90vh !important;overflow:auto !important;text-align:left !important}
+html body .g14-box header{display:flex !important;justify-content:space-between !important;align-items:flex-start !important;gap:10px !important}
+html body .g14-box header small{font:700 10px ui-monospace,Menlo,monospace !important;letter-spacing:.2em !important;color:#a07400 !important}
+html body .g14-box h2{margin:2px 0 0 !important;font:800 24px/1.1 system-ui !important;letter-spacing:-.01em !important}
+html body .g14-x{width:36px !important;height:36px !important;border-radius:50% !important;border:0 !important;background:#e5e3dc !important;cursor:pointer !important;font-size:14px !important;color:#111 !important}
+html body .g14-sub{margin:0 !important;color:#666 !important;font-size:13px !important}
+html body .g14-l{display:grid !important;gap:5px !important;font:700 11px ui-monospace,Menlo,monospace !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:#555 !important}
+html body .g14-box input,html body .g14-box textarea{font:16px system-ui !important;padding:11px 12px !important;border:1.5px solid #ccc !important;border-radius:10px !important;background:#fff !important;color:#111 !important;width:100% !important;box-sizing:border-box !important;text-transform:none !important;letter-spacing:0 !important}
+html body .g14-list{max-height:210px !important;overflow:auto !important;border:1.5px solid #ddd !important;border-radius:10px !important;background:#fff !important}
+html body .g14-list button{display:grid !important;grid-template-columns:1fr auto auto !important;gap:10px !important;align-items:center !important;width:100% !important;border:0 !important;border-bottom:1px solid #eee !important;background:none !important;padding:10px 12px !important;cursor:pointer !important;text-align:left !important;font:15px system-ui !important;color:#111 !important}
+html body .g14-list button span{color:#888 !important;font-size:13px !important}.g14-list button em{font-style:normal;font-weight:700;color:#a07400;font-size:13px}
+html body .g14-list button[aria-selected=true]{background:#111 !important;color:#fff !important}.g14-list button[aria-selected=true] span{color:#bbb}.g14-list button[aria-selected=true] em{color:#ffd451}
+html body .g14-list p{margin:0 !important;padding:14px !important;color:#888 !important;text-align:center !important}
+html body .g14-amt{display:flex !important;align-items:center !important;gap:8px !important;flex-wrap:wrap !important}
+html body .g14-amt>button{width:44px !important;height:44px !important;border-radius:50% !important;border:1.5px solid #111 !important;background:#fff !important;font-size:22px !important;cursor:pointer !important;color:#111 !important}
+html body .g14-amt output{min-width:46px !important;text-align:center !important;font:800 28px system-ui !important}
+html body .g14-chips{display:flex !important;gap:6px !important;margin-left:auto !important}
+html body .g14-chips button{min-width:40px !important;height:34px !important;border-radius:999px !important;border:1.5px solid #ccc !important;background:#fff !important;cursor:pointer !important;font:700 13px system-ui !important;color:#111 !important}
+html body .g14-chips button[aria-pressed=true]{background:#d4a017 !important;border-color:#d4a017 !important;color:#1a1200 !important}
+html body .g14-sum{min-height:20px !important;font-size:14px !important}.g14-sum strong{color:#a07400;font-size:17px}
+html body .g14-err{color:#b3002c !important;font-size:13px !important;min-height:0 !important}
+html body .g14-go{min-height:50px !important;border-radius:999px !important;border:0 !important;background:#111 !important;color:#fff !important;font:700 15px system-ui !important;cursor:pointer !important}
+html body .g14-go:disabled{opacity:.35 !important;cursor:not-allowed !important}
+html body .g14-log summary{cursor:pointer !important;font:700 12px ui-monospace,Menlo,monospace !important;letter-spacing:.1em !important;color:#555 !important;text-transform:uppercase !important}
+html body .g14-log ol{list-style:none !important;padding:0 !important;margin:8px 0 0 !important;display:grid !important;gap:6px !important}
+html body .g14-log li{background:#fff !important;border-radius:8px !important;padding:8px 10px !important;font-size:13px !important}
+html body .g14-log li b{color:#a07400 !important}.g14-log li span{color:#888}.g14-log li i{display:block;color:#444;font-style:normal;margin-top:2px}
+/* beat role themes */
+html[lang] body dialog.g14.g14.g14 header,html body dialog.g14.g14.g14 .g14-box>header{background:transparent!important;color:#111!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[lang] body dialog.g14.g14.g14 h2{color:#111!important;background:none!important}
+html[lang] body dialog.g14.g14.g14 input,html[lang] body dialog.g14.g14.g14 textarea{background:#fff!important;color:#111!important;border:1.5px solid #ccc!important;box-shadow:none!important}
+html[lang] body dialog.g14.g14.g14 input::placeholder,html[lang] body dialog.g14.g14.g14 textarea::placeholder{color:#999!important}
+html[lang] body dialog.g14.g14.g14 output,html[lang] body dialog.g14.g14.g14 .g14-sum,html[lang] body dialog.g14.g14.g14 .g14-sum b{color:#111!important}
+html[lang] body dialog.g14.g14.g14 .g14-sum strong{color:#a07400!important}
+html[lang] body dialog.g14.g14.g14 .g14-x{background:#e5e3dc!important;color:#111!important}

@@ -276,13 +276,31 @@
   }
 
   /* ---------- relationships ---------- */
+  /* iPad/iPhone WebKit cannot draw an SVG mask whose shapes use a displacement filter + SMIL — ink stayed blank. Use a plain mask there. */
+  const IOS14 = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
   function relBoard(r) {
     const wrap = el('div', 'dz-relwrap');
     const tab = el('div', 'dz-foldertab'); tab.append(svg(LOGO, 'dz-logo', '0 0 120 120'), document.createTextNode('RELATIONSHIPS · ' + (r.alias || r.name || '').toUpperCase())); wrap.append(tab);
+    const rtheme = themeOf(r);
+    if (window.custiaRel14 && window.custiaRel14.themes.includes(rtheme)) {
+      if (!st.relSel || !st.rels.includes(st.relSel)) st.relSel = st.rels[0] || null;
+      const note = el('div', 'dz-relnote');
+      const rels = st.rels.map(x => { const o = recordOf(x.target); return { x, name: o?.alias || 'Unknown', no: o?.id || '???', portrait: o?.portrait || '', label: labelOf(x), color: colorOf(x), note: val(x.note) }; });
+      const sub = { guard: 'GUARD', teacher: 'TEACHER', doctor: 'PRISON DOCTOR', manager: 'MANAGER' }[rtheme];
+      const board = window.custiaRel14.build(rtheme, { owner: { name: (rtheme === 'doctor' && !/^dr\.?\s/i.test(r.alias || '') ? 'Dr. ' : '') + (r.alias || r.name || ''), sub, portrait: r.portrait || '' }, rels, sel: st.relSel, onSelect: x => { st.relSel = x; drawNote(note, r); } });
+      const shell = el('div', 'r14r-shell'); shell.setAttribute('data-theme', rtheme);
+      drawNote(note, r);
+      const lower = el('div', 'dz-lower'); lower.append(note, roommates(r));
+      const ctr = el('div', 'dz-relbtns');
+      if (isOwn()) ctr.append(btn('dz-redbtn', T('Add Relationship', 'เพิ่มความสัมพันธ์'), () => openRelEditor('add')), btn('dz-redbtn', T('Remove Relationship', 'ลบความสัมพันธ์'), removeRel), btn('dz-redbtn dz-redline', T('Roommates', 'รูมเมท'), () => openRelEditor('room')));
+      else ctr.hidden = true;
+      shell.append(board, ctr, lower); wrap.append(shell);
+      return wrap;
+    }
     const ink = el('div', 'dz-ink');
     const drops = [[140, 160, 190, 0, 1.6], [820, 140, 170, .3, 1.6], [560, 330, 200, .15, 1.8], [300, 300, 620, .4, 3.2], [720, 260, 580, .8, 3.2], [520, 560, 580, 1.1, 3.2], [120, 600, 360, 1.4, 2.6], [900, 600, 360, 1.6, 2.6]]
-      .map(([x, y, rr, b, d]) => `<circle cx="${x}" cy="${y}" r="${rr}"><animate attributeName="r" values="0;${rr}" dur="${d}s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .25 1"/></circle>`).join('');
-    const bg = svg(`<defs><filter id="dzbleed" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="85" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="dzwash"><feGaussianBlur stdDeviation="5"/></filter><mask id="dzdrop" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="700"><g fill="#fff" filter="url(#dzbleed)">${drops}</g></mask></defs><g mask="url(#dzdrop)"><image href="${INK}" x="5" y="10" width="990" height="680" preserveAspectRatio="none" opacity=".4" filter="url(#dzwash)"/><image href="${INK}" x="20" y="22" width="960" height="656" preserveAspectRatio="none"/></g>`, 'dz-inkbg');
+      .map(([x, y, rr, b, d]) => IOS14 ? `<circle cx="${x}" cy="${y}" r="${rr}"/>` : `<circle cx="${x}" cy="${y}" r="${rr}"><animate attributeName="r" values="0;${rr}" dur="${d}s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .25 1"/></circle>`).join('');
+    const bg = svg(`<defs><filter id="dzbleed" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="85" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="dzwash"><feGaussianBlur stdDeviation="5"/></filter><mask id="dzdrop" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="700"><g fill="#fff"${IOS14 ? '' : ' filter="url(#dzbleed)"'}>${drops}</g></mask></defs><g mask="url(#dzdrop)"><image href="${INK}" x="5" y="10" width="990" height="680" preserveAspectRatio="none" opacity=".4" filter="url(#dzwash)"/><image href="${INK}" x="20" y="22" width="960" height="656" preserveAspectRatio="none"/></g>`, 'dz-inkbg');
     bg.setAttribute('viewBox', '0 0 1000 700'); bg.setAttribute('preserveAspectRatio', 'none');
     ink.append(bg, btn('dz-replay', '↻ REPLAY', playRel));
     const content = el('div', 'dz-inkcontent');
@@ -416,6 +434,7 @@
   }
   function playRel() {
     requestAnimationFrame(() => {
+      if (host.querySelector('.r14r')) { window.custiaRel14?.replay(); return; }
       const ink = host.querySelector('.dz-ink'); if (!ink) return;
       ink.querySelectorAll('animate').forEach(a => { try { a.beginElement(); } catch {} });
       if (!ink.animate) return;
