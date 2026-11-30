@@ -1,0 +1,7 @@
+CUSTIA — Stage 14.9  (staff files: Guard / Teacher / Manager)
+Replace these 2 files. No database changes.
+- Music player (memory card / cassette / vinyl) smaller on every device; size no longer grows with screen width.
+- Profile photo (polaroid) smaller on phones and tablets (iPad portrait + landscape).
+- Full-body picture: covered less by the player/photo, sits at the bottom of the frame.
+- Guard full-body background: soft lilac grid instead of the bright halftone, so the character is easy to see.
+Files: dossier-roles14.css, database.html (loads dossier-roles14.css?v=2)
