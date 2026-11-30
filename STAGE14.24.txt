@@ -1,0 +1,28 @@
+STAGE 14.24 — Announcement papers + on-screen announcement cards
+(includes 14.23 pyramid fix files)
+
+NEW FILES
+- ann-paper14.js / ann-paper14.css : full-screen announcement paper. Style follows the author:
+    Guard = hologram · Teacher = pink gazette · Manager = archive clipboard ·
+    Doctor = layered clipboard · Clairvoyant/Judge = Seven decree (Clairvoyant signs as Zellin) ·
+    category "Execution" = classified paper with Custia logo, signed Gel cy. Deer.
+  [[text]] in the details = black redaction bar.
+- ann-popup14.js / ann-popup14.css : when the site opens, every unread announcement pops up
+  as a stacked pile (execution notices first). Read now = open the paper + mark read.
+  Later = hidden until next visit (session). ✕ = hide all. Checks again every 45 s.
+- sig-gel.png, sig-zellin.png
+
+CHANGED
+- announcement.html : uses the new paper for "Read more"; new categories Medical, Execution;
+  loads ann-paper14.js.
+- announcement947.js : Doctor and Judge can open the create form; Execution category only
+  for Clairvoyant; delete button inside the paper.
+- All main pages load ann-popup14.js (announcement, calendar, database, index, leaderboard,
+  missions, portal, minigames, mail, shared-database, online, health).
+- index.html, upgrade.js, content945.js : pyramid fix (14.23).
+
+DATABASE (already applied: custia_ann14_papers_popup)
+- Doctor can now post announcements (author_role check was missing Doctor).
+- Categories Medical and Execution added; only Clairvoyant may use Execution (trigger).
+- Delete (archive): author OR Manager OR Clairvoyant.
+- custia_announcement_get now returns can_delete.
