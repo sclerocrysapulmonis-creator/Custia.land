@@ -1,0 +1,26 @@
+.w14{display:flex;flex-direction:column;gap:10px;user-select:none;-webkit-user-select:none}
+.w14.is-hit .w14-scene{animation:w14hit .35s}
+@keyframes w14hit{25%{transform:translateX(-5px);box-shadow:0 0 0 5px #B71C1C}75%{transform:translateX(5px)}}
+.w14-scene{position:relative;width:100%;aspect-ratio:1000/962;border-radius:18px;overflow:hidden;touch-action:none;background:#7A0D0D;cursor:grab}
+.w14-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.w14-fade{opacity:0;transition:opacity .45s ease}
+.w14-blood{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 13% 50% at 50% 50%,rgba(150,0,22,.92),rgba(170,12,32,.45) 55%,transparent 72%),radial-gradient(circle at 38% 62%,rgba(150,0,22,.35) 0 6%,transparent 7%),radial-gradient(circle at 60% 30%,rgba(150,0,22,.3) 0 4%,transparent 5%);transform:rotate(-45deg) scale(1.3);opacity:0;transition:opacity .25s}
+.w14-tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 55% at 50% 50%,rgba(140,70,30,.8),transparent 70%);transform:rotate(-45deg) scale(1.2);opacity:0;mix-blend-mode:multiply;transition:opacity .3s}
+.w14-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .5s}
+.w14-svg.is-hide{opacity:0}
+.w14-dot{fill:rgba(255,255,255,.35);stroke:#1A1A1A;stroke-width:3;stroke-dasharray:5 4}
+.w14-dot.is-next{fill:#B71C1C;stroke:#fff;stroke-dasharray:none;animation:w14pulse 1s infinite;transform-box:fill-box;transform-origin:center}
+.w14-dot.is-done{fill:#2c2424;stroke:none;r:7}
+@keyframes w14pulse{50%{transform:scale(1.35)}}
+.w14-st{stroke:#2c2424;stroke-width:9;stroke-linecap:round}
+.w14-under{stroke:rgba(44,36,36,.25);stroke-width:4;stroke-dasharray:6 8}
+.w14-live{stroke:#2c2424;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 0}
+.w14-needle{fill:#d9d9d9;stroke:#1A1A1A;stroke-width:3}
+.w14-scene.is-pull .w14-skin,.w14-scene.is-pull .w14-fade{animation:w14pull .45s ease}
+@keyframes w14pull{40%{transform:scale(.975) rotate(-.4deg)}}
+.w14-tool{position:absolute;width:46%;aspect-ratio:1;transform:translate(-30%,-28%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));transition:width .2s}
+.w14-tool img{width:100%;height:100%;object-fit:contain}
+.w14-tool[hidden]{display:none}
+.w14-tool.is-plaster{width:62%;transform:translate(-50%,-50%)}
+.w14-tool.is-stuck{transition:left .25s,top .25s;filter:none}
+.w14-prog{height:8px;border-radius:8px;background:#F2DFDF;overflow:hidden}.w14-prog i{display:block;height:100%;width:0;background:#B71C1C;transition:width .3s}

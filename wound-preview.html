@@ -1,0 +1,32 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custia · Wound treatment preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="wound14.css?v=1">
+<style>
+body{margin:0;min-height:100vh;background:#F4EFEC;color:#1A1A1A;font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace}
+.wp{max-width:520px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:12px}
+.wp h1{margin:0;font:900 34px/1 'Poppins','IBM Plex Sans Thai',sans-serif}.wp h1 span{color:#B71C1C}
+.wp-row{display:flex;flex-wrap:wrap;gap:6px}
+.wp-row button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #1A1A1A;background:#fff;font:600 12px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;cursor:pointer;color:#1A1A1A}
+.wp-row button[aria-pressed=true]{background:#B71C1C;border-color:#B71C1C;color:#F4EFEC}
+.wp-help{margin:0;min-height:40px;font-size:14px;line-height:1.5}
+.wp-stat{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:#7A0D0D}
+.wp-lang{align-self:flex-end}
+</style></head><body>
+<main class="wp"><div class="wp-row wp-lang"><button type="button" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en">EN</button></div>
+<h1>ทำแผล<span>.</span></h1>
+<div class="wp-row" id="lv"></div>
+<p class="wp-help" id="help" role="status"></p>
+<div id="stage"></div>
+<p class="wp-stat"><span id="miss"></span><button type="button" id="again" style="min-height:40px;border-radius:10px;border:1.5px solid #1A1A1A;background:#fff;font:600 12px 'IBM Plex Mono',monospace;cursor:pointer">↻</button></p></main>
+<script src="wound14.js?v=1"></script>
+<script>
+(function(){const H=document.documentElement;const T=(en,th)=>H.lang==='th'?th:en;let level=1,m=0,blood=0;
+const LV=[[1,'Level 1 · small cut','ระดับ 1 · แผลเล็ก'],[2,'Level 2 · open wound','ระดับ 2 · แผลเปิด'],[3,'Level 3 · deep wound','ระดับ 3 · แผลลึก']];
+const lv=document.getElementById('lv');
+function bar(){lv.replaceChildren(...LV.map(([n,en,th])=>{const b=document.createElement('button');b.type='button';b.textContent=T(en,th);b.setAttribute('aria-pressed',String(n===level));b.onclick=()=>{level=n;start()};return b}))}
+function stat(){document.getElementById('miss').textContent=T('MISTAKES ','พลาด ')+m+' · '+T('BLOOD LOSS +','เสียเลือด +')+blood+'%'}
+function start(){m=0;blood=0;bar();stat();window.custiaWound14.mount(document.getElementById('stage'),{level,painLevel:level===1?2:level===2?3:4,onHelp:t=>document.getElementById('help').textContent=t,onMistake:()=>{m++;blood++;stat()},onDone:()=>{document.getElementById('help').textContent=T('Done! Mistakes: ','เสร็จแล้ว! พลาด: ')+m+T(' — tap another level to try again.',' ครั้ง — เลือกระดับอื่นเพื่อลองใหม่')}})}
+document.getElementById('again').onclick=start;
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{H.lang=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('h1').firstChild.textContent=T('Wound care','ทำแผล');start()});
+start()})();
+</script></body></html>

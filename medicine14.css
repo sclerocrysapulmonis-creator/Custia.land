@@ -1,0 +1,54 @@
+.m14{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:#4fa07e var(--m14-bg) center/cover;color:#fff;font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.m14.is-hit{animation:m14hit .35s}
+@keyframes m14hit{25%{transform:translateX(-5px);box-shadow:0 0 0 5px #B71C1C}75%{transform:translateX(5px)}}
+.m14-help{margin:0;min-height:36px;font-size:13px;line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.m14-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:460px){.m14-top{grid-template-columns:1fr}}
+.m14-rx{background:#fff;color:#1A1A1A;border-radius:6px;padding:10px 12px;border-top:8px solid #B71C1C;box-shadow:0 8px 18px rgba(0,0,0,.18);transform:rotate(-1deg)}
+.m14-rxh{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.m14-rxh b{font:800 15px 'Poppins','IBM Plex Sans Thai',sans-serif;color:#B71C1C}.m14-rxh small{font-size:10px;color:#666}
+.m14-rxl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.m14-rxl li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;border-bottom:1px dashed #e2cfcf;padding-bottom:4px}
+.m14-rxpill{width:32px;height:16px}
+.m14-water{background:rgba(255,255,255,.14);border-radius:14px;padding:10px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:6px 12px;align-items:center}
+.m14-k{grid-column:1/-1;margin:0;font-size:10px;letter-spacing:.16em}
+.m14-glass{position:relative;width:64px;height:92px;border:3px solid rgba(255,255,255,.95);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;background:rgba(255,255,255,.18);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.m14-liquid{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#9fd8f0,#5fb7e0);transition:height .05s linear}
+.m14-glass[data-t=warm] .m14-liquid{background:linear-gradient(#f6e7c8,#e9c98f)}
+.m14-band{position:absolute;left:0;right:0;bottom:55%;height:25%;border-top:2px dashed #fff;border-bottom:2px dashed #fff;z-index:2;pointer-events:none}
+.m14-glass.is-ok .m14-band{border-color:#ffe066}
+.m14-ice{position:absolute;left:14px;bottom:8px;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.75);box-shadow:20px -10px 0 rgba(255,255,255,.65);display:none;z-index:1}
+.m14-glass[data-t=cold] .m14-ice{display:block}
+.m14-steam{position:absolute;left:30%;top:-2px;width:40%;height:22px;display:none;background:radial-gradient(circle,rgba(255,255,255,.7) 2px,transparent 3px) 0 0/10px 10px;animation:m14steam 1.4s infinite;z-index:3}
+.m14-glass[data-t=warm] .m14-steam{display:block}
+@keyframes m14steam{to{transform:translateY(-8px);opacity:.2}}
+.m14-wctl{display:flex;flex-direction:column;gap:6px}
+.m14-temps{display:flex;gap:6px;flex-wrap:wrap}
+.m14 button{font-family:inherit}
+.m14-temp,.m14-pour,.m14-empty,.m14-give{min-height:44px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600;font-size:12px;padding:0 12px;cursor:pointer}
+.m14-temp[aria-pressed=true]{background:#fff;color:#1E6B4E}
+.m14-pour{background:#fff;color:#1E6B4E;touch-action:none}
+.m14-pour.is-on{background:#ffe066;border-color:#ffe066}
+.m14-empty{min-height:36px;font-size:11px;opacity:.85}
+.m14-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;padding:28px 4px 6px}
+.m14-bottle{position:relative;width:82px;height:104px;transform:rotate(var(--tilt,0deg))}
+.m14-bottle:nth-child(5n+1){--tilt:-8deg}.m14-bottle:nth-child(5n+2){--tilt:-2deg}.m14-bottle:nth-child(5n+3){--tilt:5deg}.m14-bottle:nth-child(5n+4){--tilt:9deg}.m14-bottle:nth-child(5n){--tilt:-5deg}
+.m14-cap{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:12px;right:12px;top:0;height:22px;border-radius:6px 6px 3px 3px;background:repeating-linear-gradient(90deg,#fff 0 3px,#e8e8e8 3px 5px);box-shadow:0 2px 0 rgba(0,0,0,.15);z-index:3;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.m14-cap:focus-visible{outline:3px solid #ffe066;outline-offset:2px}
+.m14-bottle.is-open .m14-cap{transform:translate(34px,-26px) rotate(38deg)}
+.m14-body{position:absolute;left:4px;right:4px;top:18px;bottom:0;border-radius:10px 10px 12px 12px;background:linear-gradient(90deg,#f3f3f3,#fff 40%,#e9e9e9);box-shadow:0 8px 14px rgba(0,0,0,.22)}
+.m14-label{position:absolute;left:0;right:0;top:26%;bottom:10%;background:var(--lab);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;gap:1px}
+.m14-label b{font:800 9.5px/1.05 'Poppins',sans-serif;letter-spacing:-.02em;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;word-break:keep-all}
+.m14-label small{font-size:8.5px;line-height:1.15;opacity:.92}
+.m14-mouth{position:absolute;left:50%;top:-14px;width:0;height:0;z-index:2}
+.m14-pill{position:absolute;width:34px;height:17px;left:calc(var(--x) * .6 - 17px);top:-6px;transform:rotate(var(--r));opacity:0;pointer-events:none;transition:opacity .2s,top .3s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));cursor:grab;touch-action:none}
+.m14-bottle.is-open .m14-pill{opacity:1;pointer-events:auto;top:-22px}
+.m14-pill:focus-visible{outline:2px solid #ffe066}
+.m14-ghost{position:fixed;z-index:2147483600;width:46px;height:23px;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.m14-traywrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.m14-trayk{margin:0;font-size:18px;letter-spacing:.04em}
+.m14-tray{position:relative;width:min(100%,420px);aspect-ratio:700/369;background-size:cover;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.m14-tpill{position:absolute;width:38px;height:19px;transform:translate(-50%,-50%) rotate(var(--r));cursor:pointer;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.m14-give{background:#fff;color:#B71C1C;border-color:#fff;font-size:14px;letter-spacing:.14em;min-height:52px}
+.m14-give:disabled{opacity:.6}
+.m14-res{margin:0;min-height:20px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.m14.is-done .m14-res{color:#ffe066}

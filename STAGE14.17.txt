@@ -1,0 +1,9 @@
+CUSTIA — STAGE 14.17 · Medicine sorting minigame (added to every treatment as the last step)
+ - Prescription card (℞) lists the medicines and how many pills.
+ - Bottles have caps: tap to open (sound), only one bottle open at a time; drag pills onto the tray.
+ - Max 3 pills of the same medicine; tap a pill on the tray to put it back.
+ - Prepare water: choose warm or cold, hold POUR to fill between the dashed lines (overflow = mistake).
+ - GIVE MEDICINE: every wrong / missing pill or water not ready = mistake (+1% blood loss, never death).
+ - 33 medicines (see the shelf), 6+3 painkiller look-alikes; preview has 21 conditions.
+Files: medicine14.js, medicine14.css, m14-tray.jpg, m14-bg.jpg, health-games14.js, health.html, meds-preview.html.
+Upload all (overwrite). No database change. (Stage 14.16 wound files are still needed.)

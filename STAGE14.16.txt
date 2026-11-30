@@ -1,0 +1,9 @@
+CUSTIA — STAGE 14.16 · Open wound / bleeding treatment (doctor minigame)
+Wound level comes from the prisoner's pain level: 1–2 -> level 1 · 3 -> level 2 · 4–5 -> level 3.
+ Level 1: swab the blood (drag cotton up & down) -> antiseptic cotton (up & down) -> drag the plaster onto the wound.
+ Level 2–3: swab -> antiseptic -> suture: press the glowing point and drag the thread to each next point;
+   the thread follows your finger/mouse, each stitch pulls the wound closed; level 3 ends with the stitched wound.
+ Mistakes (wrong point, letting go of the thread mid-way, plaster off the wound) = +1% blood loss (never death).
+ Sounds: swab, dab, thread, stitch, pull, plaster, mistake, done (made in the browser, no sound files).
+Files: wound14.js, wound14.css, w14-*.jpg/png (your artwork), health-games14.js, health.html, wound-preview.html (test page).
+Upload all files (overwrite). No database change.

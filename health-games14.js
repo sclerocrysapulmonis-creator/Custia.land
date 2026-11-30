@@ -16,14 +16,14 @@
     const c = call.conditions || {}, L = call.pain_level || 1, out = [];
     const add = g => { if (!out.includes(g)) out.push(g); };
     for (const v of Object.values(c)) {
-      if (v === 'bleeding') { if (L >= 4) add('surgery'); add('suture'); }
+      if (v === 'bleeding') add(window.custiaWound14 ? 'wound' : 'suture');
       else if (v === 'fracture') { add('tools'); add('bandage'); }
       else if (v === 'bruise') add('ointment');
       else if (v === 'burning') { add('ointment'); add('medicine'); }
       else add('medicine');
     }
-    if (!out.length) add('medicine');
-    return out.slice(0, 4);
+    out.splice(3); add('medicine');
+    return out;
   }
 
   function start(call, opts) {
@@ -36,17 +36,22 @@
     const help = el('p', 'hg-help'); const stage = el('div', 'hg-stage'); const foot = el('p', 'hg-foot'); foot.setAttribute('role', 'status');
     d.append(head, help, stage, foot); document.body.append(d); d.addEventListener('close', () => { d.remove(); opts.onClose?.(); });
     const drawBlood = () => { bl.textContent = T('BLOOD LOSS ', 'เสียเลือด ') + blood + '% · ' + T('MISTAKES ', 'พลาด ') + mistakes; };
-    const miss = (why) => {
+    const miss = (why) => { if (!['wound', 'medicine'].includes(games[gi]) || !window.custiaMeds14) window.custiaWound14?.SND?.miss?.();
       mistakes++; blood = Math.min(99, blood + 1); drawBlood(); foot.textContent = '✚ ' + (why || T('Careful! −1% blood', 'ระวัง! เสียเลือด 1%'));
       d.classList.remove('is-hit'); void d.offsetWidth; d.classList.add('is-hit');
       Promise.resolve(opts.onMistake?.()).then(r => { if (r && r.blood_loss != null) { blood = r.blood_loss; drawBlood(); } }).catch(() => {});
     };
     const next = () => { gi++; if (gi < games.length) run(); else finish(); };
-    const NAMES = { suture: ['Stitch the wound', 'เย็บแผล'], tools: ['Hand the instruments in order', 'จำอุปกรณ์และเลือกตามลำดับ'], surgery: ['Surgery', 'ผ่าตัด'], ointment: ['Apply ointment & bandage', 'ทายาและพันแผล'], bandage: ['Splint & bandage', 'ดามและพันแผล'], medicine: ['Choose the right medicine', 'เลือกยาให้ถูก'] };
+    const NAMES = { wound: ['Treat the open wound', 'ทำแผลเปิด / แผลเลือดออก'], suture: ['Stitch the wound', 'เย็บแผล'], tools: ['Hand the instruments in order', 'จำอุปกรณ์และเลือกตามลำดับ'], surgery: ['Surgery', 'ผ่าตัด'], ointment: ['Apply ointment & bandage', 'ทายาและพันแผล'], bandage: ['Splint & bandage', 'ดามและพันแผล'], medicine: ['Choose the right medicine', 'เลือกยาให้ถูก'] };
     function run() {
       const g = games[gi]; stage.replaceChildren(); foot.textContent = '';
       ttl.textContent = T(...NAMES[g]); step.textContent = (gi + 1) + ' / ' + games.length; drawBlood();
-      ({ suture, tools, surgery, ointment, bandage: wraps, medicine })[g]();
+      ({ wound, suture, tools, surgery, ointment, bandage: wraps, medicine })[g]();
+    }
+    /* 0. open wound: swab → antiseptic → plaster (level 1) or suture (level 2–3), see wound14.js */
+    function wound() {
+      const W = window.custiaWound14; help.textContent = '';
+      W.mount(stage, { level: W.levelFromPain(L), painLevel: L, onHelp: t => { help.textContent = t; }, onMistake: why => miss(why), onDone: () => next() });
     }
     /* 1. suture: tap stitch points along the wound in order */
     function suture() {
@@ -129,6 +134,7 @@
     }
     /* 6. medicine: choose the right medicine for each complaint */
     function medicine() {
+      if (window.custiaMeds14) { help.textContent = ''; window.custiaMeds14.mount(stage, { conditions: call.conditions || {}, painLevel: L, onHelp: t => { help.textContent = t; }, onMistake: why => miss(why), onDone: () => next() }); return; }
       const list = Object.entries(call.conditions || {}); if (!list.length) list.push(['', 'pain']);
       let k = 0;
       const ask = () => {
