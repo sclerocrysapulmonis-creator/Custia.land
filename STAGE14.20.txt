@@ -1,0 +1,12 @@
+CUSTIA — STAGE 14.20 · Judge role (172)
+ - Staff code 172 -> role Judge (database updated). Judge can post announcements and missions.
+ - Site recognises the Judge role (personnel-theme.js, missions-online941.js). Judge theme + execution event: design next.
+ - judge-preview.html: PREVIEW ONLY of the monthly execution event (sample prisoners, nothing saved):
+   weighted draw by zone danger -> duels (timing trial, faster in dangerous zones) -> the Judge strikes the gavel: ALIVE or DEAD
+   for each loser -> last one standing.
+ - Character status ALIVE / DEAD on every character profile in the database (display only; DEAD cards turn grey with a stamp).
+   Stored in custia_characters.life_status (database updated). Changing it: Judge / Manager / Clairvoyant only (function custia_set_life_status, no button yet).
+ - Judge verdict words: SENTENCED (dead) / SPARED (alive).
+ - Judgment preview: duels now use a D&D system — d20 rolls, stats (STR/DEX/CON/INT/WIS/CHA), HP, AC and skills
+   (Strike, Feint, Guard, Intimidate, Dirty trick, Patch up, Hidden shiv). Crit on 20, fumble on 1. 0 HP = loses the trial.
+ - Verdict screen shows the prisoner's CRIMINAL RECORD case file (sample data in preview; real event reads the database).

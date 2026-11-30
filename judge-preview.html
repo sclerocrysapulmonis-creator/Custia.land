@@ -1,0 +1,177 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custia · Judgment event preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--gold:#C9A227;--gold2:#8a6d12;--ink:#0d0b08;--paper:#f3ead2;--blood:#7A0D0D}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2c0c,#0d0b08 60%);color:var(--paper);font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace}
+.j{max-width:560px;margin:0 auto;padding:14px 14px 48px;display:flex;flex-direction:column;gap:14px}
+.j-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.j-tag{font-size:10px;letter-spacing:.24em;color:var(--gold)}
+.j h1{margin:0;font:900 clamp(30px,8vw,44px)/1 'Cinzel','IBM Plex Sans Thai',serif;letter-spacing:.04em;color:var(--gold);text-shadow:0 2px 0 #000}
+.j h1 small{display:block;font:600 12px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.2em;color:#d8c68f;margin-top:6px}
+.j-warn{margin:0;padding:10px 12px;border:1px dashed var(--gold2);border-radius:10px;font-size:12px;line-height:1.6;color:#e9dcb0}
+.j-card{background:linear-gradient(#1b160c,#100d07);border:1px solid #4a3b12;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.j-k{margin:0;font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.j-row{display:flex;flex-wrap:wrap;gap:6px}
+.j button{font-family:inherit}
+.j-b{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;cursor:pointer}
+.j-b[aria-pressed=true],.j-b.is-main{background:var(--gold);color:var(--ink)}
+.j-b.is-main{min-height:54px;font-size:14px;letter-spacing:.2em}
+.j-b:disabled{opacity:.4;cursor:default}
+.j-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.j-zones{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:11px}
+.j-zones label{display:flex;flex-direction:column;gap:4px;align-items:center}
+.j-zones b{font:900 18px 'Cinzel',serif;color:var(--gold)}
+.j-zones input{width:100%;accent-color:var(--gold)}
+.j-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.j-p{position:relative;padding:10px 8px;border-radius:12px;background:#f3ead2;color:#1a140a;text-align:center;border:2px solid transparent;transition:transform .15s}
+.j-p b{display:block;font:800 13px 'IBM Plex Sans Thai',sans-serif}.j-p small{font-size:10px;color:#6b5a2a}
+.j-p .z{position:absolute;top:6px;right:8px;font:900 14px 'Cinzel',serif;color:var(--blood)}
+.j-p.is-spin{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 16px rgba(201,162,39,.7)}
+.j-p.is-pick{border-color:var(--blood);box-shadow:0 0 0 3px var(--gold)}
+.j-p.is-dead{background:#2a0b0b;color:#c9a5a5;text-decoration:line-through}.j-p.is-dead .z{color:#c9a5a5}
+.j-p.is-dead::after{content:'DEAD';position:absolute;inset:auto 0 50% 0;font:900 22px 'Cinzel',serif;color:#ff4d5e;transform:rotate(-14deg);text-decoration:none;letter-spacing:.1em}
+.j-p.is-alive2{border-color:#3f8f5a}
+.j-p.is-win{background:var(--gold);box-shadow:0 0 24px rgba(201,162,39,.9)}
+.j-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.j-vs{font:900 28px 'Cinzel',serif;color:var(--gold)}
+.j-side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.j-score{font:800 24px 'IBM Plex Mono',monospace;text-align:center;color:var(--gold);min-height:30px}
+.j-meter{position:relative;height:200px;border-radius:14px;background:#0a0805;border:2px solid #4a3b12;overflow:hidden;touch-action:none}
+.j-zone{position:absolute;left:0;right:0;background:rgba(201,162,39,.35);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.j-needle{position:absolute;left:8%;right:8%;height:6px;border-radius:6px;background:#fff;box-shadow:0 0 10px #fff}
+.j-turn{margin:0;font-size:13px;line-height:1.5;text-align:center;min-height:20px}
+.j-verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.j-alive{border-color:#3f8f5a!important;color:#9fe0b4!important}.j-alive[aria-pressed=true]{background:#3f8f5a!important;color:#fff!important}
+.j-dead{border-color:#ff4d5e!important;color:#ff8a95!important}.j-dead[aria-pressed=true]{background:#7A0D0D!important;color:#fff!important}
+.j-gavel{font-size:46px;text-align:center;line-height:1;transform-origin:80% 80%}
+.j-gavel.is-hit{animation:jgav .45s}
+@keyframes jgav{30%{transform:rotate(-38deg)}60%{transform:rotate(8deg)}}
+.j-log{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:12px;max-height:180px;overflow:auto}
+.j-log li{padding:6px 8px;border-left:3px solid var(--gold2);background:rgba(255,255,255,.03)}
+.j-lang{display:flex;gap:6px}
+.j-small{font-size:11px;color:#bfae79;margin:0}
+.j-fig{padding:8px;border-radius:14px;border:1.5px solid transparent;transition:border-color .2s}.j-fig.is-turn{border-color:var(--gold);box-shadow:0 0 14px rgba(201,162,39,.35)}
+.j-hp{height:10px;border-radius:6px;background:#2a0b0b;overflow:hidden}.j-hp i{display:block;height:100%;background:linear-gradient(90deg,#7A0D0D,#c9302c);transition:width .3s}
+.j-hpt{font-size:11px;text-align:center;color:#e9dcb0}.j-stats{margin:0;font-size:10px;line-height:1.5;color:#bfae79;text-align:center}.j-fx{margin:0;min-height:14px;font-size:10px;color:#ffcf66;text-align:center}
+.j-die{align-self:center;width:72px;height:72px;display:grid;place-items:center;font:900 28px 'Cinzel',serif;color:var(--ink);background:var(--gold);clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);box-shadow:0 0 18px rgba(201,162,39,.6)}
+.j-die.is-roll{animation:jroll .5s}@keyframes jroll{40%{transform:rotate(200deg) scale(1.15)}100%{transform:rotate(360deg)}}
+.j-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.j-sk{min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;padding:8px 12px}.j-sk b{font-size:13px;letter-spacing:.04em}.j-sk small{font-size:10px;font-weight:400;letter-spacing:0;line-height:1.35;opacity:.85}
+.j-rec{background:#f3ead2;color:#1a140a;border-radius:6px;padding:10px 12px;border-top:8px solid #7A0D0D;font-size:12px}
+.j-rec summary{cursor:pointer;font:800 12px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.14em;color:#7A0D0D;min-height:28px}
+.j-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0}.j-dl dt{color:#6b5a2a;font-weight:700}.j-dl dd{margin:0}
+.j-rec .j-small{color:#6b5a2a}
+</style></head><body>
+<main class="j" id="app" data-no-translate>
+  <div class="j-top"><span class="j-tag">CUSTIA · HIGH COURT · ACCESS 172 · PREVIEW</span><div class="j-lang"><button class="j-b" data-lang="th" aria-pressed="true">TH</button><button class="j-b" data-lang="en">EN</button></div></div>
+  <h1>JUDGMENT<small id="sub"></small></h1>
+  <p class="j-warn" id="warn"></p>
+  <section class="j-card" id="setup"></section>
+  <section class="j-card" id="arena" hidden></section>
+  <section class="j-card" id="board" hidden></section>
+</main>
+<script>
+(function(){
+const H=document.documentElement,T=(e,t)=>H.lang==='th'?t:e,$=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let ac=null;const ctx=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{ac=null}return ac};
+const tone=(f,d,ty,v,at)=>{const a=ctx();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)};
+const S={tick:()=>tone(1400,.03,'square',.03),pick:()=>{tone(220,.3,'sawtooth',.06);tone(110,.5,'sine',.1,.05)},gavel:()=>{tone(90,.18,'square',.18);tone(60,.3,'sine',.2,.02)},stop:()=>tone(880,.08,'triangle',.1),bell:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.5,'sine',.08,i*.12))},dead:()=>{tone(98,.9,'sawtooth',.06);tone(73,1.1,'sine',.1,.1)}};
+/* sample prisoners (PREVIEW ONLY — not from the database) */
+const NAMES=['Rook','Vela','Gravelle','Sanguis','Moth','Ivo','Kestrel','Dahlia','Fenn','Orrin','Lark','Quill','Wren','Silas','Juno','Basil','Corvin','Nyx','Pike','Tamsin','Hollis','Ezra','Marlow','Sable'];
+const ZONES=['O','G','D','B','A','S','E'];
+const CRIMES=[['Armed robbery','ปล้นทรัพย์โดยใช้อาวุธ'],['Murder','ฆาตกรรม'],['Arson','วางเพลิง'],['Smuggling','ลักลอบขนของผิดกฎหมาย'],['Fraud','ฉ้อโกง'],['Assault','ทำร้ายร่างกาย'],['Kidnapping','ลักพาตัว'],['Treason','กบฏ'],['Poisoning','วางยาพิษ'],['Escape attempt','พยายามแหกคุก']];
+const INC=[['Fight in the yard','ทะเลาะวิวาทในลานกลาง'],['Contraband found in cell','พบของต้องห้ามในห้องขัง'],['Attacked a guard','ทำร้ายผู้คุม'],['Missed roll call','ขาดการขานชื่อ'],['Bribery','ติดสินบน'],['Good behaviour','ความประพฤติดี']];
+const rnd=(i,m)=>((i*9301+49297)%233280)%m;
+const POOL=NAMES.map((n,i)=>({id:i,name:n,no:String(100+i*7),zone:ZONES[i%7],status:'alive',crimes:[CRIMES[rnd(i,10)],CRIMES[rnd(i+5,10)]].filter((c,k,a)=>a.indexOf(c)===k),years:5+rnd(i*3,40),incidents:[INC[rnd(i+1,6)],INC[rnd(i*2+3,6)]].filter((c,k,a)=>a.indexOf(c)===k),served:1+rnd(i+7,9)}));
+let W={O:1,G:1,D:2,B:3,A:4,S:5,E:6}, N=4, picked=[], log=[];
+function texts(){$('sub').textContent=T('MONTHLY EXECUTION EVENT','อีเวนต์ประหารชีวิตรายเดือน');$('warn').textContent=T('Preview only — sample prisoners, nothing is saved. Real characters are never touched here.','พรีวิวเท่านั้น — ใช้นักโทษตัวอย่าง ไม่บันทึกอะไรลงระบบ ตัวละครจริงไม่ได้รับผลกระทบ');}
+/* 1. setup + weighted draw */
+function setup(){
+  const s=$('setup');s.hidden=false;$('arena').hidden=true;$('board').hidden=true;s.replaceChildren();
+  s.append(el('p','j-k',T('1 · DRAW · danger weight per zone','1 · จับฉลาก · น้ำหนักความอันตรายของแต่ละโซน')));
+  const z=el('div','j-zones');for(const k of ZONES){const l=el('label');const r=el('input');r.type='range';r.min=0;r.max=10;r.value=W[k];r.setAttribute('aria-label','Zone '+k);const v=el('small','',String(W[k]));r.oninput=()=>{W[k]=+r.value;v.textContent=r.value};l.append(el('b','',k),r,v);z.append(l)}
+  s.append(z,el('p','j-small',T('Higher number = more likely to be drawn.','ตัวเลขยิ่งสูง ยิ่งมีโอกาสถูกจับ')));
+  s.append(el('p','j-k',T('NUMBER OF PRISONERS','จำนวนนักโทษ')));const nr=el('div','j-row');for(const n of [2,4,6,8]){const b=el('button','j-b',String(n));b.type='button';b.setAttribute('aria-pressed',String(n===N));b.onclick=()=>{N=n;setup()};nr.append(b)}s.append(nr);
+  const pool=el('div','j-pool');const cards=POOL.map(p=>{const c=el('div','j-p');c.append(el('span','z',p.zone),el('b','',p.name),el('small','','#'+p.no));pool.append(c);return c});
+  const go=el('button','j-b is-main',T('DRAW ⚖','จับฉลาก ⚖'));go.type='button';s.append(go,pool);
+  go.onclick=async()=>{ctx();go.disabled=true;picked=[];log=[];const left=POOL.map((p,i)=>i);
+    for(let k=0;k<N;k++){const tot=left.reduce((a,i)=>a+(W[POOL[i].zone]||0),0);if(!tot)break;let r=Math.random()*tot,pi=left[0];for(const i of left){r-=W[POOL[i].zone]||0;if(r<=0){pi=i;break}}
+      for(let f=0;f<14;f++){const i=left[Math.floor(Math.random()*left.length)];cards.forEach(c=>c.classList.remove('is-spin'));cards[i].classList.add('is-spin');S.tick();await new Promise(r=>setTimeout(r,60+f*12))}
+      cards.forEach(c=>c.classList.remove('is-spin'));cards[pi].classList.add('is-pick');S.pick();picked.push({...POOL[pi]});left.splice(left.indexOf(pi),1);await new Promise(r=>setTimeout(r,500))}
+    const st=el('button','j-b is-main',T('BEGIN THE TRIAL →','เริ่มการประลอง →'));st.type='button';st.onclick=()=>arena();s.insertBefore(st,pool)};
+}
+/* 2. duels: each pair plays the timing trial; loser goes to the Judge */
+let alive=[],round=1;
+function arena(){alive=picked.map(p=>p);round=1;$('setup').hidden=true;nextDuel()}
+function nextDuel(){
+  const a=$('arena');a.hidden=false;a.replaceChildren();
+  if(alive.length===1){return finish(alive[0])}
+  const F=[alive[0],alive[1]].map(p=>fighter(p));
+  a.append(el('p','j-k',T('2 · TRIAL BY COMBAT (d20) · round ','2 · ประลองด้วยลูกเต๋า (d20) · รอบ ')+round+' · '+T('remaining ','เหลือ ')+alive.length));
+  const duel=el('div','j-duel');const views=F.map(f=>{const s=el('div','j-side j-fig');const card=el('div','j-p');card.append(el('span','z',f.p.zone),el('b','',f.p.name),el('small','','#'+f.p.no));
+    const hp=el('div','j-hp');const hi=el('i');hp.append(hi);const hpt=el('small','j-hpt');const st=el('p','j-stats',['STR','DEX','CON','INT','WIS','CHA'].map(k=>k+' '+f.s[k]).join(' · '));const ac=el('p','j-stats','AC '+f.ac);const fx=el('p','j-fx');
+    s.append(card,hp,hpt,ac,st,fx);return {f,s,card,hi,hpt,ac,fx}});
+  duel.append(views[0].s,el('span','j-vs','VS'),views[1].s);
+  const die=el('div','j-die','20');const turn=el('p','j-turn');const skills=el('div','j-skills');const lg=el('ul','j-log');
+  a.append(duel,die,turn,skills,lg);
+  const say=t=>{const li=el('li','',t);lg.prepend(li)};
+  const draw=()=>views.forEach(v=>{const f=v.f;v.hi.style.width=Math.max(0,f.hp/f.max*100)+'%';v.hpt.textContent='HP '+Math.max(0,f.hp)+' / '+f.max;v.ac.textContent='AC '+(f.ac+(f.guard?3:0))+(f.guard?' (+3 '+T('guard','ตั้งรับ')+')':'');v.fx.textContent=[f.stun?T('stunned','ถูกข่ม'):'',f.adv?T('advantage','ได้เปรียบ'):'',f.dis?T('disadvantage','เสียเปรียบ'):''].filter(Boolean).join(' · ');v.s.classList.toggle('is-turn',views.indexOf(v)===cur)});
+  let cur=Math.random()<.5?0:1,busy=false;
+  const roll=async(n,label)=>{die.classList.remove('is-roll');void die.offsetWidth;die.classList.add('is-roll');for(let i=0;i<10;i++){die.textContent=String(1+Math.floor(Math.random()*n));S.tick();await new Promise(r=>setTimeout(r,45))}const v=1+Math.floor(Math.random()*n);die.textContent=String(v);die.dataset.k=label||'';return v};
+  const d20=async(f)=>{let r=await roll(20,'d20');if(f.adv||f.dis){const r2=1+Math.floor(Math.random()*20);r=f.adv&&!f.dis?Math.max(r,r2):f.dis&&!f.adv?Math.min(r,r2):r;f.adv=f.dis=false}return r};
+  const dmg=async(n,cnt)=>{let t=0;for(let i=0;i<(cnt||1);i++)t+=await roll(n,'d'+n);return t};
+  const mod=v=>Math.floor((v-10)/2), sg=v=>(v>=0?'+':'')+v;
+  const SK={
+    strike:{n:['Strike','โจมตี'],d:['STR attack · 1d8','โจมตีด้วย STR · 1d8'],go:async(me,op)=>attack(me,op,'STR',8)},
+    feint:{n:['Feint','หลอกล่อ'],d:['DEX attack · 1d6 · next roll advantage','โจมตีด้วย DEX · 1d6 · ครั้งหน้าได้เปรียบ'],go:async(me,op)=>{await attack(me,op,'DEX',6);me.adv=true}},
+    guard:{n:['Guard','ตั้งรับ'],d:['+3 AC until your next turn','AC +3 จนถึงตาถัดไป'],go:async(me)=>{me.guard=true;say(me.p.name+T(' raises a guard.',' ตั้งท่ารับ'))}},
+    intimidate:{n:['Intimidate','ข่มขู่'],d:['CHA vs WIS save · target skips a turn','CHA ปะทะ WIS · อีกฝ่ายเสียตา'],go:async(me,op)=>save(me,op,'CHA','WIS',()=>{op.stun=true;say(op.p.name+T(' is shaken and loses a turn.',' หวาดกลัว เสียตาถัดไป'))})},
+    trick:{n:['Dirty trick','ลูกเล่นสกปรก'],d:['INT vs DEX save · 1d4 + disadvantage','INT ปะทะ DEX · 1d4 + เสียเปรียบ'],go:async(me,op)=>save(me,op,'INT','DEX',async()=>{const x=await dmg(4);op.hp-=x;op.dis=true;say(op.p.name+T(' takes ',' โดน ')+x+T(' and is off balance.',' และเสียหลัก'))})},
+    patch:{n:['Patch up','ปฐมพยาบาล'],d:['Heal 1d6 + CON (once)','ฟื้น HP 1d6 + CON (ครั้งเดียว)'],once:true,go:async(me)=>{const x=await dmg(6)+Math.max(0,mod(me.s.CON));me.hp=Math.min(me.max,me.hp+x);say(me.p.name+T(' heals ',' ฟื้น ')+x+' HP')}},
+    shiv:{n:['Hidden shiv','มีดซ่อน'],d:['DEX attack · 2d4 (once)','โจมตีด้วย DEX · 2d4 (ครั้งเดียว)'],once:true,go:async(me,op)=>attack(me,op,'DEX',4,2)}
+  };
+  async function attack(me,op,st,die_,cnt){const r=await d20(me),m=mod(me.s[st]),tot=r+m,ac=op.ac+(op.guard?3:0);
+    if(r===1){say(me.p.name+' 🎲1 — '+T('fumble!','พลาดอย่างแรง!'));return}
+    if(r===20||tot>=ac){let x=await dmg(die_,(cnt||1)*(r===20?2:1))+Math.max(0,m);op.hp-=x;S.gavel();say(me.p.name+' 🎲'+r+sg(m)+'='+tot+' vs AC '+ac+(r===20?T(' CRITICAL! ',' คริติคอล! '):' — ')+x+T(' damage',' ดาเมจ'))}
+    else say(me.p.name+' 🎲'+r+sg(m)+'='+tot+' vs AC '+ac+T(' — miss',' — พลาด'))}
+  async function save(me,op,st,sv,ok){const dc=8+2+mod(me.s[st]);const r=await d20(op),t=r+mod(op.s[sv]);say(op.p.name+' '+sv+T(' save ',' เซฟ ')+'🎲'+r+sg(mod(op.s[sv]))+'='+t+' vs DC '+dc);if(t<dc)await ok();else say(T('…resisted.','…ต้านไว้ได้'))}
+  function fighter(p){const r=k=>8+((p.id*7+k*13+round)%9)+(ZONES.indexOf(p.zone)>4?1:0);const s={STR:r(1),DEX:r(2),CON:r(3),INT:r(4),WIS:r(5),CHA:r(6)};const max=14+Math.floor((s.CON-10)/2)*2+ZONES.indexOf(p.zone);const pool=['feint','guard','intimidate','trick','patch','shiv'];const pick=pool.filter((_,i)=>((p.id+i*5)%3)!==0).slice(0,3);return {p,s,hp:max,max,ac:10+Math.floor((s.DEX-10)/2)+1,skills:['strike',...pick],used:{}}}
+  const menu=()=>{draw();skills.replaceChildren();const me=F[cur],op=F[1-cur];me.guard=false;draw();
+    if(me.stun){me.stun=false;turn.textContent=me.p.name+T(' is shaken and loses this turn.',' หวาดกลัว เสียตานี้');setTimeout(end,1100);return}
+    turn.textContent=T('Turn: ','ตาของ: ')+me.p.name+T(' — choose a skill',' — เลือกสกิล');
+    for(const k of me.skills){const sk=SK[k];const b=el('button','j-b j-sk');b.type='button';b.append(el('b','',T(...sk.n)),el('small','',T(...sk.d)));b.disabled=!!(sk.once&&me.used[k]);
+      b.onclick=async()=>{if(busy)return;ctx();busy=true;skills.querySelectorAll('button').forEach(x=>x.disabled=true);if(sk.once)me.used[k]=1;await sk.go(me,op);busy=false;draw();end()};skills.append(b)}};
+  const end=()=>{const dead=F.find(f=>f.hp<=0);if(dead){const w=F.find(f=>f!==dead);skills.replaceChildren();turn.textContent=dead.p.name+T(' falls. ',' ล้มลง ')+w.p.name+T(' wins the trial.',' ชนะการประลอง');S.pick();setTimeout(()=>verdict(dead.p,w.p),1300);return}cur=1-cur;setTimeout(menu,500)};
+  menu();
+}
+/* 3. the Judge decides Alive / Dead for the loser */
+function verdict(loser,winner){
+  const a=$('arena');a.replaceChildren();a.append(el('p','j-k',T('3 · VERDICT','3 · คำตัดสิน')));
+  const g=el('div','j-gavel','⚖');const card=el('div','j-p');card.append(el('span','z',loser.zone),el('b','',loser.name),el('small','','#'+loser.no+' · '+T('lost to ','แพ้ให้ ')+winner.name));
+  const rec=el('details','j-rec');rec.open=true;const sm=el('summary','',T('CRIMINAL RECORD · CASE FILE','ประวัติอาชญากรรม · แฟ้มคดี'));rec.append(sm);
+  const dl=el('dl','j-dl');const drow=(k,v)=>{dl.append(el('dt','',k),el('dd','',v))};
+  drow(T('Charges','ข้อหา'),loser.crimes.map(c=>T(c[0],c[1])).join(' · '));drow(T('Sentence','โทษ'),loser.years+T(' years',' ปี')+' · '+T('served ','รับโทษมาแล้ว ')+loser.served+T(' y',' ปี'));drow(T('Zone','โซน'),loser.zone);drow(T('Prison record','ประวัติในคุก'),loser.incidents.map(c=>T(c[0],c[1])).join(' · '));drow(T('Trial','การประลอง'),T('lost to ','แพ้ให้ ')+winner.name);
+  rec.append(dl,el('p','j-small',T('Preview uses sample records. In the real event this shows the prisoner’s Criminal Records from the database.','พรีวิวใช้ข้อมูลตัวอย่าง อีเวนต์จริงจะดึง Criminal Records ของนักโทษจาก Database')));
+  a.append(g,card,rec,el('p','j-turn',T('SENTENCED = status Dead · SPARED = status Alive','SENTENCED = สถานะ Dead · SPARED = สถานะ Alive')));
+  const row=el('div','j-verdict');const al=el('button','j-b j-alive','SPARED · '+T('alive','ไว้ชีวิต'));const de=el('button','j-b j-dead','SENTENCED · '+T('dead','ประหาร'));al.type=de.type='button';row.append(al,de);a.append(row);
+  const conf=el('button','j-b is-main',T('STRIKE THE GAVEL','เคาะค้อนตัดสิน'));conf.type='button';conf.disabled=true;a.append(conf);
+  let choice=null;for(const [b,v] of [[al,'alive'],[de,'dead']])b.onclick=()=>{choice=v;al.setAttribute('aria-pressed',String(v==='alive'));de.setAttribute('aria-pressed',String(v==='dead'));conf.disabled=false};
+  conf.onclick=()=>{ctx();g.classList.remove('is-hit');void g.offsetWidth;g.classList.add('is-hit');S.gavel();loser.status=choice;
+    if(choice==='dead'){card.classList.add('is-dead');setTimeout(S.dead,250)}else card.classList.add('is-alive2');
+    log.push(T('Round ','รอบ ')+round+': '+loser.name+' — '+(choice==='dead'?'SENTENCED · '+T('dead','ประหาร'):'SPARED · '+T('alive, out of the event','ไว้ชีวิต ตกรอบ')));
+    alive=alive.filter(p=>p.id!==loser.id);alive.push(alive.shift());if(alive.length && alive[0].id===winner.id && alive.length>1)alive.push(alive.shift());round++;conf.disabled=true;al.disabled=de.disabled=true;setTimeout(nextDuel,1300)};
+}
+/* 4. last one standing */
+function finish(w){
+  $('arena').hidden=true;const b=$('board');b.hidden=false;b.replaceChildren();S.bell();
+  b.append(el('p','j-k',T('4 · LAST ONE STANDING','4 · ผู้รอดคนสุดท้าย')));
+  const grid=el('div','j-pool');for(const p of picked){const s=p.id===w.id?'win':(log.find(x=>x.includes(p.name)&&x.includes('SENTENCED'))?'dead':'alive');const c=el('div','j-p'+(s==='win'?' is-win':s==='dead'?' is-dead':' is-alive2'));c.append(el('span','z',p.zone),el('b','',p.name),el('small','',s==='win'?T('SURVIVOR','ผู้รอดชีวิต'):s==='dead'?'SENTENCED · DEAD':'SPARED · ALIVE'));grid.append(c)}
+  b.append(grid);const ul=el('ul','j-log');log.forEach(x=>ul.append(el('li','',x)));b.append(ul);
+  const again=el('button','j-b is-main',T('NEW EVENT','เริ่มอีเวนต์ใหม่'));again.type='button';again.onclick=setup;b.append(again);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{H.lang=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));texts();setup()});
+texts();setup();
+})();
+</script></body></html>

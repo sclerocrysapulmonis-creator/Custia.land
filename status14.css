@@ -1,0 +1,5 @@
+#dossier13 .st14{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border-radius:999px;font:700 12px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.12em;width:max-content;background:#e7f6ec;color:#1f6b3a;border:1.5px solid #3f8f5a}
+#dossier13 .st14[data-st=dead]{background:#2a0b0b;color:#ff8a95;border-color:#ff4d5e}
+#dossier13.is-dead14 .dz-polaroid img,#dossier13.is-dead14 .dz-body img{filter:grayscale(1) contrast(.9)}
+#gallery .db13-card.is-dead14 img{filter:grayscale(1)}
+#gallery .db13-card.is-dead14::after{content:'✝ DEAD';position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg);font:900 clamp(18px,3vw,30px) 'Cinzel',serif;letter-spacing:.1em;color:#ff4d5e;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;z-index:5}

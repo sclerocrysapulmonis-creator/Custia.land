@@ -1,0 +1,6 @@
+CUSTIA — STAGE 14.21 · Mail names + chat bubbles
+ - Chat list / chat header now show the player's Discord display name + their character names
+   (e.g. 'Rook · Vela / Moth') instead of 'Unknown player'. Database function updated (read-only, no account data changed).
+ - Chat bubbles now fit their text like a real chat app: smaller padding, 15px text, max 78% width,
+   mine on the right, rounded with a tail corner, time at the bottom right.
+Files: mail-split14.css, mail.html. Upload both (overwrite).

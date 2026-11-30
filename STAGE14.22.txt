@@ -1,0 +1,6 @@
+CUSTIA — STAGE 14.22 · Mail profiles, character picker, clean light/dark chat, bigger message box
+ - Chat header shows the other player's characters (photo, name, number, zone) — tap to open their database profile.
+ - OC tab: 'SPEAKING AS' avatar chips — players with two characters choose which one talks.
+ - Plain clean chat background; ☾ / ☀ button in the chat header switches dark / light (remembered on the device).
+ - Message box: full width, 16px text, rounded, grows while typing; round Send button. Image / sticker buttons larger.
+Includes Stage 14.21 (names + chat bubbles). Files: mail-split14.css, mail-profile14.js (new), mail.html.
