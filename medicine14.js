@@ -60,6 +60,9 @@
       else if (v === 'insomnia') add('melatonin', 1);
       else if (v === 'inflammation') add('prednisolone', L >= 3 ? 2 : 1);
       else if (v === 'cold') { add('vitc', 2); add('paracetamol', 1); }
+      else if (v === 'gunshot') { add('amoxicillin', 2); add(L >= 3 ? 'tramadol' : 'codeine', 1); if (L >= 4) add('iron', 1); }
+      else if (v === 'stab') { add('amoxicillin', 2); add('paracetamol', 1); }
+      else if (v === 'dislocation') add(L >= 3 ? 'diclofenac' : 'ibuprofen', 1);
       else if (v === 'fever') add(L >= 3 ? 'aspirin' : 'paracetamol', L >= 4 ? 2 : 1);
       else if (v === 'muscle') { add('orphenadrine', 1); add(L >= 3 ? 'ibuprofen' : 'paracetamol', 1); }
       else if (v === 'joint') add(L >= 4 ? 'celecoxib' : 'diclofenac', 1);

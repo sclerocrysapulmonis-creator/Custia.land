@@ -1,0 +1,14 @@
+CUSTIA — STAGE 14.18 · X-ray + bullet surgery + new conditions
+X-RAY: dark film with real-looking bones of the injured part (head, chest, abdomen, arm, hand, leg, foot).
+ Move the scanner — bones light up only inside it — and MARK every abnormal spot (crack / bullet + fragments / dislocated joint).
+ Higher pain = smaller scanner, smaller and more spots. Wrong mark = mistake.
+SURGERY (gunshot): swab -> incision along the dashed line -> forceps: grab the bullet and pull it out to the dish
+ without touching the red vessels -> antiseptic -> suture (same thread system) -> stitched wound.
+NEW CONDITIONS prisoners can pick (Call doctor): Stab wound, Gunshot, Dislocated + 18 illnesses
+ (fever, cough, phlegm, cold, allergy, stomach ache, diarrhea, constipation, nausea, worms, muscle pain, joint pain,
+ inflammation, period cramps, anemia, weakness, anxiety, insomnia). Blood loss per spot: gunshot 6, stab 5, bleeding 4,
+ fracture 2, dislocation 1, bruise 1 (× pain level, max 60%).
+Treatment plan: gunshot = X-ray + surgery + medicine · fracture = X-ray + tools + splint + medicine ·
+ dislocation = X-ray + bandage + medicine · stab/bleeding = wound care + medicine · illnesses = medicine.
+Database: custia_health14_call2 accepts the new conditions (applied).
+Upload all files (overwrite). Needs Stage 14.16 + 14.17 files too.

@@ -17,7 +17,8 @@
     ['right_hand', 'Right hand', 'มือขวา', 9, 52], ['left_hand', 'Left hand', 'มือซ้าย', 91, 52],
     ['right_leg', 'Right leg', 'ขาขวา', 40, 68], ['left_leg', 'Left leg', 'ขาซ้าย', 60, 68],
     ['right_foot', 'Right foot', 'เท้าขวา', 40, 95], ['left_foot', 'Left foot', 'เท้าซ้าย', 60, 95]];
-  const CONDS = [['bleeding', 'Bleeding', 'แผลเลือดออก'], ['fracture', 'Broken', 'หัก'], ['bruise', 'Bruise', 'ช้ำ'], ['pain', 'Pain', 'ปวด'], ['burning', 'Burning', 'แสบ'], ['itch', 'Itch', 'คัน']];
+  const CONDS = [['bleeding', 'Bleeding', 'แผลเลือดออก'], ['stab', 'Stab wound', 'ถูกแทง'], ['gunshot', 'Gunshot', 'ถูกยิง'], ['fracture', 'Broken', 'หัก'], ['dislocation', 'Dislocated', 'ข้อเคลื่อน'], ['bruise', 'Bruise', 'ช้ำ'], ['pain', 'Pain', 'ปวด'], ['burning', 'Burning', 'แสบ'], ['itch', 'Itch', 'คัน'],
+    ['fever', 'Fever', 'ไข้', 1], ['cough', 'Cough', 'ไอ', 1], ['phlegm', 'Phlegm', 'เสมหะ', 1], ['cold', 'Cold', 'หวัด', 1], ['allergy', 'Allergy', 'ภูมิแพ้', 1], ['stomach', 'Stomach ache', 'ปวดท้อง', 1], ['diarrhea', 'Diarrhea', 'ท้องเสีย', 1], ['constipation', 'Constipation', 'ท้องผูก', 1], ['nausea', 'Nausea', 'คลื่นไส้', 1], ['worms', 'Worms', 'พยาธิ', 1], ['muscle', 'Muscle pain', 'ปวดกล้ามเนื้อ', 1], ['joint', 'Joint pain', 'ปวดข้อ', 1], ['inflammation', 'Inflammation', 'อักเสบ', 1], ['cramps', 'Period cramps', 'ปวดประจำเดือน', 1], ['anemia', 'Anemia', 'โลหิตจาง', 1], ['weak', 'Weakness', 'อ่อนเพลีย', 1], ['anxiety', 'Anxiety', 'เครียด', 1], ['insomnia', 'Insomnia', 'นอนไม่หลับ', 1]];
   const condName = k => { const c = CONDS.find(x => x[0] === k); return c ? T(c[1], c[2]) : k; };
   const LEVELS = [['Mild', 'เล็กน้อย'], ['Moderate', 'ปานกลาง'], ['Serious', 'หนัก'], ['Severe', 'รุนแรง'], ['Critical', 'วิกฤต']];
   const partName = k => { const p = PARTS.find(x => x[0] === k); return p ? T(p[1], p[2]) : k; };
@@ -112,7 +113,8 @@
     const drawConds = () => {
       conds.replaceChildren(); if (!active) { conds.hidden = true; return; } conds.hidden = false;
       conds.append(el('p', 'h14-condk', T('WHAT HAPPENED TO ', 'อาการที่ ') + partName(active).toUpperCase() + '?'));
-      for (const [c] of CONDS) { const b = el('button', 'h14-cond', condName(c)); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', String(picked.get(active) === c)); b.onclick = () => { picked.set(active, c); drawConds(); drawChips(); }; conds.append(b); }
+      let sick = false;
+      for (const [c, , , ill] of CONDS) { if (ill && !sick) { sick = true; conds.append(el('p', 'h14-condk', T('ILLNESS', 'อาการป่วย'))); } const b = el('button', 'h14-cond' + (ill ? ' is-ill' : ''), condName(c)); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', String(picked.get(active) === c)); b.onclick = () => { picked.set(active, c); drawConds(); drawChips(); }; conds.append(b); }
       const rm = el('button', 'h14-cond is-rm', T('Remove spot', 'เอาจุดนี้ออก')); rm.type = 'button'; rm.onclick = () => { picked.delete(active); fig.querySelector('[data-k="' + active + '"]')?.setAttribute('aria-pressed', 'false'); active = null; drawConds(); drawChips(); }; conds.append(rm);
     };
     const drawChips = () => { chips.replaceChildren(...(picked.size ? [...picked].map(([k, c]) => { const b = el('button', 'h14-chip2', partName(k) + ' · ' + condName(c)); b.type = 'button'; b.onclick = () => { active = k; drawConds(); }; return b; }) : [el('em', '', T('No spot marked yet', 'ยังไม่ได้เลือกจุด'))])); };

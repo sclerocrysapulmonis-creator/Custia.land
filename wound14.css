@@ -24,3 +24,16 @@
 .w14-tool.is-plaster{width:62%;transform:translate(-50%,-50%)}
 .w14-tool.is-stuck{transition:left .25s,top .25s;filter:none}
 .w14-prog{height:8px;border-radius:8px;background:#F2DFDF;overflow:hidden}.w14-prog i{display:block;height:100%;width:0;background:#B71C1C;transition:width .3s}
+
+.w14-hole{position:absolute;left:50%;top:50%;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#2a0006 0 35%,#7A0D0D 55%,rgba(183,28,28,.5) 70%,transparent 72%);pointer-events:none}
+.w14-dash{fill:none;stroke:#1A1A1A;stroke-width:5;stroke-dasharray:14 10}
+.w14-cut{fill:none;stroke:#7A0D0D;stroke-width:10;stroke-linecap:round}
+.w14-scalpel,.w14-forceps{position:absolute;width:9%;pointer-events:none;transform:translate(-50%,-6%) rotate(-20deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.w14-forceps{width:11%;transform:translate(-50%,0) rotate(-25deg)}
+.w14-scalpel[hidden],.w14-forceps[hidden]{display:none}
+.w14-vessel{fill:none;stroke:#ff3b55;stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 3px #4a0008)}
+.w14-dish{position:absolute;right:5%;top:6%;width:22%;aspect-ratio:1.6;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#f4f6f8,#b9c2ca 70%,#8d979f);box-shadow:0 6px 12px rgba(0,0,0,.3);pointer-events:none}
+.w14-dish::after{content:'';position:absolute;left:38%;top:34%;width:26%;height:24%;border-radius:50% 40% 40% 50%;background:#8a7a52;transform:rotate(-30deg);opacity:0;transition:opacity .2s}
+.w14-dish.has-bullet::after{opacity:1}
+.w14-dish.is-hot{box-shadow:0 0 0 4px #ffe066,0 6px 12px rgba(0,0,0,.3)}
+.w14-dish::before{content:'';position:absolute;inset:-14%;border:2px dashed rgba(26,26,26,.45);border-radius:50%}

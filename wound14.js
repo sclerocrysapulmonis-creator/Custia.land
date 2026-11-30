@@ -40,25 +40,27 @@
 
   function mount(host, opts) {
     const base = opts.assetBase || '';
-    const level = Math.max(1, Math.min(3, opts.level || 1)), pain = Math.max(1, Math.min(5, opts.painLevel || level + 1));
+    const level = opts.mode === 'bullet' ? 3 : Math.max(1, Math.min(3, opts.level || 1)), pain = Math.max(1, Math.min(5, opts.painLevel || level + 1));
     const miss = why => { SND.miss(); root.classList.remove('is-hit'); void root.offsetWidth; root.classList.add('is-hit'); opts.onMistake?.(why); };
     const say = t => opts.onHelp?.(t);
     const root = el('div', 'w14'); root.setAttribute('data-no-translate', '');
     const scene = el('div', 'w14-scene');
     const img = (src, cls) => { const i = el('img', cls); i.src = base + src; i.alt = ''; i.draggable = false; return i; };
     const flesh = img('w14-flesh.jpg', 'w14-l');
-    const skin = level === 1 ? img('w14-wound1.jpg', 'w14-l') : img(level === 3 ? 'w14-wound3.png' : 'w14-wound2.png', 'w14-l w14-skin');
-    const close1 = level === 3 ? img('w14-wound2.png', 'w14-l w14-fade') : null;   // half closed
-    const close2 = level > 1 ? img('w14-wound1.jpg', 'w14-l w14-fade') : null;      // closed slit
+    const skin = (level === 1 || opts.mode === 'bullet') ? img('w14-wound1.jpg', 'w14-l') : img(level === 3 ? 'w14-wound3.png' : 'w14-wound2.png', 'w14-l w14-skin');
+    const opened = opts.mode === 'bullet' ? img('w14-wound3.png', 'w14-l w14-fade w14-skin') : null;
+    const hole = opts.mode === 'bullet' ? el('div', 'w14-hole') : null;
+    const close1 = (level === 3 || opts.mode === 'bullet') ? img('w14-wound2.png', 'w14-l w14-fade') : null;   // half closed
+    const close2 = (level > 1 || opts.mode === 'bullet') ? img('w14-wound1.jpg', 'w14-l w14-fade') : null;      // closed slit
     const med = img(level === 1 ? 'w14-wound1-med.jpg' : 'w14-wound1-med.jpg', 'w14-l w14-fade');
-    const stitched = level > 1 ? img('w14-wound3-stitched.jpg', 'w14-l w14-fade') : null;
+    const stitched = (level > 1 || opts.mode === 'bullet') ? img('w14-wound3-stitched.jpg', 'w14-l w14-fade') : null;
     const blood = el('div', 'w14-blood');
     const tint = el('div', 'w14-tint');
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('viewBox', '0 0 1000 962'); svg.setAttribute('class', 'w14-svg'); svg.setAttribute('aria-hidden', 'true');
     const tool = el('div', 'w14-tool');
     const prog = el('div', 'w14-prog'); const progI = el('i'); prog.append(progI);
-    scene.append(flesh, skin); if (close1) scene.append(close1); if (close2) scene.append(close2); scene.append(med); if (stitched) scene.append(stitched);
+    scene.append(flesh, skin); if (opened) scene.append(opened); if (hole) scene.append(hole); if (close1) scene.append(close1); if (close2) scene.append(close2); scene.append(med); if (stitched) scene.append(stitched);
     scene.append(tint, blood, svg, tool);
     root.append(scene, prog); host.replaceChildren(root);
     const box = () => scene.getBoundingClientRect();
@@ -69,10 +71,11 @@
     };
     const setTool = (src, show) => { tool.innerHTML = ''; if (src) tool.append(img(src, '')); tool.hidden = !show; };
     const moveTool = p => { tool.style.left = (p[0] * 100) + '%'; tool.style.top = (p[1] * 100) + '%'; };
-    let steps = level === 1 ? ['swab', 'medicine', 'plaster'] : ['swab', 'medicine', 'suture'];
+    const bulletMode = opts.mode === 'bullet';
+    let steps = bulletMode ? ['swab', 'incision', 'extract', 'medicine', 'suture'] : level === 1 ? ['swab', 'medicine', 'plaster'] : ['swab', 'medicine', 'suture'];
     let si = -1; const total = steps.length;
     const setProg = (f) => { progI.style.width = Math.round(((si + Math.min(1, f)) / total) * 100) + '%'; };
-    const next = () => { si++; setProg(0); if (si >= steps.length) { SND.done(); if (!tool.classList.contains('is-stuck')) setTool(null, false); say(T('Wound treated.', 'ทำแผลเสร็จแล้ว')); setTimeout(() => opts.onDone?.(), 600); return; } ({ swab, medicine, plaster, suture })[steps[si]](); };
+    const next = () => { si++; setProg(0); if (si >= steps.length) { SND.done(); if (!tool.classList.contains('is-stuck')) setTool(null, false); say(T('Wound treated.', 'ทำแผลเสร็จแล้ว')); setTimeout(() => opts.onDone?.(), 600); return; } ({ swab, medicine, plaster, suture, incision, extract })[steps[si]](); };
 
     /* ---- drag up & down with cotton ---- */
     function rubStep(cleanSrc, dirtySrc, need, onStroke, help) {
@@ -169,6 +172,66 @@
       };
       const resetLive = () => { live.setAttribute('x2', live.getAttribute('x1') || 0); live.setAttribute('y2', live.getAttribute('y1') || 0); needle.style.display = 'none'; };
       const pu = e => { if (dragging && at < targets.length && from) { const p = toFrac(e); if (Math.hypot(p[0] * 1000 - from[0], p[1] * 962 - from[1]) > 70) miss(T('You let go of the thread', 'ปล่อยด้ายกลางทาง')); resetLive(); } dragging = false; };
+      const off = () => { scene.removeEventListener('pointerdown', pd); scene.removeEventListener('pointermove', pm); scene.removeEventListener('pointerup', pu); scene.removeEventListener('pointercancel', pu); };
+      scene.addEventListener('pointerdown', pd); scene.addEventListener('pointermove', pm); scene.addEventListener('pointerup', pu); scene.addEventListener('pointercancel', pu);
+    }
+    /* ---- incision: drag the scalpel along the dashed line ---- */
+    function incision() {
+      setTool(null, false); blood.style.opacity = '0';
+      say(T('Incision: press the red dot and drag the scalpel along the dashed line.', 'ลงมีด: กดจุดแดงแล้วลากมีดตามเส้นประ'));
+      const P = []; for (let i = 0; i <= 30; i++) P.push(lerp(A, B, 0.22 + 0.56 * i / 30));
+      const S = q => [q[0] * 1000, q[1] * 962], mk = (tag, at) => { const e = document.createElementNS(svgNS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+      const g = mk('g', {}); svg.append(g);
+      g.append(mk('path', { d: 'M' + P.map(q => S(q).join(' ')).join(' L'), class: 'w14-dash' }));
+      const cut = mk('path', { d: '', class: 'w14-cut' }); g.append(cut);
+      const st = S(P[0]); g.append(mk('circle', { cx: st[0], cy: st[1], r: 16, class: 'w14-dot is-next' }));
+      const blade = el('div', 'w14-scalpel'); blade.innerHTML = '<svg viewBox="0 0 60 120" aria-hidden="true"><path d="M30 4c10 18 12 40 6 60H24C18 44 20 22 30 4z" fill="#e9edf0" stroke="#1A1A1A" stroke-width="3"/><rect x="22" y="62" width="16" height="54" rx="5" fill="#1A1A1A"/></svg>'; scene.append(blade); blade.hidden = true;
+      const tol = 0.045 - pain * 0.004; let on = false, idx = 0, last = 0;
+      const pd = e => { ctx(); const p = toFrac(e); if (Math.hypot(p[0] - P[idx][0], p[1] - P[idx][1]) < tol + 0.03) { on = true; scene.setPointerCapture?.(e.pointerId); blade.hidden = false; } else miss(T('Start from the red dot', 'เริ่มที่จุดแดง')); };
+      const pm = e => {
+        const p = toFrac(e); blade.style.left = p[0] * 100 + '%'; blade.style.top = p[1] * 100 + '%'; if (!on) return;
+        let best = 9; for (let j = Math.max(0, idx - 2); j <= Math.min(30, idx + 4); j++) best = Math.min(best, Math.hypot(p[0] - P[j][0], p[1] - P[j][1]));
+        if (best > tol) { if (Date.now() - last > 700) { last = Date.now(); miss(T('Off the incision line', 'หลุดเส้นผ่า')); } return; }
+        while (idx < 30 && Math.hypot(p[0] - P[idx + 1][0], p[1] - P[idx + 1][1]) < tol) idx++;
+        if (Math.random() < .3) SND.dab();
+        cut.setAttribute('d', 'M' + P.slice(0, idx + 1).map(q => S(q).join(' ')).join(' L')); setProg(idx / 30);
+        if (idx >= 30) { on = false; off(); blade.remove(); g.remove(); SND.pull(); if (hole) hole.remove(); opened.style.opacity = '1'; skin.style.transition = 'opacity .45s'; skin.style.opacity = '0'; blood.style.opacity = '.45'; setTimeout(next, 600); }
+      };
+      const pu = () => { on = false; };
+      const off = () => { scene.removeEventListener('pointerdown', pd); scene.removeEventListener('pointermove', pm); scene.removeEventListener('pointerup', pu); };
+      scene.addEventListener('pointerdown', pd); scene.addEventListener('pointermove', pm); scene.addEventListener('pointerup', pu);
+    }
+    /* ---- extract the bullet with forceps without touching the vessels ---- */
+    function extract() {
+      say(T('Press on the bullet, keep holding and drag it to the dish (top right). Do not touch the red vessels.', 'กดค้างที่กระสุน แล้วลากไปวางในถาดมุมขวาบน ห้ามโดนเส้นเลือดสีแดง'));
+      const mk = (tag, at) => { const e = document.createElementNS(svgNS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+      const g = mk('g', {}); svg.append(g);
+      const nV = 2 + Math.floor(pain / 2), V = [];
+      for (let k = 0; k < nV; k++) {
+        const t = 0.3 + 0.4 * (k + 0.5) / nV, c = lerp(A, B, t), ux = -(B[1] - A[1]), uy = B[0] - A[0], n = Math.hypot(ux, uy);
+        const pts = []; for (let i = 0; i <= 16; i++) { const s = (i / 16 - 0.5) * 0.3; const w = Math.sin(i / 16 * Math.PI * 2 + k) * 0.012; pts.push([c[0] + ux / n * s + w, c[1] + uy / n * s - w]); }
+        V.push(pts); g.append(mk('path', { d: 'M' + pts.map(q => (q[0] * 1000) + ' ' + (q[1] * 962)).join(' L'), class: 'w14-vessel' }));
+      }
+      const bp = lerp(A, B, 0.5 + (Math.random() - 0.5) * 0.12);
+      const bullet = mk('g', { class: 'w14-bullet' }); bullet.innerHTML = '<ellipse cx="0" cy="0" rx="26" ry="14" fill="#8a7a52"/><path d="M-6-14h14a16 14 0 0 1 0 28H-6z" fill="#b89a55"/><ellipse cx="4" cy="-5" rx="12" ry="3" fill="#fff" opacity=".45"/>';
+      const place = q => bullet.setAttribute('transform', `translate(${q[0] * 1000} ${q[1] * 962}) rotate(-45) scale(1.8)`); place(bp); g.append(bullet);
+      const dish = el('div', 'w14-dish'); scene.append(dish);
+      const forceps = el('div', 'w14-forceps'); forceps.innerHTML = '<svg viewBox="0 0 80 140" aria-hidden="true"><path d="M36 2 10 136M44 2l26 134" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M36 2h8" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/></svg>'; scene.append(forceps); forceps.hidden = true;
+      const tol = 0.022 + 0.006 * (5 - pain); let held = false, cur = bp, last = 0;
+      const nearV = p => { let m = 9; for (const pts of V) for (const q of pts) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1])); return m; };
+      const pd = e => { ctx(); const p = toFrac(e); forceps.hidden = false; if (Math.hypot(p[0] - cur[0], p[1] - cur[1]) < 0.1) { held = true; scene.setPointerCapture?.(e.pointerId); SND.stitch(); } };
+      const pm = e => {
+        const p = toFrac(e); forceps.style.left = p[0] * 100 + '%'; forceps.style.top = p[1] * 100 + '%'; forceps.hidden = false; if (!held) return;
+        cur = p; place(p);
+        if (nearV(p) < tol && nearWound(p) < 0.2 && Date.now() - last > 700) { last = Date.now(); miss(T('You nicked a blood vessel', 'โดนเส้นเลือด')); blood.style.opacity = '.75'; setTimeout(() => blood.style.opacity = '.45', 500); }
+        setProg(Math.min(1, nearWound(p) / 0.25)); dish.classList.toggle('is-hot', nearWound(p) > 0.2);
+      };
+      const pu = () => {
+        if (!held) return; held = false;
+        const dr = dish.getBoundingClientRect(), sr = box(), inDish = cur[0] > (dr.left - sr.left) / sr.width - 0.06 && cur[0] < (dr.right - sr.left) / sr.width + 0.06 && cur[1] > (dr.top - sr.top) / sr.height - 0.06 && cur[1] < (dr.bottom - sr.top) / sr.height + 0.06;
+        if (inDish || nearWound(cur) > 0.24) { off(); g.remove(); forceps.remove(); dish.classList.add('has-bullet'); SND.plaster(); tone(1600, 0.08, 'triangle', 0.1); tone(2100, 0.1, 'triangle', 0.08, 0.06); blood.style.opacity = '.25'; setTimeout(next, 700); }
+        else { cur = bp; place(bp); say(T('Keep holding until the bullet is over the dish (top right).', 'กดค้างไว้จนกระสุนอยู่บนถาดมุมขวาบนแล้วค่อยปล่อย')); }
+      };
       const off = () => { scene.removeEventListener('pointerdown', pd); scene.removeEventListener('pointermove', pm); scene.removeEventListener('pointerup', pu); scene.removeEventListener('pointercancel', pu); };
       scene.addEventListener('pointerdown', pd); scene.addEventListener('pointermove', pm); scene.addEventListener('pointerup', pu); scene.addEventListener('pointercancel', pu);
     }

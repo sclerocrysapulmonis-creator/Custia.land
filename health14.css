@@ -69,3 +69,4 @@ html body #gallery button.db13-card{position:relative!important}
 .h14-dlg .h14-cond.is-rm{border-style:dashed;color:#7A0D0D;border-color:#7A0D0D}
 .h14-dlg .h14-chip2{background:#B71C1C;border-color:#B71C1C;color:#F4EFEC;min-height:32px;font-size:11px}
 .h14-dlg .h14-cond:focus-visible,.h14-dlg .h14-chip2:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
+.h14-dlg .h14-cond.is-ill{border-style:dashed}

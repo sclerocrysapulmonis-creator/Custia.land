@@ -1,0 +1,10 @@
+CUSTIA — STAGE 14.19 · CPR (heart stopped) + Burn care
+CPR (rhythm): a ring shrinks onto the heart on every beat — press exactly when it reaches the heart.
+ PERFECT / GOOD / EARLY / LATE / MISS feedback + combo. 3 off-beat presses or missed beats = 1 mistake.
+ Higher pain level = faster tempo (69–89 BPM), tighter timing window, more presses needed.
+BURN: full-screen burn (your artwork). Note shows it was already cooled in cold water. Drag the gauze back and forth
+ until the whole picture is wrapped. Yanking too fast tears the gauze = mistake. Higher pain = thinner gauze strip.
+New prisoner conditions: Burn (ไฟไหม้/น้ำร้อนลวก, 2% blood × pain) and Heart stopped (หัวใจหยุดเต้น). (database updated)
+Treatment: heart stopped = CPR first + medicine · burn = burn care + medicine.
+Files: care14.js, care14.css, b14-burnfull.jpg, health14.js, health-games14.js, medicine14.js, health.html,
+ care-preview.html + all pages (version bump). Upload all (overwrite).
