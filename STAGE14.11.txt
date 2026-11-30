@@ -1,0 +1,15 @@
+CUSTIA — Stage 14.11  (apply after Stage 14.10)
+Replace these files. The drawing board's database table was already created on Supabase
+(custia_board14_strokes + 3 functions) — nothing else to run.
+
+1) Full-body pictures fill the frame
+   Empty transparent space around the character is cut away automatically when the file opens,
+   so the character fills the frame height (all files: prisoner, guard, teacher, manager).
+2) Manager full-body background: charcoal grey instead of the monolith photo.
+3) No-touch sign: new cover art (with the top flap), drag up OR tap the button to open,
+   drag down / tap to close. Fixed the cover showing zoomed and off to the side on some devices.
+4) Class board (teacher CLASSROOM → Front → ✎ on the board)
+   - Everyone who is logged in can draw: 5 chalk colours, 3 sizes, eraser, "Undo mine".
+   - Drawings stay until the teacher's owner presses "Clear board".
+   - Limits: 60 strokes per minute per person, 3,000 strokes per board. New drawings appear every few seconds.
+Files: dossier13.js, dossier-roles14.css, items14.js, items14.css, cr14-lid.png, cr14-board.jpg, database.html

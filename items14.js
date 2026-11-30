@@ -290,26 +290,95 @@
     if (k === 'sign') {
       const sc = el('div', 'cr14-scene cr14-sign' + (c.lid ? ' is-open' : ''));
       const inside = el('span', 'it14-l'); inside.style.backgroundImage = 'url(cr14-inside.png)';
-      const lid = el('button', 'it14-l cr14-lid'); lid.type = 'button'; lid.dataset.tab = 'dz'; lid.style.backgroundImage = 'url(cr14-lid.png)';
-      lid.setAttribute('aria-label', c.lid ? T('Close the cover', 'ปิดฝา') : T('Slide the cover up', 'เลื่อนฝาขึ้น'));
-      const hint = el('span', 'cr14-hint', c.lid ? T('Tap to close', 'แตะเพื่อปิด') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'));
-      const setOpen = v => { c.lid = v ? 1 : 0; play('paper', !!v); sc.classList.toggle('is-open', !!v); lid.style.transform = ''; hint.textContent = v ? T('Tap to close', 'แตะเพื่อปิด') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'); clearTimeout(c.t); c.t = setTimeout(() => api.rerender(), 600); };
+      const lid = el('span', 'it14-l cr14-lid'); lid.style.backgroundImage = 'url(cr14-lid.png)'; lid.setAttribute('aria-hidden', 'true');
+      const hint = bt('cr14-hint', c.lid ? T('Close the cover', 'ปิดฝา') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'));
+      const setOpen = v => { c.lid = v ? 1 : 0; play('paper', !!v); sc.classList.toggle('is-open', !!v); lid.style.transform = ''; hint.textContent = v ? T('Close the cover', 'ปิดฝา') : T('Drag the cover up ↑', 'ลากฝาขึ้น ↑'); clearTimeout(c.t); c.t = setTimeout(() => api.rerender(), 650); };
+      hint.onclick = () => setOpen(c.lid ? 0 : 1);
       let y0 = null, dy = 0, moved = false;
-      lid.addEventListener('pointerdown', e => { if (c.lid) return; y0 = e.clientY; dy = 0; moved = false; lid.setPointerCapture(e.pointerId); lid.classList.add('is-drag'); });
-      lid.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.min(0, e.clientY - y0); if (dy < -6) moved = true; lid.style.transform = 'translateY(' + dy + 'px)'; });
-      const end = () => { if (y0 == null) return; y0 = null; if (!moved) return lid.classList.remove('is-drag'); lid.classList.remove('is-drag'); if (-dy > sc.clientHeight * .22) setOpen(1); else lid.style.transform = ''; };
+      lid.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; moved = false; try { lid.setPointerCapture(e.pointerId); } catch {} lid.classList.add('is-drag'); });
+      lid.addEventListener('pointermove', e => { if (y0 == null) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) moved = true; if (!c.lid) lid.style.transform = 'translateY(' + Math.min(0, dy) + 'px)'; });
+      const end = () => { if (y0 == null) return; y0 = null; lid.classList.remove('is-drag'); const h = sc.clientHeight;
+        if (!moved) { setOpen(c.lid ? 0 : 1); return; }
+        if (!c.lid && -dy > h * .2) setOpen(1); else if (c.lid && dy > h * .1) setOpen(0); else lid.style.transform = ''; };
       lid.addEventListener('pointerup', end); lid.addEventListener('pointercancel', end);
-      lid.addEventListener('click', () => { if (moved) { moved = false; return; } setOpen(c.lid ? 0 : 1); });
-      lid.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); setOpen(1); } if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(0); } });
       sc.append(inside, lid, hint);
       return sc;
     }
+    if (k === 'board') return boardScene(r, api, c);
     const sc = el('div', 'cr14-scene cr14-door'); sc.style.backgroundImage = 'url(cr14-back.jpg)';
     sc.append(el('span', 'cr14-hint', T('Someone is watching', 'มีคนกำลังมองอยู่')));
     return sc;
   }
 
+
+  /* ---------- shared drawing board (custia_board14_strokes) ---------- */
+  let boardStop = null;
+  const BCOL = ['#f4f1ec', '#F10291', '#FFCAE4', '#ffd84d', '#7fe3ff'];
+  function boardScene(r, api, c) {
+    const db = window.custia093db;
+    const wrap = el('div', 'cr14-boardwrap');
+    const sc = el('div', 'cr14-scene cr14-board-scene');
+    const cv = el('canvas', 'cr14-canvas'); cv.setAttribute('aria-label', T('Shared drawing board', 'กระดานวาดรูปส่วนรวม')); cv.setAttribute('role', 'img');
+    sc.append(cv); wrap.append(sc);
+    const tools = el('div', 'cr14-tools');
+    const msg = el('p', 'cr14-boardmsg'); msg.setAttribute('role', 'status');
+    if (!r.onlineRow || !db) { msg.textContent = T('The board works on online characters only.', 'กระดานใช้ได้เฉพาะตัวละครออนไลน์'); wrap.append(msg); return wrap; }
+    const b = c.board || (c.board = { strokes: [], last: 0, color: BCOL[0], w: 6, erase: false, loaded: false });
+    const pens = el('div', 'cr14-pens');
+    BCOL.forEach(col => { const x = bt('cr14-pen' + (!b.erase && b.color === col ? ' is-on' : ''), null, () => { b.color = col; b.erase = false; paintTools(); }); x.style.setProperty('--pen', col); x.setAttribute('aria-label', T('Chalk ', 'ชอล์ก ') + col); pens.append(x); });
+    const er = bt('cr14-tool' + (b.erase ? ' is-on' : ''), T('Eraser', 'ยางลบ'), () => { b.erase = true; paintTools(); });
+    const sizes = el('div', 'cr14-sizes');
+    [3, 6, 14].forEach(w => { const x = bt('cr14-size' + (b.w === w ? ' is-on' : ''), null, () => { b.w = w; paintTools(); }); const dot = el('i', 'cr14-dot'); dot.style.width = dot.style.height = Math.max(4, w) + 'px'; x.append(dot); x.setAttribute('aria-label', T('Size ', 'ขนาด ') + w); sizes.append(x); });
+    const undo = bt('cr14-tool', T('Undo mine', 'ย้อนเส้นของฉัน'), async () => { try { await rpc('custia_board14_undo', { p_character: r.uid, p_board: 'classroom' }); await full(); } catch (e) { say(e); } });
+    tools.append(pens, sizes, er, undo);
+    if (api.own) tools.append(bt('cr14-tool is-danger', T('Clear board', 'ล้างกระดาน'), async () => { if (!confirm(T('Erase everything everyone drew?', 'ลบภาพที่ทุกคนวาดทั้งหมด?'))) return; try { await rpc('custia_board14_clear', { p_character: r.uid, p_board: 'classroom' }); await full(); } catch (e) { say(e); } }));
+    wrap.append(tools, msg);
+    function paintTools() {
+      pens.querySelectorAll('.cr14-pen').forEach((x, i) => x.classList.toggle('is-on', !b.erase && BCOL[i] === b.color));
+      sizes.querySelectorAll('.cr14-size').forEach((x, i) => x.classList.toggle('is-on', [3, 6, 14][i] === b.w));
+      er.classList.toggle('is-on', b.erase);
+    }
+    const say = e => { msg.textContent = String(e?.message || e || ''); clearTimeout(say.t); say.t = setTimeout(() => { msg.textContent = ''; }, 4000); };
+    async function rpc(name, args) { const q = await db.rpc(name, args); if (q.error) throw q.error; return q.data; }
+    const ctx = cv.getContext('2d');
+    let scale = 1;
+    function size() { const w = sc.clientWidth, h = sc.clientHeight, d = window.devicePixelRatio || 1; if (!w) return; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); scale = w / 1000; redraw(); }
+    function drawStroke(st) {
+      const p = st.p; if (!p || p.length < 2) return;
+      ctx.save(); ctx.globalCompositeOperation = st.c === 'erase' ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = st.c === 'erase' ? '#000' : st.c; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = st.w * scale; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const H = sc.clientHeight / 1000;
+      if (p.length === 2) { ctx.beginPath(); ctx.arc(p[0] * scale, p[1] * H, st.w * scale / 2, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.beginPath(); ctx.moveTo(p[0] * scale, p[1] * H); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i] * scale, p[i + 1] * H); ctx.stroke(); }
+      ctx.restore();
+    }
+    function redraw() { ctx.clearRect(0, 0, cv.width, cv.height); for (const s2 of b.strokes) drawStroke(s2.stroke); if (cur) drawStroke(cur); }
+    async function fetchFrom(after) {
+      const q = await db.from('custia_board14_strokes').select('id,stroke').eq('character_id', r.uid).eq('board', 'classroom').gt('id', after).order('id', { ascending: true }).limit(1000);
+      if (q.error) throw q.error; return q.data || [];
+    }
+    async function full() { let rows = [], after = 0; for (let k = 0; k < 4; k++) { const part = await fetchFrom(after); rows = rows.concat(part); if (part.length < 1000) break; after = part[part.length - 1].id; } b.strokes = rows; b.last = rows.length ? rows[rows.length - 1].id : 0; b.loaded = true; b.fullAt = Date.now(); redraw(); }
+    async function poll() { try { if (!b.loaded || Date.now() - (b.fullAt || 0) > 30000) return await full(); const rows = await fetchFrom(b.last); if (rows.length) { b.strokes.push(...rows); b.last = rows[rows.length - 1].id; rows.forEach(x => drawStroke(x.stroke)); } } catch (e) { say(e); } }
+    let cur = null, pid = null;
+    const pt = e => { const R = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1000, Math.round((e.clientX - R.left) / R.width * 1000))), Math.max(0, Math.min(1000, Math.round((e.clientY - R.top) / R.height * 1000)))]; };
+    function send(st) {
+      const tmp = { id: 0, stroke: st }; b.strokes.push(tmp);
+      rpc('custia_board14_add', { p_character: r.uid, p_board: 'classroom', p_stroke: st }).then(id => { tmp.id = id; }).catch(e => { b.strokes.splice(b.strokes.indexOf(tmp), 1); redraw(); say(e); });
+    }
+    cv.addEventListener('pointerdown', e => { if (pid != null) return; pid = e.pointerId; try { cv.setPointerCapture(pid); } catch {} cur = { c: b.erase ? 'erase' : b.color, w: b.erase ? b.w * 3 : b.w, p: pt(e) }; drawStroke(cur); e.preventDefault(); });
+    cv.addEventListener('pointermove', e => { if (e.pointerId !== pid || !cur) return; const [x, y] = pt(e), n = cur.p.length; if (Math.hypot(x - cur.p[n - 2], y - cur.p[n - 1]) < 3) return; cur.p.push(x, y); redraw(); if (cur.p.length >= 1190) { const done = cur; cur = { c: done.c, w: done.w, p: [x, y] }; send(done); } });
+    const up = e => { if (e.pointerId !== pid) return; pid = null; if (cur) { const done = cur; cur = null; send(done); redraw(); } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    const ro = new ResizeObserver(size); ro.observe(sc);
+    const iv = setInterval(() => { if (!sc.isConnected) { stop(); return; } if (!document.hidden && pid == null) poll(); }, 4000);
+    function stop() { clearInterval(iv); ro.disconnect(); }
+    boardStop = stop;
+    requestAnimationFrame(() => { size(); if (!b.loaded) full().catch(say); });
+    return wrap;
+  }
+
   function classroomView(r, api) {
+    if (boardStop) { boardStop(); boardStop = null; }
     ensure(r, api);
     const c = crOf(r.uid), list = items(r, CR_KEY), own = api.own, inScene = !!c.scene;
     const total = list.slice(0, CR_SIZE).filter(x => x?.src).length;
@@ -317,7 +386,7 @@
     left.append(folderTab(T('CLASSROOM · A', 'ห้องเรียน · A')));
     const board = el('div', 'cr14-board');
     const bar = el('div', 'cr14-bar');
-    const title = inScene ? (CAB[c.scene] ? T(CAB[c.scene].en, CAB[c.scene].th) : c.scene === 'sign' ? T('No-touch sign', 'ป้ายห้ามแตะ') : T('Classroom door', 'ประตูห้องเรียน')) : (c.side === 'front' ? T('Front · desks', 'ด้านหน้า · โต๊ะเรียน') : T('Back · cabinet & door', 'ด้านหลัง · ตู้และประตู'));
+    const title = inScene ? (CAB[c.scene] ? T(CAB[c.scene].en, CAB[c.scene].th) : c.scene === 'sign' ? T('No-touch sign', 'ป้ายห้ามแตะ') : c.scene === 'board' ? T('Class board', 'กระดานห้องเรียน') : T('Classroom door', 'ประตูห้องเรียน')) : (c.side === 'front' ? T('Front · desks', 'ด้านหน้า · โต๊ะเรียน') : T('Back · cabinet & door', 'ด้านหลัง · ตู้และประตู'));
     bar.append(el('span', 'cr14-label', title));
     if (inScene) bar.append(bt('cr14-btn', T('← Back to class', '← กลับห้องเรียน'), () => { stopSound(); c.scene = ''; api.rerender(); }));
     else { const g = el('span', 'cr14-seg'); for (const [k2, en, th] of [['front', 'Front', 'หน้า'], ['back', 'Back', 'หลัง']]) { const b = bt('cr14-segbtn' + (c.side === k2 ? ' is-on' : ''), T(en, th), () => { c.side = k2; api.rerender(); }); b.setAttribute('aria-pressed', String(c.side === k2)); g.append(b); } bar.append(g); }
@@ -325,6 +394,7 @@
     if (inScene) board.append(crScene(r, api, c, list));
     else {
       const view = el('div', 'cr14-view'); view.style.backgroundImage = 'url(cr14-' + c.side + '.jpg)';
+      if (c.side === 'front') view.append(crPin('is-board', '✎', T('Class board', 'กระดานห้องเรียน'), 88, 39, () => { c.scene = 'board'; api.rerender(); }));
       if (c.side === 'back') {
         for (const k2 of ['L', 'M', 'R']) { const n = crCount(list, k2); const p = crPin('is-cab', String(n), T(CAB[k2].en, CAB[k2].th), CAB[k2].pin[0], CAB[k2].pin[1], () => { c.scene = k2; api.rerender(); }); if (!n) p.classList.add('is-zero'); view.append(p); }
         view.append(crPin('is-sign', '!', T('No-touch sign', 'ป้ายห้ามแตะ'), 49.5, 34, () => { c.scene = 'sign'; api.rerender(); }));
@@ -338,7 +408,7 @@
         board.append(rows);
       }
     }
-    board.append(el('p', 'cr14-foot', inScene ? (CAB[c.scene] ? (own ? T('Tap a dashed box to put something on the shelf.', 'แตะกรอบเส้นประเพื่อวางของบนชั้น') : T('Tap an item to look closer.', 'แตะของเพื่อดูใกล้ๆ')) : c.scene === 'sign' ? T('Slide the cover up to see what is inside.', 'เลื่อนฝาขึ้นเพื่อดูข้างใน') : T('A guard stands behind the window.', 'มีผู้คุมยืนอยู่หลังหน้าต่าง')) : c.side === 'front' ? T('Turn to the back of the room to find the cabinet.', 'หันไปด้านหลังห้องเพื่อดูตู้') : T('Tap a marker: cabinet, sign or door.', 'แตะหมุด: ตู้ ป้าย หรือประตู')));
+    board.append(el('p', 'cr14-foot', inScene ? (CAB[c.scene] ? (own ? T('Tap a dashed box to put something on the shelf.', 'แตะกรอบเส้นประเพื่อวางของบนชั้น') : T('Tap an item to look closer.', 'แตะของเพื่อดูใกล้ๆ')) : c.scene === 'sign' ? T('Slide the cover up to see what is inside.', 'เลื่อนฝาขึ้นเพื่อดูข้างใน') : c.scene === 'board' ? T('Everyone can draw here. Drawings stay until the teacher clears the board.', 'ทุกคนวาดได้ ภาพจะอยู่จนกว่าครูจะล้างกระดาน') : T('A guard stands behind the window.', 'มีผู้คุมยืนอยู่หลังหน้าต่าง')) : c.side === 'front' ? T('Tap the board to draw. Turn around to find the cabinet.', 'แตะกระดานเพื่อวาดรูป หันไปด้านหลังเพื่อดูตู้') : T('Tap a marker: cabinet, sign or door.', 'แตะหมุด: ตู้ ป้าย หรือประตู')));
     left.append(board);
 
     const sheet = el('div', 'dz-sheet it14-sheet cr14-sheet');

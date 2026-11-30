@@ -138,6 +138,27 @@
     };
   }
 
+
+  /* Stage 14.11 — cut away empty transparent space around a full-body picture so it fills the frame. */
+  function trimBody(im) {
+    try {
+      if (im.dataset.trimmed) return; im.dataset.trimmed = '1';
+      const W = im.naturalWidth, H = im.naturalHeight; if (!W || !H) return;
+      const k = Math.min(1, 240 / Math.max(W, H)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 3] > 12) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) return;
+      const pad = 2, sx = Math.max(0, (x0 - pad) / k), sy = Math.max(0, (y0 - pad) / k), ex = Math.min(W, (x1 + 1 + pad) / k), ey = Math.min(H, (y1 + 1 + pad) / k);
+      if ((ex - sx) * (ey - sy) > W * H * 0.9) return;
+      const out = document.createElement('canvas'); out.width = Math.round(ex - sx); out.height = Math.round(ey - sy);
+      out.getContext('2d').drawImage(im, sx, sy, ex - sx, ey - sy, 0, 0, out.width, out.height);
+      out.toBlob(b => { if (b) im.src = URL.createObjectURL(b); }, 'image/png');
+    } catch (e) { /* image not readable (no CORS) — keep it as it is */ }
+  }
+
   function switchView(k) {
     window.custiaItems14?.stop();
     if (k === st.view) { if (k === 'rel') playRel(); return; }
@@ -153,7 +174,7 @@
     const page = el('div', 'dz-left');
     const tab = el('div', 'dz-foldertab'); tab.append(svg(LOGO, 'dz-logo', '0 0 120 120'), document.createTextNode('CUSTIA DOCUMENT')); page.append(tab);
     const paper = el('div', 'dz-body');
-    if (r.body) { const im = new Image(); im.src = r.body; im.alt = 'Full body of ' + (r.alias || r.name || ''); im.onerror = () => im.replaceWith(el('span', 'dz-bodyph', 'FULL BODY')); paper.append(im); }
+    if (r.body) { const im = new Image(); im.crossOrigin = 'anonymous'; im.addEventListener('load', () => trimBody(im), { once: true }); im.src = r.body; im.alt = 'Full body of ' + (r.alias || r.name || ''); im.onerror = () => { if (im.crossOrigin && !im.dataset.retry) { im.dataset.retry = '1'; im.dataset.trimmed = '1'; im.removeAttribute('crossorigin'); im.src = r.body; return; } im.replaceWith(el('span', 'dz-bodyph', 'FULL BODY')); }; paper.append(im); }
     else { paper.append(svg(BODY, 'dz-bodyicon', '0 0 44 96')); paper.setAttribute('data-empty', ''); }
     paper.append(el('span', 'dz-bodycap', 'FULL BODY · ' + (r.Height ? r.Height + 'CM' : '—')));
     page.append(paper, el('span', 'dz-clip'));

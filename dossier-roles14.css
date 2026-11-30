@@ -145,3 +145,7 @@ body.db13.db13-personnel :is(.db13-filters button[aria-pressed=true]){background
 #dossier13:is([data-theme=guard],[data-theme=teacher]) .dz-tapebtn{aspect-ratio:auto!important;height:auto!important}
 #dossier13:is([data-theme=guard],[data-theme=teacher]) .dz-tape-label{gap:8px;padding:8px 9px!important}
 #dossier13:is([data-theme=guard],[data-theme=teacher]) .dz-tape-title{font-size:9px!important;letter-spacing:.06em!important;flex:none}
+/* Stage 14.11 — manager full-body backdrop: plain charcoal instead of the monolith photo */
+#dossier13[data-theme=manager] .dz-body{background:#161616 radial-gradient(ellipse at 50% 38%,#4a4a4a 0%,#2a2a2a 48%,#121212 100%)!important;box-shadow:0 0 0 1px #3a3a3a,0 6px 16px rgba(0,0,0,.35)!important}
+#dossier13[data-theme=manager] .dz-body[data-empty]::after{background:transparent!important}
+#dossier13[data-theme=manager] :is(.dz-bodyicon,.dz-bodycap){color:#bdbdbd!important;fill:#8a8a8a!important}
