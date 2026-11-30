@@ -124,7 +124,7 @@
     if (PA) { actions.append(PA); PA.querySelectorAll('.dz-editfile').forEach(n => n.remove()); if (isOwn()) { const eb = btn('dz-editfile', T('✎ EDIT FILE', '✎ แก้ไขแฟ้มประวัติ'), openEditor); const ec = PA.querySelector('.online-edit'); if (ec) { ec.textContent = T('✎ EDIT CHARACTER', '✎ แก้ไขตัวละคร'); ec.after(eb); } else PA.prepend(eb); } const del = PA.querySelector('.online-delete'); if (del) del.textContent = T('DELETE CHARACTER', 'ลบตัวละคร'); const mc = PA.querySelector('.mail-contact948'); if (mc) { mc.removeAttribute('style'); mc.textContent = T('> CONTACT_OWNER', '> ติดต่อเจ้าของ'); PA.prepend(mc); } }
     if (BANK) actions.append(BANK);
     host.append(actions);
-    host.append(archiveSection(r));
+    { const th = themeOf(r); const SF = window.custiaStaff14; host.classList.remove('sf14-sealed'); host.append(SF && SF.themes.includes(th) ? SF.section(r, staffCtx(r), host) : archiveSection(r)); }
     if (st.file && st.file._error && isOwn()) host.append(el('p', 'dz-warn', T('Prisoner file storage not ready: ', 'ระบบแฟ้มประวัติยังไม่พร้อม: ') + st.file._error));
   }
 
@@ -253,7 +253,7 @@
       }
       a.append(list);
       a.append(el('h2', 'dz-bar', T('SIGNATURE', 'ลงนาม')));
-      const sig = el('div', 'dz-sig'); sig.append(el('span', 'dz-warden', theme === 'doctor' ? 'Chief Medical Officer' : 'Warden'), el('span', 'dz-stamp', theme === 'doctor' ? '✚ CLEARED' : 'CONFIDENTIAL'));
+      const sig = el('div', 'dz-sig'); sig.append(window.custiaStaff14 ? window.custiaStaff14.sig(r, staffCtx(r)) : el('span', 'dz-warden', theme === 'doctor' ? 'Chief Medical Officer' : 'Warden'), el('span', 'dz-stamp', theme === 'doctor' ? '✚ CLEARED' : 'CONFIDENTIAL'));
       a.append(sig);
     }
     return a;
@@ -449,6 +449,17 @@
   /* ---------- personal archive ---------- */
   const MODE_KEY = 'custia-dz-open';
   const openMode = () => 'drag'; // documents are pulled up with a finger or the mouse
+  /* Stage 14.28: staff history files + signatures (staff-files14.js) */
+  function staffCtx(r) {
+    return { theme: themeOf(r), own: isOwn(), archive: archive(), db: db(), rerender: () => render(),
+      saveArchive: async patch => {
+        const d = db(); if (!d) throw Error('Online connection not ready');
+        const a = { ...archive(), ...patch }; for (const k of Object.keys(a)) if (a[k] == null) delete a[k];
+        const q = await d.from('custia_dossier13').upsert({ character_id: r.uid, archive: a, updated_at: new Date().toISOString() }, { onConflict: 'character_id' }).select('character_id');
+        if (q.error) throw q.error; if (!q.data?.length) throw Error('Not authorized to edit this file');
+        st.file = { ...(st.file || {}), archive: a };
+      } };
+  }
   function archiveSection(r) {
     const sec = el('section', 'dz-archive'); sec.setAttribute('data-no-translate', '');
     const head = el('div', 'dz-archhead');
@@ -654,6 +665,7 @@
     if (prefs.likes.length || prefs.dislikes.length) archiveData.prefs = prefs;
     const cases = [];
     for (let i = 0; i < 5; i++) { const x = { date: val(fd.get(`case${i}_date`)), charge: val(fd.get(`case${i}_charge`)), verdict: val(fd.get(`case${i}_verdict`)) }; if (x.date || x.charge || x.verdict) cases.push(x); }
+    { const keep = archive(); for (const k of ['staff', 'sig']) if (keep[k] != null) archiveData[k] = keep[k]; }
     const payload = { character_id: r.uid, archive: archiveData, criminal: { cases, sentence: val(fd.get('sentence')) }, theme_title: val(fd.get('theme_title')) || null, updated_at: new Date().toISOString() };
     const old = st.file?.theme_path || null; let path = old;
     const file = fd.get('theme');

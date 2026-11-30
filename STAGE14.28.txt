@@ -1,0 +1,27 @@
+STAGE 14.28 — Staff history files by role + signatures (includes 14.27 + 14.26)
+
+HISTORY FILES (replace the prisoner "Personal archive" for staff)
+- Doctor  : Employee file — drag a side tab left to pull a page out. Background / Education /
+            Outside ties / Work history / Reason. PROTECTED PERSON seal. Everyone can read.
+- Guard   : Hologram ID badge — hold the fingerprint pad to scan, panels decrypt in.
+            Same 5 sections. Everyone can read.
+- Teacher : Diary. Public pages (everyone): Birthday / Graduated from / Why I teach.
+            Secret pages (owner + Teacher, Doctor, Guard, Clairvoyant, Judge):
+            Background / Outside ties / Work history / Private note.
+- Manager : Sealed envelope for everyone else. Owner + Manager, Clairvoyant, Judge turn the
+            safe dial to open the vault: real name, background, criminal records, sentence, notes.
+            For others the Information / Skills on the file are blurred too.
+- Owners get "✎ Edit …" buttons under each file.
+
+SIGNATURES (every character file, SIGNATURE box)
+- Left: owner signature — ✍ write with finger/mouse, ⬆ upload an image (white background removed), Remove.
+- Right: CONFIRMED BY Gel cy. Deer (Clairvoyant).
+
+DATABASE (already applied: custia_staff_files14)
+- custia_staff_private14 + custia_staff14_get / _set / _can_see — secret data is only sent to
+  people allowed to see it.
+- Managers' dossier rows are now readable only by owner / Manager / Clairvoyant / Judge.
+- Public staff fields + signature live in custia_dossier13.archive (staff, sig). EDIT FILE keeps them.
+
+Files: staff-files14.js, staff-files14.css, rel-roles14.js, rel-roles14.css, dossier13.js,
+       database.html, sig-gel.png
