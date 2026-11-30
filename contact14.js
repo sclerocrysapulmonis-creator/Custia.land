@@ -1,7 +1,7 @@
 /* CUSTIA Stage 14.13 — "Contact owner" opens the message-request dialog right on the character file
    (no page change). Flow: contact owner → send request (+ optional introduction) → the owner gets an
    on-screen request popup → accept → chat opens in Mail. Uses the existing custia_mail_* functions. */
-import { rpc } from './mail-notifications948.js?v=0962';
+import { rpc } from './mail-notifications948.js?v=1415';
 
 const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

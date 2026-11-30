@@ -44,3 +44,5 @@ html[data-personnel=doctor] body #mail #messages[data-ch] .bubble.mine:not(.ic):
 html[data-personnel=doctor] body #mail #messages[data-ch] .bubble.ic:not(.mine):not(.deleted){background:#ffffff!important;color:#1A1A1A!important;border:1px solid #D9D9D9!important}
 html[data-personnel=doctor] body #mail #messages[data-ch] .bubble.ic.mine:not(.deleted){background:#F2DFDF!important;color:#1A1A1A!important;border:1px solid #e2b5b5!important}
 html[data-personnel=doctor] body #mail #messages[data-ch] .bubble:not(.deleted) small{color:inherit!important;opacity:.7}
+
+#mail .mail-fallback{margin:16px;padding:16px;border:2px solid #e0002a;border-radius:12px;background:#fff;color:#111;font:14px/1.5 system-ui,sans-serif}#mail .mail-fallback pre{white-space:pre-wrap;font-size:12px;background:#f3f3f3;padding:8px;border-radius:8px;max-height:140px;overflow:auto}#mail .mail-fallback button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#e0002a;color:#fff;font-weight:700}

@@ -1,0 +1,17 @@
+CUSTIA — STAGE 14.15
+MAIL
+ - Mail page no longer waits forever for the sign-in check (4 s timeout + saved-session fallback).
+ - If Mail still fails to load, a red box shows the error and a Reload button (send a screenshot of it).
+ - "Open chat" after accepting a request now opens that exact chat (mail.html?conversation=…).
+ - Cache refresh: every page now loads mail-notifications948.js?v=1415 / mail0963.js?v=1415.
+ - Owner (out of character) / OC (in character) tabs inside each chat as before.
+PRISONER HEALTH
+ - Call doctor: tap a body part, then choose what happened there: Bleeding / Broken / Bruise / Pain / Burning / Itch.
+   Prisoner chooses the PAIN LEVEL (1–5); blood loss is calculated by the server and cannot be chosen.
+ - Doctor: START TREATMENT runs minigames picked from the injuries; higher pain level = harder:
+   Bleeding -> stitch the wound (level 4–5: surgery first) · Broken -> instruments in order + splint/bandage
+   Bruise -> ointment + bandage · Burning -> ointment + medicine · Pain / Itch -> choose the right medicine.
+ - Every mistake = +1% blood loss and −1 health on the server. Health never goes below 1 (no death).
+ - After the games a suggested health is filled in; press MARK TREATED to save.
+Database: custia_health_calls14 got conditions, pain_level, mistakes; new RPCs custia_health14_call2, custia_health14_mistake (applied).
+Upload every file in this zip (overwrite). New file: health-games14.js.

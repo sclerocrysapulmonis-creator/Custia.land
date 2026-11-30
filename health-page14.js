@@ -2,21 +2,21 @@
 (function () {
   const B = document.body; if (!B.classList.contains('h14-page')) return;
   const H = document.documentElement, api = window.custiaHealth14; if (!api) return;
-  const { PARTS, partName, silhouette, call } = api;
+  const { PARTS, partName, condName, LEVELS, silhouette, call } = api;
   const T = (en, th) => (H.lang === 'th' ? th : en);
   const role = () => H.dataset.personnel || '';
   const doctor = () => role() === 'doctor';
   const viewer = () => ['doctor', 'guard', 'teacher', 'clairvoyant'].includes(role());
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const S = { calls: [], ward: [], map: {}, sel: null, q: '' };
+  const S = { calls: [], ward: [], map: {}, sel: null, q: '', sug: {} };
   const want = new URLSearchParams(location.search).get('call');
   if (want) S.sel = { type: 'call', id: want };
 
   function texts() { document.querySelectorAll('[data-en]').forEach(n => { const t = H.lang === 'th' ? n.dataset.th : n.dataset.en; if (t && n.textContent !== t) n.textContent = t; }); }
 
   async function loadWard() {
-    const db = await (async () => window.custia093db || (await import('./mail-notifications948.js?v=0962')).db)();
+    const db = await (async () => window.custia093db || (await import('./mail-notifications948.js?v=1415')).db)();
     const r = await db.from('custia_characters').select('id,alias,name,number,registry_type').eq('registry_type', 'prisoner');
     S.ward = (r.data || []).filter(x => x.registry_type === 'prisoner' || !x.registry_type);
     try { S.map = (await call('custia_health14_list')) || {}; } catch { S.map = {}; }
@@ -71,20 +71,35 @@
     info.append(el('p', 'k', T('PATIENT · ', 'ผู้ป่วย · ') + nameOf(w)), pct, el('p', 'sub', T('OVERALL HEALTH', 'สุขภาพโดยรวม') + (c ? ' · ' + ST(c.status) : '')));
     if (c) {
       const rows = el('div', 'hp-rows');
-      for (const k of c.parts || []) { const p = el('p'); p.append(el('span', '', partName(k)), el('b', '', T('injured', 'บาดเจ็บ'))); rows.append(p); }
+      for (const k of c.parts || []) { const p = el('p'); p.append(el('span', '', partName(k)), el('b', '', c.conditions?.[k] ? condName(c.conditions[k]) : T('injured', 'บาดเจ็บ'))); rows.append(p); }
+      if (c.pain_level) { const p = el('p'); p.append(el('span', '', T('Pain level', 'ระดับความเจ็บ')), el('b', '', c.pain_level + ' · ' + T(LEVELS[c.pain_level - 1][0], LEVELS[c.pain_level - 1][1]))); rows.append(p); }
+      if (c.mistakes) { const p = el('p'); p.append(el('span', '', T('Treatment mistakes', 'พลาดระหว่างรักษา')), el('b', '', String(c.mistakes))); rows.append(p); }
       const p = el('p'); p.append(el('span', '', T('Blood loss', 'เสียเลือด')), el('b', '', (c.blood_loss || 0) + '%')); rows.append(p);
       info.append(rows);
       if (c.pain) info.append(el('p', 'hp-pain', c.pain));
     }
     const msg = el('p', 'hp-msg'); msg.setAttribute('role', 'status');
     if (doctor()) {
-      const set = el('div', 'hp-set'); const lab = el('label', '', T('SET HEALTH', 'ตั้งค่าสุขภาพ') + ' · ' + h + '%'); lab.htmlFor = 'hp-range';
-      const rg = el('input'); rg.type = 'range'; rg.id = 'hp-range'; rg.min = 0; rg.max = 100; rg.value = h;
+      const set = el('div', 'hp-set'); const lab = el('label', '', T('SET HEALTH', 'ตั้งค่าสุขภาพ') + ' · ' + ((c && S.sug[c.id]) || h) + '%'); lab.htmlFor = 'hp-range';
+      const rg = el('input'); rg.type = 'range'; rg.id = 'hp-range'; rg.min = 1; rg.max = 100; rg.value = (c && S.sug[c.id]) || h;
       rg.oninput = () => { lab.textContent = T('SET HEALTH', 'ตั้งค่าสุขภาพ') + ' · ' + rg.value + '%'; fig.querySelector('.h14-sil').style.setProperty('--h', rg.value + '%'); pct.firstChild.textContent = rg.value; };
       set.append(lab, rg); info.append(set);
       const btns = el('div', 'hp-btns');
       const run = async (fn, okText) => { btns.querySelectorAll('button').forEach(x => x.disabled = true); msg.textContent = T('Saving…', 'กำลังบันทึก…'); try { const r = await fn(); msg.textContent = r === 'unavailable' ? T('This call is no longer open.', 'คำขอนี้ปิดไปแล้ว') : okText; await refresh(); } catch (e) { msg.textContent = e.message; btns.querySelectorAll('button').forEach(x => x.disabled = false); } };
       if (c && c.status === 'open') { const t = el('button', 'hp-btn', T('TAKE CASE', 'รับเคส')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_take', { p_call: c.id }), T('Case taken. The prisoner sees that you are on the way.', 'รับเคสแล้ว นักโทษจะเห็นว่าหมอกำลังมา')); btns.append(t); }
+      if (c && (c.status === 'open' || c.status === 'taken') && window.custiaHealthGames) {
+        const g = el('button', 'hp-btn go', S.sug[c.id] ? T('TREAT AGAIN ▶', 'รักษาอีกครั้ง ▶') : T('START TREATMENT ▶', 'เริ่มรักษา ▶')); g.type = 'button';
+        g.onclick = async () => {
+          if (c.status === 'open') { try { await call('custia_health14_take', { p_call: c.id }); c.status = 'taken'; } catch (e) { msg.textContent = e.message; return; } }
+          S.busy = true;
+          window.custiaHealthGames.start(c, {
+            onMistake: () => call('custia_health14_mistake', { p_call: c.id }),
+            onDone: r => { S.sug[c.id] = r.health; c.blood_loss = r.blood; c.mistakes = (c.mistakes || 0) + r.mistakes; },
+            onClose: () => { S.busy = false; refresh(); }
+          });
+        };
+        btns.append(g);
+      }
       if (c && (c.status === 'open' || c.status === 'taken')) { const t = el('button', 'hp-btn', T('MARK TREATED ✚', 'รักษาแล้ว ✚')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_treat', { p_call: c.id, p_health: +rg.value }), T('Treated. Health saved.', 'รักษาแล้ว บันทึกสุขภาพเรียบร้อย')); btns.append(t); }
       else { const t = el('button', 'hp-btn', T('SAVE HEALTH', 'บันทึกสุขภาพ')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_set', { p_character: w.id, p_health: +rg.value }), T('Health saved.', 'บันทึกสุขภาพแล้ว')); btns.append(t); }
       const f = el('a', 'hp-btn alt', T('OPEN FILE', 'เปิดแฟ้ม')); f.href = 'database.html?character=' + encodeURIComponent(w.id); btns.append(f);
@@ -105,9 +120,9 @@
     return true;
   }
   function draw() { texts(); if (locked()) return; drawCalls(); drawWard(); drawPatient(); stat(); }
-  async function refresh() { if (!viewer()) { draw(); return; } await Promise.all([loadWard(), loadCalls()]); if (!S.sel && S.calls[0]) S.sel = { type: 'call', id: S.calls[0].id }; draw(); }
+  async function refresh() { if (S.busy) return; if (!viewer()) { draw(); return; } await Promise.all([loadWard(), loadCalls()]); if (!S.sel && S.calls[0]) S.sel = { type: 'call', id: S.calls[0].id }; draw(); }
   $('hp-q').addEventListener('input', e => { S.q = e.target.value.trim(); drawWard(); });
-  window.addEventListener('custia-health14-calls', e => { const n = JSON.stringify((e.detail || []).map(c => c.id + c.status)); if (n !== S.sig) { S.sig = n; S.calls = e.detail || []; draw(); } });
+  window.addEventListener('custia-health14-calls', e => { const n = JSON.stringify((e.detail || []).map(c => c.id + c.status)); if (n !== S.sig && !S.busy) { S.sig = n; S.calls = e.detail || []; draw(); } });
   new MutationObserver(() => refresh()).observe(H, { attributes: true, attributeFilter: ['data-personnel', 'lang'] });
   draw(); setTimeout(refresh, 300); setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 })();

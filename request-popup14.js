@@ -1,6 +1,6 @@
 /* CUSTIA Stage 14.13 — on-screen popup for incoming message requests (any page with the MAIL button).
    Listens to 'custia-mail-request' from mail-notifications948.js. Accept / Decline right in the popup. */
-import { rpc } from './mail-notifications948.js?v=0962';
+import { rpc } from './mail-notifications948.js?v=1415';
 const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const KEY = 'custia.reqpop14';
@@ -28,7 +28,7 @@ window.addEventListener('custia-mail-request', e => {
       const x = await rpc('request_reply', { p_request: r.id, p_action: action });
       if (action === 'accept' && !['expired', 'unavailable', 'invalid_action'].includes(x?.status)) {
         msg.textContent = T('Accepted. You can chat now.', 'ตอบรับแล้ว เริ่มคุยได้เลย');
-        row.replaceChildren(); const a = el('a', 'rq14-btn is-main', T('Open chat →', 'เปิดแชท →')); a.href = 'mail.html'; row.append(a, mk(T('Close', 'ปิด'), '', done));
+        row.replaceChildren(); const a = el('a', 'rq14-btn is-main', T('Open chat →', 'เปิดแชท →')); a.href = 'mail.html' + (x?.conversation_id ? '?conversation=' + encodeURIComponent(x.conversation_id) + '&name=' + encodeURIComponent(r.player_name || '') : ''); row.append(a, mk(T('Close', 'ปิด'), '', done));
       } else if (action === 'decline') { msg.textContent = T('Declined.', 'ปฏิเสธแล้ว'); setTimeout(done, 1200); }
       else { msg.textContent = x?.status === 'expired' ? T('This request has expired.', 'คำขอนี้หมดอายุแล้ว') : T('This request is no longer available.', 'คำขอนี้ใช้ไม่ได้แล้ว'); setTimeout(done, 2000); }
       window.dispatchEvent(new Event('custia-mail-refresh'));

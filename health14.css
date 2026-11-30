@@ -61,3 +61,11 @@ html body a.d14-fab{position:fixed;right:16px;bottom:calc(150px + env(safe-area-
 @media (max-width:600px){html body #records>.windowbar>button.h14-navcall{font-size:0!important;padding:0 12px!important;min-width:44px;justify-content:center}html body #records>.windowbar>button.h14-navcall::before{content:'✚';font-size:16px}}
 html body #gallery button.db13-card{position:relative!important}
 .db13-card>.h14-badge{top:clamp(14px,2vw,26px);right:clamp(12px,2vw,22px)}
+.h14-conds{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:14px;background:#fff;border:1.5px solid #B71C1C}
+.h14-conds[hidden]{display:none}
+.h14-condk{flex-basis:100%;margin:0 0 2px;font-size:10px;letter-spacing:.2em;color:#7A0D0D}
+.h14-dlg .h14-cond,.h14-dlg .h14-chip2{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #1A1A1A;font:600 12px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;display:inline-flex;align-items:center;color:#1A1A1A}
+.h14-dlg .h14-cond[aria-pressed=true]{background:#B71C1C;border-color:#B71C1C;color:#F4EFEC}
+.h14-dlg .h14-cond.is-rm{border-style:dashed;color:#7A0D0D;border-color:#7A0D0D}
+.h14-dlg .h14-chip2{background:#B71C1C;border-color:#B71C1C;color:#F4EFEC;min-height:32px;font-size:11px}
+.h14-dlg .h14-cond:focus-visible,.h14-dlg .h14-chip2:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px}
