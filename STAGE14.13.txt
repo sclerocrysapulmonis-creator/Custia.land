@@ -1,0 +1,11 @@
+CUSTIA — STAGE 14.13
+1) Contact owner (database profile): opens an in-page request dialog (contact14.js).
+   contact_owner -> write introduction -> request_send. If a chat already exists: "Open chat in Mail".
+2) Incoming requests pop up on screen immediately with ACCEPT / DECLINE / LATER (request-popup14.js,
+   driven by mail-notifications948.js). Accept opens the chat.
+3) Navigation (nav14.js): sticky bar on the character profile with BACK + name + CONTACT OWNER;
+   phone/browser back gesture and Esc close the profile instead of leaving the page.
+4) Tablet / iPad (tablet-fix14.css on index + portal): home shortcut labels no longer cut;
+   Manager monolith moved off the title; LOG OUT readable in every role (Manager was white-on-white).
+Upload all files, overwriting. No database changes in this stage.
+Prison Doctor (310): design only — not coded yet, waiting for approval.

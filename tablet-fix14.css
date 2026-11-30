@@ -1,0 +1,16 @@
+/* CUSTIA Stage 14.13 — tablet / iPad fixes (all role themes) */
+/* Home: five shortcut tiles no longer cut their labels (LEADERBOARD, ANNOUNCEMENTS) on tablets */
+@media (min-width:601px) and (max-width:1366px){
+  html body #tab14 nav.t14-nav.t14-nav a{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:10px 4px!important;min-width:0!important;text-align:center}
+  html body #tab14 nav.t14-nav.t14-nav a span{font-size:clamp(11px,1.25vw,15px)!important;letter-spacing:.04em!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%}
+  html body #tab14 nav.t14-nav.t14-nav a svg{flex:none;width:clamp(22px,2.6vw,30px)!important;height:auto!important}
+}
+/* Manager home: the monolith no longer covers the "PRISONERS OF CUSTIA" title on tablets */
+@media (min-width:761px) and (max-width:1366px){
+  html[data-personnel=manager] body.r14 #home .r14-hero{left:auto!important;right:clamp(12px,3vw,40px)!important;margin-left:0!important;width:min(30vw,380px)!important}
+  html[data-personnel=manager] body.r14 #home .t14-title{position:relative;z-index:4}
+}
+/* Portal: LOG OUT text stays readable in every role colour */
+html[data-personnel]:root body .pf13 #logout#logout{color:var(--r-accent-ink,#fff)!important}
+html[data-personnel=manager]:root body .pf13 #logout#logout,html[data-personnel=manager]:root body .pf13 button.pf13-logout.pf13-logout{background:#f2f1ef!important;color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;transition:background-color .2s,transform .2s!important}
+html[data-personnel=clairvoyant] body .pf13 #logout#logout{color:#fffdf8!important}
