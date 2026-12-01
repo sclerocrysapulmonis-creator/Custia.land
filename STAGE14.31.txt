@@ -1,0 +1,7 @@
+STAGE 14.31 — Relationships with staff
+- "Add Relationship" now lists prisoners AND staff (Guard, Teacher, Doctor, Manager), shown as
+  "Dasius (Guard)", "SCART (Doctor)", "111 · Sanguis (Manager)".
+- Clairvoyants and Judges are never in the list, and the server refuses them too
+  (DB already applied: custia_rel_no_judge_target14).
+- Roommates stay prisoners-only.
+Files: dossier13.js, database.html

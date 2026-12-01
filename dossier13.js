@@ -367,8 +367,12 @@
     return box;
   }
   const ROOM_KEY = 'custia.archives.v07';
-  const allRecords = () => (window.custiaAllRecords || records || []).filter(x => x.uid && x.kind !== 'personnel');
-  const findRecord = (q) => { q = val(q).toLowerCase(); if (!q) return null; const list = allRecords(); return list.find(x => (x.id + ' · ' + x.alias).toLowerCase() === q) || list.find(x => String(x.id).toLowerCase() === q) || list.find(x => String(x.alias || '').toLowerCase() === q) || null; };
+  /* Stage 14.31: relationships can link to any rank except Clairvoyant and Judge */
+  const NO_REL = /^(clairvoyant|judge)$/i;
+  const rankOf = x => String(x.onlineRow?.character_class || x.Role || x.Class || 'Prisoner');
+  const allRecords = () => (window.custiaAllRecords || records || []).filter(x => x.uid && (x.kind !== 'personnel' || !NO_REL.test(rankOf(x))) && !NO_REL.test(rankOf(x)));
+  const relLabel = x => (x.id ? x.id + ' · ' : '') + (x.alias || x.name || '') + (x.kind === 'personnel' || rankOf(x) !== 'Prisoner' ? ' (' + rankOf(x) + ')' : '');
+  const findRecord = (q) => { q = val(q).toLowerCase(); if (!q) return null; const list = allRecords(); return list.find(x => relLabel(x).toLowerCase() === q) || list.find(x => (x.id + ' · ' + x.alias).toLowerCase() === q) || list.find(x => String(x.id).toLowerCase() === q) || list.find(x => String(x.alias || '').toLowerCase() === q) || null; };
   async function relRpc(action, other, extra = {}) {
     const d = db(); if (!d) throw Error('Online connection not ready');
     const q = await d.rpc('custia_rel_change', { p_character: st.uid, p_other: other, p_action: action, p_kind: extra.kind || 'Friend', p_label: extra.label || '', p_color: extra.color || '#9a9a9a', p_note: extra.note || '', p_pos: null });
@@ -396,11 +400,11 @@
     const box = el('fieldset', 'dz-edsec'); form.append(box);
     const status = el('p', 'dz-edstatus'); status.setAttribute('role', 'status');
     const list = el('datalist'); list.id = 'dz-prisoners';
-    for (const x of allRecords()) if (x.uid !== r.uid) { const o = el('option'); o.value = x.id + ' · ' + (x.alias || x.name); list.append(o); }
+    for (const x of allRecords()) if (x.uid !== r.uid && (mode !== 'room' || rankOf(x) === 'Prisoner')) { const o = el('option'); o.value = relLabel(x); list.append(o); }
     const field = (label, input) => { const l = el('label', 'dz-field'); l.append(el('span', '', label), input); box.append(l); return input; };
     const save = el('button', 'dz-solid', T('SAVE', 'บันทึก')); save.type = 'submit';
     if (mode === 'add') {
-      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = T('Prisoner number or name', 'หมายเลขหรือชื่อนักโทษ'); field(T('PRISONER', 'นักโทษ'), who); box.append(list);
+      const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = T('Number or name (prisoner or staff)', 'หมายเลขหรือชื่อ (นักโทษหรือบุคลากร)'); field(T('CHARACTER', 'ตัวละคร'), who); box.append(list);
       const kinds = el('div', 'dz-kinds'); let kind = 'Friend';
       for (const k of ['Friend', 'Lover', 'Enemy', 'Other']) { const b = btn('dz-kind', ({ Friend: T('Friend', 'เพื่อน'), Lover: T('Lover', 'คนรัก'), Enemy: T('Enemy', 'ศัตรู'), Other: T('Another', 'อื่น ๆ') })[k], () => { kind = k; kinds.querySelectorAll('button').forEach(n => n.setAttribute('aria-pressed', String(n === b))); custom.parentElement.hidden = color.parentElement.hidden = k !== 'Other'; }); b.style.setProperty('--glow', KIND[k]); b.setAttribute('aria-pressed', String(k === kind)); kinds.append(b); }
       box.append(kinds);
@@ -425,7 +429,7 @@
       const draw = () => { ul.replaceChildren(); mates.forEach((k, i) => { const m = allRecords().find(x => x.uid === k); const row = el('div', 'dz-materow'); row.append(el('span', '', m ? m.id + ' · ' + m.alias : k), btn('dz-ghost', '×', () => { mates.splice(i, 1); draw(); })); ul.append(row); }); if (!mates.length) ul.append(el('p', 'dz-k', T('No roommates yet.', 'ยังไม่มีรูมเมท'))); };
       draw(); box.append(ul);
       const who = el('input'); who.setAttribute('list', 'dz-prisoners'); who.placeholder = T('Prisoner number or name', 'หมายเลขหรือชื่อนักโทษ'); field(T('ADD ROOMMATE (max 3)', 'เพิ่มรูมเมท (สูงสุด 3 คน)'), who); box.append(list);
-      box.append(btn('dz-ghost', T('+ ADD', '+ เพิ่ม'), () => { const o = findRecord(who.value); if (!o || o.uid === r.uid || mates.includes(o.uid)) { status.textContent = T('Select a new prisoner.', 'เลือกนักโทษคนใหม่'); return; } if (mates.length >= 3) { status.textContent = T('Max 3 roommates.', 'รูมเมทได้สูงสุด 3 คน'); return; } mates.push(o.uid); who.value = ''; status.textContent = ''; draw(); }));
+      box.append(btn('dz-ghost', T('+ ADD', '+ เพิ่ม'), () => { const o = findRecord(who.value); if (!o || o.uid === r.uid || mates.includes(o.uid) || rankOf(o) !== 'Prisoner') { status.textContent = T('Select a new prisoner.', 'เลือกนักโทษคนใหม่'); return; } if (mates.length >= 3) { status.textContent = T('Max 3 roommates.', 'รูมเมทได้สูงสุด 3 คน'); return; } mates.push(o.uid); who.value = ''; status.textContent = ''; draw(); }));
       box.append(el('p', 'dz-k', T('Saved on this device only.', 'บันทึกไว้ในเครื่องนี้เท่านั้น')));
       form.onsubmit = (e) => { e.preventDefault(); try { all[r.uid] = { ...entry, roommates: mates }; localStorage.setItem(ROOM_KEY, JSON.stringify(all)); dlg.close(); render(); } catch { status.textContent = T('Browser storage unavailable.', 'ไม่สามารถบันทึกในเบราว์เซอร์ได้'); } };
     }
