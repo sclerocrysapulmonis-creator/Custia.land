@@ -91,6 +91,7 @@ textarea{font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--li
 </head>
 <body>
 <header>
+  <a class="btn" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">← CUSTIA</a>
   <h1>เซฟโซนบุคลากร</h1>
   <span class="pill" id="net"><i></i><span>กำลังเชื่อมต่อ…</span></span>
   <div class="loc" id="loc"><i></i><span>The main hall</span></div>
@@ -254,7 +255,7 @@ function renderCard(){
   card.hidden=!cardOpen;if(!cardOpen)return;
   if(state==='loading'){card.innerHTML='<h3>กำลังโหลด…</h3>';return}
   if(state==='error'){card.innerHTML=`<h3>เชื่อมต่อไม่ได้</h3><p class="note">${esc(netTxt)} ลองรีเฟรชหน้าอีกครั้ง</p>`;return}
-  if(state==='login'){card.innerHTML='<h3>เข้าสู่ระบบ</h3><p class="note">ใช้บัญชี Discord เดียวกับเว็บ Custia</p><div class="acts"><button class="btn go" data-a="login">เข้าสู่ระบบด้วย Discord</button></div>';return}
+  if(state==='login'){card.innerHTML='<h3>เข้าสู่ระบบ</h3><p class="note">ล็อกอินบัญชี Custia ก่อน แล้วกลับมาที่หน้านี้</p><div class="acts"><a class="btn go" href="portal.html" style="display:inline-flex;align-items:center;text-decoration:none">ไปหน้าล็อกอิน</a></div>';return}
   if(state==='nochar'){card.innerHTML='<h3>ยังดูแผนที่ไม่ได้</h3><p class="note">บัญชีนี้ยังไม่มีตัวละคร ลงทะเบียนตัวละครบนเว็บ Custia ก่อน</p>';return}
   if(shareFor){renderShare();return}
   if(state==='pick'){
