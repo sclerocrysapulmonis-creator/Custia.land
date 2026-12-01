@@ -1,0 +1,8 @@
+STAGE 14.33 — Guests can see Personnel + preview every personnel theme
+- Guests (not logged in) now get rank data, so the Database PERSONNEL ZONE shows Guards, Teachers,
+  Doctors, Judges, the Seven… and their themed files (DB already applied: custia_guest_records_personnel14).
+- New "THEME · …" chip (bottom-left) for guests and players without a staff rank:
+  Prisoner / Guard / Teacher / Doctor / Manager / Judge / Clairvoyant. Changes the look only — no
+  staff access. Choice is remembered on the device. Staff never see the chip.
+Files: theme-preview14.js, personnel-theme.js, and the pages that load them (announcement, database,
+health, index, leaderboard, mail, missions, online, portal, shared-database). Upload after 14.32.
