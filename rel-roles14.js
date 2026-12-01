@@ -10,7 +10,7 @@ const pic=p=>p||SIL;
 const TH=()=>document.documentElement.lang==='th';
 let ac=null;
 function blip(f1,f2,type,vol){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+.14);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.045,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)}catch(e){}}
-const SND={guard:()=>blip(880,1320,'square',.03),teacher:()=>blip(520,660,'triangle'),doctor:()=>blip(660,990,'sine'),manager:()=>blip(330,495,'sine')};
+const SND={judge:()=>{},guard:()=>blip(880,1320,'square',.03),teacher:()=>blip(520,660,'triangle'),doctor:()=>blip(660,990,'sine'),manager:()=>blip(330,495,'sine')};
 const empty=()=>`<p class="r14r-empty">${TH()?'ยังไม่มีความสัมพันธ์':'NO LINKS ON FILE'}</p>`;
 function selectable(root,theme,rels,o){
   root.addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b||!root.contains(b))return;const r=rels[+b.dataset.ri];
@@ -102,10 +102,22 @@ function manager(o){const rels=o.rels,root=document.createElement('div');root.cl
   root._replay=()=>{};
   selectable(root,'manager',rels,o);return root}
 
-const B={guard,teacher,doctor,manager};
+
+/* ---------- JUDGE: witness stand ---------- */
+function judge(o){const rels=o.rels,root=document.createElement('div');root.className='r14r r14r-judge';
+  root.innerHTML=`<div class="j-bench"><img src="${esc(pic(o.owner.portrait))}" alt=""><div class="desk"><small>THE BENCH</small><b>${esc(o.owner.name)}</b><small>${TH()?'พยานที่ถูกเรียก':'WITNESSES CALLED'}: ${rels.length}</small></div></div>
+   <div class="j-floor">${rels.map((r,i)=>`<button type="button" class="j-stand${o.sel===r.x?' is-sel':''}" data-ri="${i}" style="--c:${r.color}"><img class="bust" src="${esc(pic(r.portrait))}" alt=""><span class="box"><span class="plq">${esc(r.name)}</span><span class="no">No. ${esc(r.no)}</span><span class="rk">${esc(r.label).toUpperCase()}</span></span></button>`).join('')||empty()}</div>`;
+  const fl=root.querySelector('.j-floor');
+  root._replay=()=>{fl.querySelectorAll('.j-stand').forEach((x,i)=>{x.classList.remove('in');setTimeout(()=>x.classList.add('in'),120+i*110)})};
+  requestAnimationFrame(root._replay);
+  root.addEventListener('click',e=>{const b=e.target.closest('.j-stand');if(!b)return;fl.classList.add('focus');gavel()});
+  selectable(root,'judge',rels,o);return root}
+function gavel(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')return;const t=ac.currentTime;[0,.16].forEach(d=>{const n=ac.sampleRate*.12,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.8;s.connect(f).connect(g).connect(ac.destination);s.start(t+d)})}catch(e){}}
+
+const B={guard,teacher,doctor,manager,judge};
 let current=null;
 addEventListener('resize',()=>{if(current&&current.isConnected&&current._resize)current._resize()});
-function build(theme,o){if(!B[theme])return null;if(!document.querySelector('link[href^="rel-roles14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='rel-roles14.css?v=1';document.head.append(l)}
+function build(theme,o){if(!B[theme])return null;if(!document.querySelector('link[href^="rel-roles14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='rel-roles14.css?v=2';document.head.append(l)}
   const el=B[theme](o);current=el;return el}
 window.custiaRel14={build,themes:Object.keys(B),replay(){if(current&&current.isConnected&&current._replay)current._replay()}};
 })();

@@ -1,0 +1,21 @@
+STAGE 14.32 — Judge theme "THE COURT" + Clairvoyant has no relationships
+(cumulative: includes 14.26 → 14.31; upload this set last)
+
+JUDGE THEME (rank 172) — dark verdigris / slate / brass, green marble
+- Home: THE COURT hero with a swinging verdigris scale, marble pictures, pyramid lights JUDGE.
+- Missions "Summons of the Court", Leaderboard "The Docket" (I · II · III columns),
+  Mail (green-slate bubbles), Announcements "Orders of the Court".
+- Announcements written by a Judge open as a COURT ORDER paper (Whereas… / It is hereby ordered…,
+  green wax seal, BY ORDER OF THE COURT); popup card matches.
+- Database: Personnel zone has a rank filter ALL / JUDGE / TEACHER / DOCTOR / GUARD; judge cards
+  carry a brass ⚖ badge.
+- Judge character file: sheet in pale marble paper, "Hon." name, Z-? 172, BY ORDER OF THE COURT stamp,
+  SPEAKER music player (cone pulses while playing), Relationships = WITNESS STAND (bench on top,
+  tap a stand → spotlight + gavel), History = sealed CASE DOCKET (untie the red string, turn 5 pages).
+- Judges can create Judge characters (registry "judge", needs rank 172).
+
+RELATIONSHIPS
+- Clairvoyant: no relationships at all (tab shows "THE CLAIRVOYANT IS BOUND TO NO ONE.").
+- Judges can't be added by others; a Judge can still add others (shows on both files).
+
+DB (already applied): custia_rel_clairvoyant_none14, custia_judge_registry14.

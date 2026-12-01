@@ -16,7 +16,7 @@ const lines=v=>val(v).split(/\n/).map(x=>x.trim()).filter(Boolean);
 const SIL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125'><rect width='100' height='125' fill='#8d8a86'/><ellipse cx='50' cy='52' rx='21' ry='25' fill='#c9c5bf'/><path d='M12 125Q14 90 50 88Q86 90 88 125Z' fill='#c9c5bf'/></svg>");
 const LOGO=(hole='#fff')=>`<svg viewBox="0 0 120 120"><g fill="currentColor"><circle cx="60" cy="30" r="29"/><circle cx="30" cy="60" r="29"/><circle cx="90" cy="60" r="29"/><circle cx="60" cy="90" r="29"/></g><rect x="54" y="54" width="12" height="12" fill="${hole}"/></svg>`;
 const shortNo=r=>val(r.id)||String(parseInt(String(r.uid||'0').replace(/[^0-9]/g,'').slice(0,3)||'0',10)).padStart(3,'0');
-function css(){if(document.querySelector('link[href^="staff-files14.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='staff-files14.css?v=1';document.head.append(l)}
+function css(){if(!document.getElementById('sf14-fonts')){const f=document.createElement('link');f.id='sf14-fonts';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;600&family=Caveat:wght@500&display=swap';document.head.append(f)}if(document.querySelector('link[href^="staff-files14.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='staff-files14.css?v=2';document.head.append(l)}
 function toast(t){let e=document.querySelector('.sf14-toast');if(!e){e=document.createElement('div');e.className='sf14-toast';document.body.append(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
 let ac;function A(){try{return ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
 function tone(f1,f2,type,d=.3,v=.05){const a=A();if(!a||a.state!=='running')return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
@@ -30,7 +30,7 @@ const PUBf=()=>{const PUB={
   doctor:[['background',T('Background','ประวัติความเป็นมา')],['education',T('Education','สถานศึกษา')],['ties',T('Outside ties','ความสัมพันธ์นอกคุก')],['work',T('Work history','ประวัติการทำงาน')],['reason',T('Reason for joining','สาเหตุที่เข้าทำงาน')]],
   teacher:[['birthday',T('Birthday','วันเกิด')],['school',T('Graduated from','สถานศึกษาที่จบ')],['reason',T('Why I teach','สาเหตุที่อยากเป็นครู')]]
 };
-PUB.guard=PUB.doctor;return PUB};
+PUB.guard=PUB.doctor;PUB.judge=PUB.doctor;return PUB};
 const PRIVf=()=>({
   teacher:[['background',T('Background','ประวัติความเป็นมา')],['ties',T('Outside ties','ความสัมพันธ์นอกคุก')],['work',T('Work history','ประวัติการทำงาน')],['note',T('Private note','โน้ตส่วนตัว')]],
   manager:[['realname',T('Real name','ชื่อจริง')],['background',T('Background','ประวัติความเป็นมา')],['records',T('Criminal records (one per line: date | charge | verdict)','ประวัติอาชญากรรม (บรรทัดละคดี: วันที่ | ข้อหา | คำตัดสิน)')],['sentence',T('Sentence','บทลงโทษ')],['notes',T('Notes','บันทึกเพิ่มเติม')]]
@@ -195,6 +195,27 @@ function sig(r,ctx){css();const box=document.createElement('div');box.className=
     if(mine)a.append(editBtn(T('Remove','ลบ'),async()=>{if(!confirm(T('Remove your signature?','ลบลายเซ็น?')))return;await ctx.saveArchive({sig:null});ctx.rerender&&ctx.rerender()}))}
   return box}
 
-const B={doctor,guard,teacher,manager};
+
+/* ================= JUDGE: sealed case docket ================= */
+function judge(r,ctx){
+  const s=shell('judge',T('CASE DOCKET.','สำนวนคดี.'),'COURT OF JUDGES · PERSONNEL RECORD');const st=(ctx.archive.staff)||{};const F=PUBf().judge;
+  const nm=String(r.alias||r.name||'');const cn='CASE No. 172-'+shortNo(r).padStart(4,'0');
+  const wrap=document.createElement('div');wrap.className='jx';
+  wrap.innerHTML=`<div class="jdock"><div class="jfold" role="button" tabindex="0"><span class="cn">${esc(cn)}</span><div class="lbl"><small>COURT OF JUDGES · PERSONNEL RECORD</small><b>${esc(nm)}, Hon.</b><small>${T('SEALED BY ORDER OF THE COURT','ปิดผนึกตามคำสั่งศาล')}</small></div>
+      <div class="btns"><i></i><i></i><svg class="string" viewBox="0 0 120 120"><path d="M13 13 C60 30, 60 90, 13 107 C-20 120, -30 0, 13 13 M13 13 C80 0, 140 60, 60 70" stroke-dasharray="520" stroke-dashoffset="0"/></svg></div>
+      <div class="jwax"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.3 2.3l8.4 8.4-2.1 2.1-1.4-1.4-2.8 2.8 1.4 1.4-2.1 2.1-8.4-8.4 2.1-2.1 1.4 1.4 2.8-2.8-1.4-1.4zM4 18l6-6 2 2-6 6H4z"/></svg></div><div class="tap">${T('TAP TO UNTIE THE STRING','แตะเพื่อแกะเชือก')}</div></div>
+    <div class="jleaves">${F.map(([k,l],i)=>`<div class="jleaf" style="--r:${(i%2?1:-1)*(1+i*.6)}deg;z-index:${10-i}"><span class="corner">${esc(cn)} · p.${i+1}/${F.length}</span><h4>${esc(l).toUpperCase()}</h4><h5>${esc(l)}</h5><p>${para(st[k])}</p></div>`).join('')}
+      <div class="jnav"><button type="button" class="sf14-edit" data-tab="dz" data-a="prev">← ${T('PREV','ก่อนหน้า')}</button><button type="button" class="sf14-edit" data-tab="dz" data-a="next">${T('NEXT PAGE','หน้าถัดไป')} →</button><button type="button" class="sf14-edit" data-tab="dz" data-a="seal">${T('RESEAL','ปิดแฟ้ม')}</button></div></div></div>
+    <p class="sf14-tip">${T('Tap the folder to untie the red string, then turn the pages.','แตะแฟ้มเพื่อแกะเชือกแดง แล้วพลิกเอกสารทีละหน้า')}</p>`;
+  s.append(wrap);
+  const f=wrap.querySelector('.jfold'),L=wrap.querySelector('.jleaves'),str=wrap.querySelector('.string path'),leaves=[...L.querySelectorAll('.jleaf')];let idx=0;
+  const show=()=>leaves.forEach((l,i)=>l.classList.toggle('gone',i<idx));
+  const open=()=>{str.style.strokeDashoffset='520';tone(300,600,'triangle',.3);setTimeout(()=>{f.classList.add('open');paper();setTimeout(()=>L.classList.add('on'),450)},800)};
+  f.onclick=open;f.onkeydown=e=>{if(e.key==='Enter')open()};
+  L.querySelector('.jnav').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='next'&&idx<leaves.length-1){idx++;show();paper()}else if(a==='prev'&&idx>0){idx--;show();paper()}else if(a==='seal'){idx=0;show();L.classList.remove('on');f.classList.remove('open');setTimeout(()=>str.style.strokeDashoffset='0',400)}};
+  if(ctx.own)s.append(editBtn(T('✎ Edit case docket','✎ แก้ไขสำนวนคดี'),()=>editor(ctx,r,T('Case docket','สำนวนคดี'),F,st,savePub(ctx),T('Everyone can read this file.','ทุกคนเปิดอ่านแฟ้มนี้ได้'))));
+  return s}
+
+const B={doctor,guard,teacher,manager,judge};
 window.custiaStaff14={themes:Object.keys(B),section(r,ctx,host){css();return B[ctx.theme]?B[ctx.theme](r,ctx,host):null},sig};
 })();

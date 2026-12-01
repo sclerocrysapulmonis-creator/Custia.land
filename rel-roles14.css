@@ -114,3 +114,25 @@ html body #dossier13 .r14r button.m-pl b{color:#e8ecff!important}
 html body #dossier13 .r14r .m-sun{height:auto!important;aspect-ratio:1/1}
 html body #dossier13 .r14r .m-sun img{width:100%!important;height:100%!important;aspect-ratio:1/1;object-fit:cover!important;border-radius:50%!important}
 @media(max-width:600px){html body #dossier13 .r14r .m-sun{width:70px!important}.r14r-manager{--k:.78}}
+/* ---------- Stage 14.32 · JUDGE: witness stand ---------- */
+.r14r-judge{padding:22px 14px 30px;color:#e3e8e4;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 60px),linear-gradient(180deg,#1e2422,#151917)}
+.r14r-judge .j-bench{margin:0 auto;width:min(420px,92%);text-align:center}
+.r14r-judge .j-bench img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto -14px;border:3px solid #A89060;position:relative;z-index:2;filter:grayscale(.3)}
+.r14r-judge .desk{display:block;background:linear-gradient(180deg,#3b4a42,#24302a);border:1px solid #4a5a51;border-top:6px solid #A89060;padding:20px 12px 10px;box-shadow:0 14px 26px rgba(0,0,0,.5)}
+.r14r-judge .desk b{display:block;font:700 20px 'Cormorant Garamond',Georgia,serif;color:#C9D3CC}
+.r14r-judge .desk small{display:block;font:600 9.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.24em;color:#cdb27a}
+.r14r-judge .j-floor{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,30px) clamp(10px,2.4vw,26px)}
+#records #dossier13 .r14r button.j-stand,html body #dossier13 .r14r button.j-stand,.r14r button.j-stand{display:block!important;position:relative;width:clamp(120px,22vw,150px)!important;text-align:center;cursor:pointer;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;min-height:0!important;height:auto!important;transition:transform .35s,opacity .35s,filter .35s;opacity:0;transform:translateY(20px);text-transform:none!important;letter-spacing:normal!important}
+.r14r button.j-stand.in{opacity:1;transform:none}
+.r14r .j-stand .bust{width:74%;aspect-ratio:1;border-radius:50% 50% 8px 8px;object-fit:cover;margin:0 auto -26px;position:relative;z-index:1;border:3px solid var(--c);box-shadow:0 0 0 3px #151917}
+.r14r .j-stand .box{display:block;position:relative;z-index:2;background:linear-gradient(180deg,#465a4f 0,#2d3b33 18%,#24302a);border:1px solid #55685c;border-top:8px solid #5E7F6E;border-radius:3px 3px 0 0;padding:16px 8px 10px;box-shadow:0 12px 20px rgba(0,0,0,.5)}
+.r14r .j-stand .plq{display:block;background:linear-gradient(180deg,#d1b77e,#8e7642);color:#1a160c;font:700 13px 'Cormorant Garamond',Georgia,serif;padding:4px 6px;border-radius:2px}
+.r14r .j-stand .no{display:block;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8f9a94;margin-top:6px}
+.r14r .j-stand .rk{display:inline-block;margin-top:6px;font:700 9.5px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--c);border:1px solid var(--c);padding:1px 7px}
+.r14r .j-floor.focus .j-stand.in{opacity:.38;filter:grayscale(.8)}
+.r14r .j-floor.focus .j-stand.in.is-sel{opacity:1;filter:none;transform:translateY(-8px) scale(1.06)}
+.r14r .j-stand.is-sel::after{content:'';position:absolute;left:50%;top:-60px;width:180px;height:260px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,240,200,.28),transparent 70%);pointer-events:none;z-index:0}
+.r14r-shell[data-theme=judge] .dz-room{background:#1c211f;color:#e3e8e4;border-color:#3d4541}
+#records #dossier13 .r14r button.j-stand.in,html body #dossier13 .r14r button.j-stand.in{opacity:1;transform:none}
+#records #dossier13 .r14r .j-floor.focus button.j-stand.in,html body #dossier13 .r14r .j-floor.focus button.j-stand.in{opacity:.38;filter:grayscale(.8)}
+#records #dossier13 .r14r .j-floor.focus button.j-stand.in.is-sel,html body #dossier13 .r14r .j-floor.focus button.j-stand.in.is-sel{opacity:1;filter:none;transform:translateY(-8px) scale(1.06)}

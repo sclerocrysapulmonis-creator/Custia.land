@@ -196,3 +196,44 @@ body.db13.db13-personnel :is(.db13-filters button[aria-pressed=true]){background
 #dossier13[data-theme=doctor] .dz-gramophone .dz-tape-state{font:500 11px 'IBM Plex Mono',monospace;color:#B71C1C}
 #dossier13[data-theme=doctor] .dz-gramophone[aria-label^=Pause] .dz-gramo .g-disc{animation:dz-gspin 1.2s linear infinite;transform-origin:60px 108px}
 @keyframes dz-gspin{50%{transform:scaleX(.92)}}
+/* ===================== Stage 14.32 — Judge (172) · THE COURT ===================== */
+#dossier13[data-theme=judge]{--red:#7A2A2A;--paper:#d7ddd8;--folder:#1c211f;--mono:'IBM Plex Mono',monospace;--cond:'Cormorant Garamond',Georgia,serif;color:#e3e8e4}
+#dossier13[data-theme=judge] .dz-tab{background:#1c211f!important;color:#8f9a94!important;border:1px solid #3d4541!important;border-radius:2px 2px 0 0!important;font-family:'IBM Plex Mono',monospace!important;letter-spacing:.14em!important}
+#dossier13[data-theme=judge] .dz-tab[aria-pressed=true]{background:#5E7F6E!important;color:#0e1210!important;border-color:#5E7F6E!important}
+#dossier13[data-theme=judge] .dz-folder{background:linear-gradient(135deg,#2b3a32,#1a2420)!important;border:1px solid #3d4541;border-radius:4px!important;box-shadow:0 30px 60px rgba(0,0,0,.55)!important}
+#dossier13[data-theme=judge] .dz-foldertab{background:#d7ddd8;color:#1d2420;font-family:'IBM Plex Mono',monospace}
+#dossier13[data-theme=judge] .dz-body{background:#24302a;outline:1px solid #A89060;outline-offset:-8px}
+#dossier13[data-theme=judge] :is(.dz-bodyicon,.dz-bodycap){color:#cdb27a;fill:#cdb27a}
+#dossier13[data-theme=judge] .dz-clip{filter:sepia(.4) hue-rotate(60deg)}
+#dossier13[data-theme=judge] .dz-polaroid{background:#d7ddd8}
+#dossier13[data-theme=judge] .dz-polaroid img{filter:grayscale(.35) contrast(1.05)}
+#dossier13[data-theme=judge] .dz-polaroid figcaption{color:#3d5a4b;font-family:'IBM Plex Mono',monospace}
+#dossier13[data-theme=judge] .dz-tape{background:rgba(168,144,96,.85)}
+#dossier13[data-theme=judge] .dz-sheet{transform:none;background:#d7ddd8;color:#1d2420;border-top:10px solid #5E7F6E;border-radius:2px;box-shadow:0 6px 0 #10140f}
+#dossier13[data-theme=judge] .dz-sheethead{border-color:#1d2420}
+#dossier13[data-theme=judge] .dz-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:700!important;letter-spacing:0!important;color:#1d2420!important;text-transform:none!important}
+#dossier13[data-theme=judge] .dz-name::before{content:'Hon. ';font-style:italic;color:#3d5a4b}
+#dossier13[data-theme=judge] .dz-sub,#dossier13[data-theme=judge] .dz-class{color:#3d5a4b;font-family:'IBM Plex Mono',monospace;letter-spacing:.16em}
+#dossier13[data-theme=judge] .dz-zone{font:700 clamp(26px,3.6vw,40px) 'Cormorant Garamond',Georgia,serif;color:#3d5a4b}
+#dossier13[data-theme=judge] .dz-no{font:700 clamp(18px,2.4vw,26px) 'IBM Plex Mono',monospace;color:#7A2A2A}
+#dossier13[data-theme=judge] .dz-bar{background:#1d2420!important;color:#cdb27a!important;font-family:'IBM Plex Mono',monospace!important;letter-spacing:.2em!important}
+#dossier13[data-theme=judge] .dz-subtabs{background:#c3ccc5!important}
+#dossier13[data-theme=judge] .dz-subtabs button{color:#3d5a4b!important}
+#dossier13[data-theme=judge] .dz-subtabs button[aria-pressed=true]{background:#3d5a4b!important;color:#d7ddd8!important}
+#dossier13[data-theme=judge] .dz-card{border-color:#aab5ad;background:#e4e9e5}
+#dossier13[data-theme=judge] .dz-pref strong::before{content:'§ ';color:#A89060}
+#dossier13[data-theme=judge] .dz-stamp{font-family:'IBM Plex Mono',monospace;font-weight:700;color:#7A2A2A;border:3px double #7A2A2A;letter-spacing:.14em}
+#dossier13[data-theme=judge] .dz-stamp{font-size:0!important}
+#dossier13[data-theme=judge] .dz-stamp::after{content:'BY ORDER OF THE COURT';font-size:15px}
+/* speaker music player */
+#dossier13[data-theme=judge] .dz-tapebtn.dz-speaker{background:linear-gradient(160deg,#2e2a24,#1a1814)!important;border:1px solid #4a4234!important;border-radius:14px!important;display:flex!important;align-items:center;gap:14px;padding:12px 16px 12px 12px!important;transform:rotate(-2deg)!important;aspect-ratio:auto!important;width:min(78%,340px)!important;box-shadow:0 12px 24px rgba(0,0,0,.45)!important}
+#dossier13[data-theme=judge] .dz-grille{position:relative;flex:none;width:82px;height:82px;border-radius:50%;background:#0f0e0c;box-shadow:inset 0 0 0 5px #3a342a,inset 0 0 0 7px #14120f;display:grid;place-items:center;overflow:hidden}
+#dossier13[data-theme=judge] .dz-grille::before{content:'';position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,#1f1d19 30%,transparent 31%) 0 0/6px 6px;z-index:2}
+#dossier13[data-theme=judge] .dz-cone{width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#5a6a60 0 12%,#2b3330 13% 18%,#3b4641 19% 45%,#232a27 46% 70%,#3a443f 71%)}
+#dossier13[data-theme=judge] .dz-speaker[aria-label^=Pause] .dz-cone{animation:dzj-thump .48s ease-in-out infinite}
+@keyframes dzj-thump{0%,100%{transform:scale(1)}30%{transform:scale(1.13)}}
+#dossier13[data-theme=judge] .dz-speaker .dz-tape-shell{background:transparent!important;flex-direction:column;min-width:0;flex:1}
+#dossier13[data-theme=judge] .dz-speaker .dz-tape-label{background:linear-gradient(180deg,#c5ab72,#8e7642)!important;color:#1a160c!important;border-radius:2px;padding:6px 8px!important;display:flex;flex-direction:column;gap:3px}
+#dossier13[data-theme=judge] .dz-speaker .dz-reels{display:none!important}
+#dossier13[data-theme=judge] .dz-speaker .dz-tape-title{font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;white-space:normal}
+#dossier13[data-theme=judge] .dz-speaker .dz-tape-state{font:600 10px 'IBM Plex Mono',monospace;color:#3a2f12}

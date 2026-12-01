@@ -172,3 +172,12 @@ html body.db13 .db13-toolbar .recordtools button:empty::after{content:'PORTAL �
 html body.db13 .db13-toolbar #result:not(:empty){margin:0!important;padding:10px 14px!important;border-top:1.5px solid var(--db-line);font:11px var(--db-mono)!important;letter-spacing:.14em;color:var(--db-red)!important}
 html body.db13 .db13-toolbar #recordlist{display:none!important}
 .db13-search--merged{border-bottom:0!important;justify-content:flex-end;margin-top:12px!important}
+/* Stage 14.32 — personnel rank filter + judge cards */
+.db13-ranks{display:flex;flex-wrap:wrap;gap:8px}
+.db13-ranks[hidden]{display:none!important}
+.db13-rank{display:inline-flex!important;align-items:center;gap:8px}
+.db13-rank::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rc)}
+.db13-rank[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--rc)!important}
+#gallery button.db13-card.is-staff[data-role=judge]{border-color:#5E7F6E!important}
+#gallery button.db13-card.is-staff[data-role=judge]::after{content:'⚖';position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(20,24,22,.85);border:1px solid #A89060;color:#cdb27a;display:grid;place-items:center;font-size:15px;z-index:3}
+#gallery button.db13-card.is-staff[data-role=judge] img{filter:grayscale(.35) sepia(.15) hue-rotate(50deg)}

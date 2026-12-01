@@ -13,12 +13,12 @@ let queue=[],root=null,busy=false,uid=null;
 
 function ensurePaper(){
   if(window.custiaPaper14)return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement('script');s.src='ann-paper14.js?v=1';s.onload=res;s.onerror=res;document.head.append(s)});
+  return new Promise(res=>{const s=document.createElement('script');s.src='ann-paper14.js?v=2';s.onload=res;s.onerror=res;document.head.append(s)});
 }
-function css(){if(document.querySelector('link[href^="ann-popup14.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='ann-popup14.css?v=1';document.head.append(l)}
+function css(){if(document.querySelector('link[href^="ann-popup14.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='ann-popup14.css?v=2';document.head.append(l)}
 
-function roleOf(r){if(r.category==='Execution')return'exec';return{manager:'manager',guard:'guard',teacher:'teacher',doctor:'doctor'}[String(r.author_role||'').toLowerCase()]||'seven'}
-const KIND={exec:['EXECUTION NOTICE','ประกาศวันประหาร'],seven:['OFFICIAL NOTICE','ประกาศทางการ'],guard:['GUARD BROADCAST','ประกาศจากผู้คุม'],teacher:['CLASSROOM NEWS','ข่าวจากครู'],manager:['MANAGER ARCHIVE','ประกาศจากผู้จัดการ'],doctor:['INFIRMARY NOTICE','ประกาศจากห้องพยาบาล']};
+function roleOf(r){if(r.category==='Execution')return'exec';return{manager:'manager',guard:'guard',teacher:'teacher',doctor:'doctor',judge:'court'}[String(r.author_role||'').toLowerCase()]||'seven'}
+const KIND={court:['COURT ORDER','คำสั่งศาล'],exec:['EXECUTION NOTICE','ประกาศวันประหาร'],seven:['OFFICIAL NOTICE','ประกาศทางการ'],guard:['GUARD BROADCAST','ประกาศจากผู้คุม'],teacher:['CLASSROOM NEWS','ข่าวจากครู'],manager:['MANAGER ARCHIVE','ประกาศจากผู้จัดการ'],doctor:['INFIRMARY NOTICE','ประกาศจากห้องพยาบาล']};
 
 function render(){
   if(!queue.length){if(root){root.classList.add('out');const r=root;setTimeout(()=>r.remove(),300);root=null}return}

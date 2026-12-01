@@ -92,7 +92,7 @@
   }
 
   /* ---------- state ---------- */
-  const state = { side: 'prisoner', view: 'all', zone: '', q: '' };
+  const state = { side: 'prisoner', view: 'all', zone: '', q: '', rank: '' };
   try { Object.assign(state, JSON.parse(sessionStorage.getItem('custia-db13') || '{}')); } catch {}
   const remember = () => { try { sessionStorage.setItem('custia-db13', JSON.stringify(state)); } catch {} };
 
@@ -147,7 +147,10 @@
   search.oninput = () => { state.q = search.value.trim().toLowerCase(); draw(); };
   const count = el('span', 'db13-count');
   searchWrap.append(search, count);
-  filters.append(fLabel, zoneRow, catRow, searchWrap);
+  /* Stage 14.32: personnel rank filter — ALL / JUDGE / TEACHER / DOCTOR / GUARD */
+  const rankRow = el('div', 'db13-cats db13-ranks'); const rankBtns = {};
+  for (const [k, lab, c] of [['', 'ALL', '#A89060'], ['judge', 'JUDGE', '#7FA08E'], ['teacher', 'TEACHER', '#f0558c'], ['doctor', 'DOCTOR', '#d24a4a'], ['guard', 'GUARD', '#b07cff']]) { const b = btn('db13-rank', lab); b.style.setProperty('--rc', c); b.onclick = () => { state.rank = k; draw(); }; rankBtns[k] = b; rankRow.append(b); }
+  filters.append(fLabel, zoneRow, catRow, rankRow, searchWrap);
 
   directory.before(head, filters);
   applyTheme(themeNow());
@@ -189,7 +192,7 @@
     meta.append(el('span', '', 'C-' + pad(code)), zoneTag);
     win.append(meta);
     const plate = el('span', 'db13-plate');
-    plate.append(barcode(r.id), el('strong', 'db13-name', nameOf(r)), el('b', 'db13-num', isStaff(r) && /^(guard|doctor)$/i.test(r.Role || '') ? String(r.Role).toUpperCase() : String(r.id ?? '—')));
+    plate.append(barcode(r.id), el('strong', 'db13-name', nameOf(r)), el('b', 'db13-num', isStaff(r) && /^(guard|doctor|judge)$/i.test(r.Role || '') ? String(r.Role).toUpperCase() : String(r.id ?? '—')));
     const h = handleOf(r);
     plate.append(el('small', 'db13-handle', h || ' '));
     cap.append(win, plate);
@@ -265,7 +268,8 @@
     for (const [z, b] of Object.entries(zoneBtns)) b.setAttribute('aria-pressed', String(!seventh && state.view !== 'seven' && z === state.zone));
     npcBtn.setAttribute('aria-pressed', String(state.view === 'npc'));
     sevenBtn.setAttribute('aria-pressed', String(seventh));
-    catRow.hidden = state.side === 'personnel';
+    catRow.hidden = state.side === 'personnel'; rankRow.hidden = state.side !== 'personnel';
+    for (const [k, b] of Object.entries(rankBtns)) b.setAttribute('aria-pressed', String(k === state.rank));
     body.classList.toggle('db13-in-seven', seventh);
     body.classList.toggle('db13-personnel', state.side === 'personnel');
 
@@ -282,6 +286,7 @@
       (state.side === 'personnel' || !isSeven(r)) &&
       (state.view !== 'npc' || isNpc(r)) &&
       (!state.zone || r.Zone === state.zone) &&
+      (state.side !== 'personnel' || !state.rank || String(r.Role || r.onlineRow?.character_class || '').toLowerCase() === state.rank) &&
       match(r));
     count.textContent = pad(list.length) + ' RECORDS';
     list.forEach((r, i) => host.append(card(r, i, codes.get(r))));

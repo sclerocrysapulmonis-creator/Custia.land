@@ -47,3 +47,9 @@
 .ap14p-card.k-doctor{border-left:10px solid #a3a29e;font-family:ui-monospace,Menlo,Consolas,monospace}
 .k-doctor h3{font:700 16px/1.3 ui-monospace,Menlo,monospace}
 .k-doctor .ap14p-read{background:#2a8a74!important;color:#fff!important;border-color:#2a8a74}
+/* Judge — court order */
+.k-court{background:#1c211f;color:#e3e8e4}
+.ap14p-card.k-court{border:1px solid #3d4541;border-top:5px solid #A89060;font-family:'Cormorant Garamond',Georgia,serif}
+.k-court h3{font:700 22px/1.15 'Cormorant Garamond',Georgia,serif;color:#C9D3CC}
+.k-court .ap14p-kind{color:#cdb27a}
+.k-court .ap14p-read{background:#5E7F6E!important;color:#0e1210!important;border-color:#5E7F6E}

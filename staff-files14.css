@@ -19,7 +19,7 @@ html body .sf14-edit{display:inline-block!important;margin:12px auto 16px;border
 .sf14-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font:13px system-ui;opacity:0;transition:.3s;pointer-events:none;z-index:100005;max-width:92vw;text-align:center}
 .sf14-toast.on{opacity:1}
 /* buttons inside #records are hidden by an old rule — show ours */
-html body #dossier13 .sf14 button{display:revert!important}
+#records #dossier13 .sf14 button,html body #dossier13 .sf14 button{display:revert!important}
 html body #dossier13 .sf14 .dbody .x{display:block!important}
 /* sealed manager file: hide the public sheet details too */
 #dossier13.sf14-sealed .dz-info,#dossier13.sf14-sealed .dz-skills,#dossier13.sf14-sealed .dz-subtabs{filter:blur(8px);pointer-events:none;user-select:none}
@@ -218,3 +218,33 @@ html body #dossier13 .sf14 .diary h2{font:400 clamp(36px,9vw,52px) 'Caveat',curs
 html body #dossier13 .sf14 .vault h2{font:400 clamp(30px,6vw,52px)/1 Georgia,serif!important;color:#e3c26a!important}
 html body #dossier13 .sf14 .sf14-head h2{font:800 clamp(20px,3.4vw,30px)/1 system-ui!important;color:inherit!important}
 @media(max-width:700px){.sf14 .dseal small{font-size:10px;line-height:1.3}.sf14 .dseal svg{width:30px;height:30px}.sf14 .dseal{padding:8px 10px;gap:8px}}
+/* ---------- Stage 14.32 · JUDGE case docket ---------- */
+.sf14-judge{background:#151917}.sf14-judge .sf14-head{color:#cdb27a}
+.sf14 .jx{padding:84px 12px 24px;min-height:560px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 60px),linear-gradient(180deg,#1e2422,#151917);color:#e3e8e4}
+.sf14 .jdock{position:relative;margin:0 auto;width:min(560px,100%);min-height:calc(min(480px,88vw) / .78 + 80px)}
+.sf14 .jfold{position:relative;margin:0 auto;width:min(480px,94%);aspect-ratio:.78;background:linear-gradient(135deg,#3b5246,#253a30);border-radius:4px 16px 16px 4px;box-shadow:inset 8px 0 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.6);padding:clamp(18px,5vw,36px);cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .6s;transform-origin:left center}
+.sf14 .jfold::before{content:'';position:absolute;inset:12px 12px 12px 22px;border:1px solid rgba(205,178,122,.35);border-radius:2px 10px 10px 2px}
+.sf14 .jfold .lbl{position:relative;background:#d7ddd8;color:#1d2420;padding:12px 14px;width:min(300px,90%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sf14 .jfold .lbl small{font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.16em;display:block}
+.sf14 .jfold .lbl b{font:700 24px/1.1 'Cormorant Garamond',Georgia,serif}
+.sf14 .jfold .cn{position:absolute;right:24px;top:24px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#cdb27a}
+.sf14 .jfold .btns{position:absolute;right:30%;top:48%;width:110px;height:110px}
+.sf14 .jfold .btns i{position:absolute;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8c08a,#8e7642);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.sf14 .jfold .btns i:nth-child(1){left:0;top:0}.sf14 .jfold .btns i:nth-child(2){left:0;bottom:0}
+.sf14 .jfold .string{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.sf14 .jfold .string path{fill:none;stroke:#9b2f2f;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.sf14 .jwax{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fa08e,#3d5a4b 65%,#24382d);box-shadow:0 4px 10px rgba(0,0,0,.4);display:grid;place-items:center;color:#1c2a23}
+.sf14 .jwax svg{width:34px}
+.sf14 .jfold .tap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#cdb27a}
+.sf14 .jfold.open{transform:perspective(1400px) rotateY(-100deg);opacity:0;pointer-events:none}
+.sf14 .jleaves{position:absolute;inset:0;display:none}.sf14 .jleaves.on{display:block}
+.sf14 .jleaf{position:absolute;left:50%;top:0;width:min(480px,94%);aspect-ratio:.78;transform:translateX(-50%) rotate(var(--r));background:#d7ddd8;color:#1d2420;padding:clamp(20px,5vw,36px);box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .4s;overflow:auto}
+.sf14 .jleaf .corner{position:absolute;right:14px;top:12px;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#3d5a4b}
+.sf14 .jleaf h4{margin:14px 0 4px;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.24em;color:#3d5a4b}
+.sf14 .jleaf h5{margin:0 0 14px;font:700 32px/1 'Cormorant Garamond',Georgia,serif}
+.sf14 .jleaf p{font:17px/1.7 'Cormorant Garamond',Georgia,serif;margin:0}
+.sf14 .jleaf.gone{transform:translate(-160%,30px) rotate(-14deg);opacity:0;pointer-events:none}
+.sf14 .jnav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.sf14 .jnav .sf14-edit{margin:0!important}
+html body #dossier13 .sf14 .jleaf h5{font:700 32px/1 'Cormorant Garamond',Georgia,serif!important}
+html body #dossier13 .sf14 .jfold .lbl b{font:700 24px/1.1 'Cormorant Garamond',Georgia,serif!important;color:#1d2420!important}

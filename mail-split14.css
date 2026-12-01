@@ -99,3 +99,10 @@ html body #mail #composer > label{align-items:flex-start!important;text-align:le
 html body #mail #chat > header{flex-wrap:nowrap!important;gap:8px!important}
 html body #mail #chat > header .mp14-theme{min-width:40px;min-height:40px;font-size:18px;color:#fff;border-color:rgba(255,255,255,.6)}
 html body #mail #chat > header #block{white-space:nowrap}
+/* Stage 14.32 — Judge */
+html[data-personnel=judge] body #mail{--ms-acc:#5E7F6E;--ms-acc-ink:#0e1210;--ms-rad:3px}
+html[data-personnel=judge] body #mail #messages[data-ch] .bubble:not(.ic):not(.deleted){background:#2a302d!important;color:#e3e8e4!important;border:1px solid #3d4541!important}
+html[data-personnel=judge] body #mail #messages[data-ch] .bubble.mine:not(.ic):not(.deleted){background:#5E7F6E!important;color:#0e1210!important;border-color:#5E7F6E!important}
+html[data-personnel=judge] body #mail #messages[data-ch] .bubble.ic:not(.mine):not(.deleted){background:#d7ddd8!important;color:#1d2420!important;border:1px solid #aab5ad!important}
+html[data-personnel=judge] body #mail #messages[data-ch] .bubble.ic.mine:not(.deleted){background:#A89060!important;color:#14120c!important;border:1px solid #A89060!important}
+html[data-personnel=judge] body #mail #messages[data-ch] .bubble:not(.deleted) small{color:inherit!important;opacity:.7}

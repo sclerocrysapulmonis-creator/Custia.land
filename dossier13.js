@@ -35,7 +35,7 @@
   const val = v => String(v ?? '').trim();
   const db = () => window.custia093db || window.custiaRelationshipDB;
   // Stage 14.4: staff + The Seven files get their own look, for every viewer.
-  const themeOf = r => { const role = String(r?.Role || r?.onlineRow?.character_class || ''); if (/^guard$/i.test(role)) return 'guard'; if (/^teacher$/i.test(role)) return 'teacher'; if (/^doctor$/i.test(role) || r?.onlineRow?.registry_type === 'doctor') return 'doctor'; if (r?.onlineRow?.the_seven) return 'manager'; return ''; };
+  const themeOf = r => { const role = String(r?.Role || r?.onlineRow?.character_class || ''); if (/^guard$/i.test(role)) return 'guard'; if (/^teacher$/i.test(role)) return 'teacher'; if (/^doctor$/i.test(role) || r?.onlineRow?.registry_type === 'doctor') return 'doctor'; if (/^judge$/i.test(role) || r?.onlineRow?.registry_type === 'judge') return 'judge'; if (r?.onlineRow?.the_seven) return 'manager'; return ''; };
   const seatOf = r => { const m = String(r?.id ?? '').match(/^([1-7])\1\1$/); return m ? ['I','II','III','IV','V','VI','VII'][+m[1] - 1] : ''; };
   const LOGO = '<g fill="currentColor"><circle cx="60" cy="31" r="29"/><circle cx="31" cy="60" r="29"/><circle cx="89" cy="60" r="29"/><circle cx="60" cy="89" r="29"/></g><rect class="hole" x="52" y="52" width="16" height="16"/>';
   const BODY = '<circle cx="22" cy="11" r="10"/><path d="M8 26h28l6 30H32v40H25V62h-6v34h-7V56H2z"/>';
@@ -103,7 +103,7 @@
     // top bar + tabs
     const top = el('div', 'dz-top'); top.setAttribute('data-no-translate', '');
     const nav = el('nav', 'dz-tabs'); nav.setAttribute('aria-label', 'File sections');
-    const fileLabel = { doctor: T('MEDICAL CHART', 'ชาร์ตแพทย์'), guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
+    const fileLabel = { doctor: T('MEDICAL CHART', 'ชาร์ตแพทย์'), guard: T('PERSONNEL FILE', 'แฟ้มผู้คุม'), teacher: T('TEACHER FILE', 'แฟ้มครู'), manager: T('MANAGER FILE', 'แฟ้มผู้จัดการ'), judge: T('CASE FILE', 'แฟ้มคดี') }[theme] || T('PRISONER FILE', 'แฟ้มนักโทษ');
     const I14 = window.custiaItems14 && !theme && r.kind !== 'personnel';
     const C14 = window.custiaItems14 && theme === 'teacher';
     const G14 = window.custiaItems14?.range && theme === 'guard';
@@ -183,7 +183,7 @@
     const pol = el('figure', 'dz-polaroid'); pol.append(el('span', 'dz-tape'));
     const ph = el('div', 'dz-photo');
     if (r.portrait) { const im = new Image(); im.src = r.portrait; im.alt = 'Portrait of ' + (r.alias || r.name || ''); im.onerror = () => im.remove(); ph.append(im); }
-    pol.append(ph, el('figcaption', '', themeOf(r) === 'doctor' ? 'DR. ' + (r.alias || r.name || '—').toUpperCase() + ' — PRISON DOCTOR' : themeOf(r) === 'guard' ? 'PERSONNEL ' + (r.alias || r.name || '—').toUpperCase() + ' — GUARD' : 'SUBJECT ' + (r.alias || r.name || '—').toUpperCase() + ' — NO.' + (r.id || '—')));
+    pol.append(ph, el('figcaption', '', themeOf(r) === 'doctor' ? 'DR. ' + (r.alias || r.name || '—').toUpperCase() + ' — PRISON DOCTOR' : themeOf(r) === 'judge' ? 'HON. ' + (r.alias || r.name || '—').toUpperCase() + ' — THE BENCH' : themeOf(r) === 'guard' ? 'PERSONNEL ' + (r.alias || r.name || '—').toUpperCase() + ' — GUARD' : 'SUBJECT ' + (r.alias || r.name || '—').toUpperCase() + ' — NO.' + (r.id || '—')));
     page.append(pol);
     if (audioUrl) page.append(cassette(r));
     else if (isOwn()) page.append(btn('dz-addtape', T('+ ADD THEME (MP3)', '+ เพิ่มเพลงประจำตัว (MP3)'), openEditor));
@@ -192,7 +192,7 @@
 
   const GRAMO = '<path class="g-horn" d="M14 18c10-14 40-18 58-6 10 7 14 18 12 30-2 10-10 17-20 18-14 1-30-4-40-12C12 40 8 28 14 18z"/><path class="g-line" d="M30 20c8-6 26-8 36 0M24 32c12-8 36-8 50 2M40 14l6 40M58 12l-4 44M22 26l30 22M76 26 54 50"/><path class="g-arm" d="M60 58c14 6 24 18 26 34v8"/><ellipse class="g-disc" cx="60" cy="108" rx="44" ry="9"/><path class="g-box" d="M18 108v42l10 10h64l10-10v-42"/><path class="g-line" d="M30 124h30v24H30z M40 112l22-8"/><circle class="g-dot" cx="62" cy="104" r="4"/><path class="g-crank" d="M102 128h10"/>';
   function cassette(r) {
-    const b = btn('dz-tapebtn'); if (r && themeOf(r) === 'doctor') { b.classList.add('dz-gramophone'); b.append(svg(GRAMO, 'dz-gramo', '0 0 120 170')); } b.onclick = () => { if (audio.paused) audio.play().catch(e => alert('Cannot play: ' + e.message)); else audio.pause(); };
+    const b = btn('dz-tapebtn'); if (r && themeOf(r) === 'doctor') { b.classList.add('dz-gramophone'); b.append(svg(GRAMO, 'dz-gramo', '0 0 120 170')); } if (r && themeOf(r) === 'judge') { b.classList.add('dz-speaker'); const g = el('span', 'dz-grille'); g.append(el('span', 'dz-cone')); b.append(g); } b.onclick = () => { if (audio.paused) audio.play().catch(e => alert('Cannot play: ' + e.message)); else audio.pause(); };
     const shell = el('span', 'dz-tape-shell'), label = el('span', 'dz-tape-label');
     label.append(el('span', 'dz-tape-title', 'SIDE A · ' + (val(st.file?.theme_title) || 'THEME.MP3').toUpperCase()));
     const reels = el('span', 'dz-reels');
@@ -214,14 +214,15 @@
     const a = el('article', 'dz-sheet');
     const head = el('div', 'dz-sheethead');
     const left = el('div'); const theme = themeOf(r);
-    const subLabel = { doctor: T('STAFF CHART · PRISON DOCTOR', 'ชาร์ตบุคลากร · แพทย์เรือนจำ'), guard: T('FILE OF PERSONNEL', 'แฟ้มประวัติผู้คุม'), teacher: T('FILE OF FACULTY', 'แฟ้มประวัติครู'), manager: T('FILE OF MANAGER', 'แฟ้มประวัติผู้จัดการ') }[theme] || T('FILE OF PRISONER', 'แฟ้มประวัตินักโทษ');
+    const subLabel = { doctor: T('STAFF CHART · PRISON DOCTOR', 'ชาร์ตบุคลากร · แพทย์เรือนจำ'), guard: T('FILE OF PERSONNEL', 'แฟ้มประวัติผู้คุม'), teacher: T('FILE OF FACULTY', 'แฟ้มประวัติครู'), manager: T('FILE OF MANAGER', 'แฟ้มประวัติผู้จัดการ'), judge: T('FILE OF THE BENCH', 'แฟ้มผู้พิพากษา') }[theme] || T('FILE OF PRISONER', 'แฟ้มประวัตินักโทษ');
     left.append(el('h1', 'dz-name', r.alias || r.name || 'UNKNOWN'), el('p', 'dz-sub', st.view === 'crime' ? T('CRIMINAL RECORD', 'ประวัติอาชญากรรม') : subLabel));
     const right = el('div', 'dz-idbox');
     const ids = el('p', 'dz-ids'); if (theme === 'doctor') ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no dz-role', '310'));
+    else if (theme === 'judge') ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no dz-role', '172'));
     else if (theme === 'guard') ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no dz-role', 'GUARD'));
     else if (theme === 'manager') ids.append(el('span', 'dz-zone', seatOf(r) || 'A'), el('span', 'dz-no', '· ' + String(r.id || '—')));
     else ids.append(el('span', 'dz-zone', 'Z-' + (r.Zone || '?')), el('span', 'dz-no', String(r.id || '—')));
-    right.append(ids, el('p', 'dz-class', theme === 'doctor' ? T('MEDICAL WING · NO CRIMINAL RECORD', 'ฝ่ายการแพทย์ · ไม่มีประวัติอาชญากรรม') : theme === 'manager' ? T('THE SEVEN · SEAT ', 'THE SEVEN · ที่นั่ง ') + (seatOf(r) || '—') : 'CUSTIA · CLASSIFIED'));
+    right.append(ids, el('p', 'dz-class', theme === 'doctor' ? T('MEDICAL WING · NO CRIMINAL RECORD', 'ฝ่ายการแพทย์ · ไม่มีประวัติอาชญากรรม') : theme === 'manager' ? T('THE SEVEN · SEAT ', 'THE SEVEN · ที่นั่ง ') + (seatOf(r) || '—') : theme === 'judge' ? T('COURT OF JUDGES · BENCH 172', 'ศาลผู้พิพากษา · บัลลังก์ 172') : 'CUSTIA · CLASSIFIED'));
     head.append(left, right); a.append(head);
 
     if (st.view === 'crime') { crimeBody(a, r); }
@@ -281,13 +282,14 @@
   function relBoard(r) {
     const wrap = el('div', 'dz-relwrap');
     const tab = el('div', 'dz-foldertab'); tab.append(svg(LOGO, 'dz-logo', '0 0 120 120'), document.createTextNode('RELATIONSHIPS · ' + (r.alias || r.name || '').toUpperCase())); wrap.append(tab);
+    if (rankOf(r) === 'Clairvoyant') { const m = el('div', 'dz-relempty r14r-none'); m.textContent = T('THE CLAIRVOYANT IS BOUND TO NO ONE.', 'ผู้หยั่งรู้ไม่ผูกพันกับผู้ใด'); m.style.cssText = 'position:relative;padding:60px 20px;text-align:center;font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.2em;opacity:.8'; wrap.append(m); return wrap; }
     const rtheme = themeOf(r);
     if (window.custiaRel14 && window.custiaRel14.themes.includes(rtheme)) {
       if (!st.relSel || !st.rels.includes(st.relSel)) st.relSel = st.rels[0] || null;
       const note = el('div', 'dz-relnote');
       const rels = st.rels.map(x => { const o = recordOf(x.target); return { x, name: o?.alias || 'Unknown', no: o?.id || '???', portrait: o?.portrait || '', label: labelOf(x), color: colorOf(x), note: val(x.note) }; });
-      const sub = { guard: 'GUARD', teacher: 'TEACHER', doctor: 'PRISON DOCTOR', manager: 'MANAGER' }[rtheme];
-      const board = window.custiaRel14.build(rtheme, { owner: { name: (rtheme === 'doctor' && !/^dr\.?\s/i.test(r.alias || '') ? 'Dr. ' : '') + (r.alias || r.name || ''), sub, portrait: r.portrait || '' }, rels, sel: st.relSel, onSelect: x => { st.relSel = x; drawNote(note, r); } });
+      const sub = { guard: 'GUARD', teacher: 'TEACHER', doctor: 'PRISON DOCTOR', manager: 'MANAGER', judge: 'THE BENCH' }[rtheme];
+      const board = window.custiaRel14.build(rtheme, { owner: { name: (rtheme === 'doctor' && !/^dr\.?\s/i.test(r.alias || '') ? 'Dr. ' : rtheme === 'judge' && !/^hon\.?\s/i.test(r.alias || '') ? 'Hon. ' : '') + (r.alias || r.name || ''), sub, portrait: r.portrait || '' }, rels, sel: st.relSel, onSelect: x => { st.relSel = x; drawNote(note, r); } });
       const shell = el('div', 'r14r-shell'); shell.setAttribute('data-theme', rtheme);
       drawNote(note, r);
       const lower = el('div', 'dz-lower'); lower.append(note, roommates(r));

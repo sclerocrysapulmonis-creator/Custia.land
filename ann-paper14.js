@@ -17,15 +17,15 @@ function qr(seed){let h=String(seed).split('').reduce((a,c)=>a*31+c.charCodeAt(0
   return `<svg viewBox="-.5 -.5 22 22" fill="currentColor">${fin(0,0)}${fin(14,0)}${fin(0,14)}${r}</svg>`}
 
 
-const ROLES={seven:{label:'THE SEVEN'},exec:{label:'EXECUTION',sig:'gel'},guard:{label:'GUARD'},teacher:{label:'TEACHER'},manager:{label:'MANAGER'},doctor:{label:'DOCTOR'}};
+const ROLES={court:{label:'THE COURT'},seven:{label:'THE SEVEN'},exec:{label:'EXECUTION',sig:'gel'},guard:{label:'GUARD'},teacher:{label:'TEACHER'},manager:{label:'MANAGER'},doctor:{label:'DOCTOR'}};
 const SIGS={zellin:['sig-zellin.png','Zellin cy. Zebra','The Seven · Office of Decrees'],gel:['sig-gel.png','Gel cy. Deer','Clairvoyant · The Seven']};
 function sig(d){
   if(d.sigKey){const g=SIGS[d.sigKey];return{img:`<img class="sigimg write" src="${g[0]}" alt="${g[1]}">`,name:g[1],title:g[2]}}
   return{img:`<span class="hand signame">${esc(d.author)}</span>`,name:d.author,title:ROLES[d.role].label}}
 function roleOf(row){const r=String(row.author_role||'').toLowerCase();
   if(row.category==='Execution')return'exec';
-  return {manager:'manager',guard:'guard',teacher:'teacher',doctor:'doctor'}[r]||'seven'}
-const PRE={exec:'EXE',seven:'ANN',guard:'SEC',teacher:'EDU',manager:'INV',doctor:'INF'};
+  return {manager:'manager',guard:'guard',teacher:'teacher',doctor:'doctor',judge:'court'}[r]||'seven'}
+const PRE={court:'ORD',exec:'EXE',seven:'ANN',guard:'SEC',teacher:'EDU',manager:'INV',doctor:'INF'};
 const NAMES={Clairvoyant:'Zellin cy. Zebra',Judge:'The Court of Judges',Manager:'Office of the Manager',Guard:'Custia Guard Corps',Teacher:'Custia Faculty',Doctor:'Custia Infirmary'};
 function toDoc(row,imgUrl){const role=roleOf(row);
   const dt=row.publish_at?new Date(row.publish_at):new Date();
@@ -35,6 +35,11 @@ function toDoc(row,imgUrl){const role=roleOf(row);
     sigKey:role==='exec'?'gel':(role==='seven'&&row.author_role==='Clairvoyant'?'zellin':null)}}
 /* ---------- paper renderers ---------- */
 const R={
+court(d){const g=sig(d);const ps=paras(d.body);return`<div class="o-hd"><span>CUSTIA · COURT OF JUDGES<br>FACILITY 001</span><svg class="o-crest" viewBox="0 0 400 360"><rect x="192" y="110" width="16" height="200" fill="#3d5a4b"/><path d="M130 330h140l-20-22h-100z" fill="#3d5a4b"/><circle cx="200" cy="96" r="14" fill="#A89060"/><rect x="60" y="114" width="280" height="10" rx="5" fill="#3d5a4b"/><path d="M70 120L38 210M70 120l32 90M330 120l-32 90M330 120l32 90" stroke="#A89060" stroke-width="3" fill="none"/><path d="M28 210h84q-6 26-42 26t-42-26zM288 210h84q-6 26-42 26t-42-26z" fill="#3d5a4b"/></svg><span>ORDER No. ${esc(d.no)}<br>${esc(d.date)}</span></div>
+ <h1 class="o-title">COURT ORDER</h1><p class="o-sub">${fmt(d.title)}</p>
+ ${d.img?`<figure class="o-fig"><img src="${d.img}" alt=""></figure>`:''}
+ <div class="o-body">${ps.map((p,i)=>`<p>${i===0?'<span class="o-w">Whereas</span> ':i===ps.length-1&&ps.length>1?'<span class="o-w">It is hereby ordered</span> that ':''}${fmt(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>
+ <div class="o-foot"><div class="o-wax"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.3 2.3l8.4 8.4-2.1 2.1-1.4-1.4-2.8 2.8 1.4 1.4-2.1 2.1-8.4-8.4 2.1-2.1 1.4 1.4 2.8-2.8-1.4-1.4zM4 18l6-6 2 2-6 6H4z"/></svg></div><span class="o-stamp">BY ORDER OF THE COURT</span><div class="o-sg"><div>${g.img}</div><small>HON. JUDGE · BENCH 172</small></div></div>`},
 seven(d){const g=sig(d);return`<div class="p-top">${LOGO()}<div>Custia Correctional Facility<br>Facility / 001</div><div>Office of the Seven<br>${esc(d.kind)}</div><div>Doc no.<br>${esc(d.no)}</div></div>
  <h1 class="p-title">${esc(d.title).replace(/\s+/,'<br>')}<em>.</em></h1>
  <div class="p-grid"><aside class="p-meta"><div><b>Issued to</b>${esc(d.to||'All zones')}</div><div><b>Date of issue</b>${esc(d.date)}</div><div><b>Effective</b>${esc(d.eff||d.date)}</div><div><b>Classification</b>${esc(d.cls||'Internal')}</div></aside>
@@ -84,7 +89,7 @@ doctor(d){const g=sig(d);return`<div class="clin-board"><span class="bclip"></sp
  ${d.img?`<div class="clin-polar"><figure class="polar"><img src="${d.img}" alt=""><figcaption class="hand">Fig. 01</figcaption></figure></div>`:''}
  </div>`}
 };
-const PAPER={seven:'seven',exec:'exec',guard:'holo',teacher:'gaz',manager:'arc',doctor:'clin'};
+const PAPER={court:'court',seven:'seven',exec:'exec',guard:'holo',teacher:'gaz',manager:'arc',doctor:'clin'};
 
 /* ---------- sounds ---------- */
 function A(){try{return ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
@@ -102,7 +107,7 @@ function clip(){const a=A();if(!a)return;const t=a.currentTime,o=a.createOscilla
 
 let ov,paper,delB,cur=null;
 function build(){if(ov)return;
-  if(!document.querySelector('link[href^="ann-paper14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='ann-paper14.css?v=1';document.head.append(l)}
+  if(!document.querySelector('link[href^="ann-paper14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='ann-paper14.css?v=2';document.head.append(l)}
   ov=document.createElement('div');ov.id='ap14';ov.hidden=true;ov.setAttribute('data-no-translate','');ov.setAttribute('translate','no');
   ov.innerHTML='<div class="ov-bar"><button type="button" class="ap14-del"></button><button type="button" class="ap14-x" aria-label="Close">✕</button></div><div class="ov-scroll"><article class="paper"></article></div>';
   document.body.append(ov);paper=ov.querySelector('.paper');delB=ov.querySelector('.ap14-del');
