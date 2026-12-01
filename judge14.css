@@ -1,0 +1,35 @@
+/* CUSTIA Stage 14.39 — Judge sentence */
+#dossier13 .j14-btn,.j14-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:#1d2a24!important;color:#e9efe9!important;border:1.5px solid #7FA08E!important;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace!important;letter-spacing:.18em!important;box-shadow:0 0 0 3px rgba(127,160,142,.18)}
+#dossier13 .j14-btn:hover{background:#26372f!important}
+#dossier13 .j14-revive,.j14-revive{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#fff!important;color:#5b6b63!important;border:1.5px dashed #7FA08E!important;font:600 11.5px 'IBM Plex Mono','IBM Plex Sans Thai',monospace!important;letter-spacing:.12em!important}
+.j14-verdict{margin-top:10px;padding:10px 12px;border-radius:12px;background:#141b17;color:#e9efe9;border-left:4px solid #9b1c1c;display:flex;flex-direction:column;gap:3px;font:500 12px/1.5 'IBM Plex Mono','IBM Plex Sans Thai',monospace}
+.j14-verdict b{letter-spacing:.16em;color:#f2b8b8;font-size:11.5px}
+.j14-verdict small{opacity:.65;font-size:10.5px}
+
+dialog.j14-dlg{border:0;padding:0;background:transparent;width:min(520px,94vw);max-height:94vh;color:#e9efe9}
+dialog.j14-dlg::backdrop{background:radial-gradient(ellipse at center,rgba(10,16,13,.75),rgba(0,0,0,.92))}
+.j14-form{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(170deg,#1f2b25,#111814 70%);border:1px solid rgba(127,160,142,.35);box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:92vh;overflow:auto;font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace;text-align:left}
+.j14-hd{display:flex;flex-direction:column;gap:2px;padding-right:44px}
+.j14-hd small{font-size:10px;letter-spacing:.28em;color:#7FA08E}
+.j14-hd b{font:800 24px/1.15 'Cormorant Garamond','Noto Serif Thai',Georgia,serif;letter-spacing:.02em;color:#fff}
+.j14-x{all:unset;position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#e9efe9;font-size:20px;cursor:pointer}
+.j14-scale{color:#7FA08E;display:flex;justify-content:center;opacity:.85}.j14-scale svg{width:120px;height:70px}
+.j14-vt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(155,28,28,.18);border:1px solid rgba(220,90,90,.45)}
+.j14-k{font-size:10px;letter-spacing:.28em;color:#c9a0a0}.j14-death{font-size:14px;letter-spacing:.18em;color:#ffb3b3}
+.j14-lab{display:flex;flex-direction:column;gap:6px;font-size:10.5px;letter-spacing:.2em;color:#a9bdb2}
+.j14-in{all:unset;box-sizing:border-box;width:100%;padding:11px 12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(127,160,142,.35);color:#fff;font:400 14px/1.5 'IBM Plex Sans Thai','IBM Plex Mono',sans-serif;letter-spacing:0}
+textarea.j14-in{white-space:pre-wrap}
+.j14-in:focus{border-color:#a9d1bb;box-shadow:0 0 0 3px rgba(127,160,142,.25)}
+.j14-warn{margin:0;font:400 12px/1.6 'IBM Plex Sans Thai',sans-serif;color:#e6b3b3}
+.j14-go{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px;border-radius:12px;background:#9b1c1c;color:#fff;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.2em}
+.j14-go:disabled{opacity:.35;cursor:not-allowed}
+.j14-msg{margin:0;min-height:1em;font-size:12px;color:#ffd0d0}
+.j14-done{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center;padding:24px 4px}
+.j14-done b{font:800 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;color:#ffb3b3}
+.j14-done p{margin:0;font:400 13px/1.6 'IBM Plex Sans Thai',sans-serif;color:#d8e2dc}
+.j14-toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:2147483000;background:#1d2a24;color:#e9efe9;border:1px solid #7FA08E;padding:10px 16px;border-radius:12px;font:500 13px 'IBM Plex Sans Thai',sans-serif;opacity:0;transition:.3s}
+.j14-toast.on{opacity:1;transform:translate(-50%,0)}
+html body dialog.j14-dlg .j14-go{background:#9b1c1c!important;color:#fff!important;border:0!important;border-radius:12px!important;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace!important;letter-spacing:.2em!important;text-transform:none!important}
+html body dialog.j14-dlg .j14-go:disabled{opacity:.35!important}
+html body dialog.j14-dlg .j14-x{background:rgba(255,255,255,.08)!important;color:#e9efe9!important;border:0!important}
+.j14-verdict{text-align:left}

@@ -86,13 +86,13 @@
     const actions = host.querySelector('.dz-actions');
     let b = host.querySelector('.h14-call');
     if (isDocFile && mine.length && actions) {
-      if (!b) { b = el('button', 'h14-call'); b.type = 'button'; b.onclick = () => openCall(curRec()); actions.prepend(b); }
+      if (!b) { b = el('button', 'h14-call'); b.type = 'button'; b.dataset.tab = 'dz'; b.onclick = () => openCall(curRec()); actions.prepend(b); }
       const t = T('✚ CALL DOCTOR', '✚ เรียกหมอ'); if (b.textContent !== t) b.textContent = t;
     } else b?.remove();
     // treatment history (owner + health viewers) on every injurable file
     let hb = host.querySelector('.h14-histbtn');
     if (actions && INJ(r) && (r.onlineOwn || isViewer())) {
-      if (!hb) { hb = el('button', 'h14-histbtn'); hb.type = 'button'; hb.onclick = () => openHistory(curRec()); (b && b.nextSibling) ? actions.insertBefore(hb, b.nextSibling) : actions.prepend(hb); }
+      if (!hb) { hb = el('button', 'h14-histbtn'); hb.type = 'button'; hb.dataset.tab = 'dz'; hb.onclick = () => openHistory(curRec()); (b && b.nextSibling) ? actions.insertBefore(hb, b.nextSibling) : actions.prepend(hb); }
       const t = T('✚ TREATMENT HISTORY', '✚ ประวัติการรักษา'); if (hb.textContent !== t) hb.textContent = t;
     } else hb?.remove();
     const bar = document.querySelector('#records > .windowbar');
