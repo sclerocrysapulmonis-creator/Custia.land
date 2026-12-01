@@ -1,0 +1,11 @@
+STAGE 14.30 — Test profiles ("play as") — only for saynis.ai and pulnis_8
+- Opening the Database asks once per session: "Who are you playing as?"
+  · MY CHARACTERS (rank follows the character: Sanguis = Manager, SCART = Doctor, Mr. Stawberry = Teacher…)
+  · RANK ONLY: Judge / Clairvoyant / Manager / Doctor / Guard / Teacher / Prisoner (no rank).
+- Choosing one switches the account's rank on the site to match, then reloads.
+  Prisoner profile = no staff rank (can call a doctor, sees prisoner view).
+- A "PLAYING AS" chip (bottom-left, every page) shows the current profile; tap it to switch.
+- Other accounts never see any of this; the server refuses the switch for them.
+Files: profile14.js + every page that loads it.
+DB (already applied: custia_tester_profiles14): custia_private.role_testers,
+   custia_tester14_state(), custia_tester14_act(p_role, p_character).
