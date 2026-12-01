@@ -1,0 +1,9 @@
+STAGE 14.29 — Korean (한국어) display language
+- New card on the Account page (portal.html): LANGUAGE · ภาษา · 언어 → English / ไทย / 한국어.
+- The EN / TH buttons on every page are unchanged. While Korean is on, a small "한" tag sits next
+  to them; pressing EN or TH turns Korean off and switches to that language.
+- Korean is an automatic translation of the English page (Google Website Translator), so it needs
+  internet access to translate.google.com. Good for showing the site; wording may not be exact.
+Files: lang-ko14.js + every page that loads it (announcement, calendar, database, health, index,
+leaderboard, library, mail, minigames, missions, online, portal, shared-database, digital-board,
+secret-area). Upload this set AFTER 14.28 (database.html here already includes 14.28).
