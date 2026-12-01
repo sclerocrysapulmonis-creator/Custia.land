@@ -17,8 +17,8 @@
 
   async function loadWard() {
     const db = await (async () => window.custia093db || (await import('./mail-notifications948.js?v=1415')).db)();
-    const r = await db.from('custia_characters').select('id,alias,name,number,registry_type').eq('registry_type', 'prisoner');
-    S.ward = (r.data || []).filter(x => x.registry_type === 'prisoner' || !x.registry_type);
+    const r = await db.from('custia_characters').select('id,alias,name,number,registry_type').not('registry_type', 'in', '(clairvoyant,judge)');
+    S.ward = (r.data || []).filter(x => !['clairvoyant', 'judge'].includes(x.registry_type || 'prisoner'));
     try { S.map = (await call('custia_health14_list')) || {}; } catch { S.map = {}; }
   }
   async function loadCalls() { if (!doctor()) { S.calls = []; return; } try { S.calls = (await call('custia_health14_calls')) || []; } catch { S.calls = []; } }
@@ -31,7 +31,7 @@
   function drawCalls() {
     const box = $('hp-calls'); box.replaceChildren();
     if (!doctor()) { box.append(el('p', 'hp-empty', T('Calls are sent to a doctor only. Switch to a Doctor (310) account to answer them.', 'คำขอส่งถึงหมอเท่านั้น ใช้บัญชีหมอ (310) เพื่อรับเคส'))); return; }
-    if (!S.calls.length) { box.append(el('p', 'hp-empty', T('No calls yet. Injured prisoners press "Call doctor" on your character profile.', 'ยังไม่มีคำขอ นักโทษที่บาดเจ็บจะกด "เรียกหมอ" ที่โปรไฟล์ตัวละครของคุณ'))); return; }
+    if (!S.calls.length) { box.append(el('p', 'hp-empty', T('No calls yet. Injured prisoners press "Call doctor" on any doctor file or on their own prisoner file — every doctor gets it.', 'ยังไม่มีคำขอ นักโทษที่บาดเจ็บกด "เรียกหมอ" ได้ที่แฟ้มหมอคนไหนก็ได้ หรือแฟ้มนักโทษของตัวเอง หมอทุกคนจะได้รับแจ้งเตือน'))); return; }
     for (const c of S.calls) {
       const b = el('button', 'hp-call' + (c.status === 'open' || c.status === 'taken' ? ' is-open' : '')); b.type = 'button';
       b.setAttribute('aria-pressed', String(S.sel?.type === 'call' && S.sel.id === c.id));
@@ -83,14 +83,18 @@
       const set = el('div', 'hp-set'); const lab = el('label', '', T('SET HEALTH', 'ตั้งค่าสุขภาพ') + ' · ' + ((c && S.sug[c.id]) || h) + '%'); lab.htmlFor = 'hp-range';
       const rg = el('input'); rg.type = 'range'; rg.id = 'hp-range'; rg.min = 1; rg.max = 100; rg.value = (c && S.sug[c.id]) || h;
       rg.oninput = () => { lab.textContent = T('SET HEALTH', 'ตั้งค่าสุขภาพ') + ' · ' + rg.value + '%'; fig.querySelector('.h14-sil').style.setProperty('--h', rg.value + '%'); pct.firstChild.textContent = rg.value; };
-      set.append(lab, rg); info.append(set);
+      const restLab = el('label', '', ''); restLab.htmlFor = 'hp-rest';
+      const rest = el('input'); rest.type = 'range'; rest.id = 'hp-rest'; rest.min = 1; rest.max = 30; rest.step = 1; rest.value = 10;
+      const restTxt = () => { restLab.textContent = T('REST / RECOVERY · ', 'พักรักษา · ') + rest.value + T(' MIN', ' นาที'); }; restTxt(); rest.oninput = restTxt;
+      const restNote = el('small', 'hp-restnote', T('The patient stays INJURED and cannot call a doctor again until the rest time ends (1–30 min).', 'ผู้ป่วยจะขึ้นสถานะบาดเจ็บ และเรียกหมอซ้ำไม่ได้จนกว่าจะพักครบเวลา (1–30 นาที)'));
+      set.append(lab, rg, restLab, rest, restNote); info.append(set);
       const btns = el('div', 'hp-btns');
-      const run = async (fn, okText) => { btns.querySelectorAll('button').forEach(x => x.disabled = true); msg.textContent = T('Saving…', 'กำลังบันทึก…'); try { const r = await fn(); msg.textContent = r === 'unavailable' ? T('This call is no longer open.', 'คำขอนี้ปิดไปแล้ว') : okText; await refresh(); } catch (e) { msg.textContent = e.message; btns.querySelectorAll('button').forEach(x => x.disabled = false); } };
+      const run = async (fn, okText) => { btns.querySelectorAll('button').forEach(x => x.disabled = true); msg.textContent = T('Saving…', 'กำลังบันทึก…'); try { const r = await fn(); msg.textContent = r === 'unavailable' ? T('Another doctor already took this case, or it is closed.', 'หมอคนอื่นรับเคสนี้ไปแล้ว หรือคำขอปิดแล้ว') : okText; await refresh(); } catch (e) { msg.textContent = e.message; btns.querySelectorAll('button').forEach(x => x.disabled = false); } };
       if (c && c.status === 'open') { const t = el('button', 'hp-btn', T('TAKE CASE', 'รับเคส')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_take', { p_call: c.id }), T('Case taken. The prisoner sees that you are on the way.', 'รับเคสแล้ว นักโทษจะเห็นว่าหมอกำลังมา')); btns.append(t); }
       if (c && (c.status === 'open' || c.status === 'taken') && window.custiaHealthGames) {
         const g = el('button', 'hp-btn go', S.sug[c.id] ? T('TREAT AGAIN ▶', 'รักษาอีกครั้ง ▶') : T('START TREATMENT ▶', 'เริ่มรักษา ▶')); g.type = 'button';
         g.onclick = async () => {
-          if (c.status === 'open') { try { await call('custia_health14_take', { p_call: c.id }); c.status = 'taken'; } catch (e) { msg.textContent = e.message; return; } }
+          if (c.status === 'open') { try { const t = await call('custia_health14_take', { p_call: c.id }); if (t === 'unavailable') { msg.textContent = T('Another doctor already took this case.', 'หมอคนอื่นรับเคสนี้ไปแล้ว'); refresh(); return; } c.status = 'taken'; } catch (e) { msg.textContent = e.message; return; } }
           S.busy = true;
           window.custiaHealthGames.start(c, {
             onMistake: () => call('custia_health14_mistake', { p_call: c.id }),
@@ -100,7 +104,7 @@
         };
         btns.append(g);
       }
-      if (c && (c.status === 'open' || c.status === 'taken')) { const t = el('button', 'hp-btn', T('MARK TREATED ✚', 'รักษาแล้ว ✚')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_treat', { p_call: c.id, p_health: +rg.value }), T('Treated. Health saved.', 'รักษาแล้ว บันทึกสุขภาพเรียบร้อย')); btns.append(t); }
+      if (c && (c.status === 'open' || c.status === 'taken')) { const t = el('button', 'hp-btn', T('MARK TREATED ✚', 'รักษาแล้ว ✚')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_treat', { p_call: c.id, p_health: +rg.value, p_rest: +rest.value }), T('Treated. Health saved.', 'รักษาแล้ว บันทึกสุขภาพเรียบร้อย')); btns.append(t); }
       else { const t = el('button', 'hp-btn', T('SAVE HEALTH', 'บันทึกสุขภาพ')); t.type = 'button'; t.onclick = () => run(() => call('custia_health14_set', { p_character: w.id, p_health: +rg.value }), T('Health saved.', 'บันทึกสุขภาพแล้ว')); btns.append(t); }
       const f = el('a', 'hp-btn alt', T('OPEN FILE', 'เปิดแฟ้ม')); f.href = 'database.html?character=' + encodeURIComponent(w.id); btns.append(f);
       info.append(btns);

@@ -11,13 +11,16 @@
   const role = () => H.dataset.personnel || '';
   const isViewer = () => VIEW.includes(role());
   const isDoctor = () => role() === 'doctor';
+  // every rank can get hurt except the Clairvoyant and the Judge
+  const INJ = r => !['clairvoyant', 'judge'].includes(String(r?.registryType || 'prisoner').toLowerCase());
+  const mmss = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
   const PARTS = [
     ['head', 'Head', 'ศีรษะ', 50, 7], ['chest', 'Chest', 'หน้าอก', 50, 22], ['abdomen', 'Abdomen', 'ท้อง', 50, 36],
     ['right_arm', 'Right arm', 'แขนขวา', 22, 30], ['left_arm', 'Left arm', 'แขนซ้าย', 78, 30],
     ['right_hand', 'Right hand', 'มือขวา', 9, 52], ['left_hand', 'Left hand', 'มือซ้าย', 91, 52],
     ['right_leg', 'Right leg', 'ขาขวา', 40, 68], ['left_leg', 'Left leg', 'ขาซ้าย', 60, 68],
     ['right_foot', 'Right foot', 'เท้าขวา', 40, 95], ['left_foot', 'Left foot', 'เท้าซ้าย', 60, 95]];
-  const CONDS = [['bleeding', 'Bleeding', 'แผลเลือดออก'], ['stab', 'Stab wound', 'ถูกแทง'], ['gunshot', 'Gunshot', 'ถูกยิง'], ['fracture', 'Broken', 'หัก'], ['dislocation', 'Dislocated', 'ข้อเคลื่อน'], ['bruise', 'Bruise', 'ช้ำ'], ['pain', 'Pain', 'ปวด'], ['burning', 'Burning', 'แสบ'], ['itch', 'Itch', 'คัน'],
+  const CONDS = [['bleeding', 'Bleeding', 'แผลเลือดออก'], ['stab', 'Stab wound', 'ถูกแทง'], ['gunshot', 'Gunshot', 'ถูกยิง'], ['fracture', 'Broken', 'หัก'], ['dislocation', 'Dislocated', 'ข้อเคลื่อน'], ['bruise', 'Bruise', 'ช้ำ'], ['pain', 'Pain', 'ปวด'], ['burn', 'Burn', 'ไฟไหม้ / น้ำร้อนลวก'], ['cardiac', 'Heart stopped', 'หัวใจหยุดเต้น'], ['burning', 'Burning', 'แสบ'], ['itch', 'Itch', 'คัน'],
     ['fever', 'Fever', 'ไข้', 1], ['cough', 'Cough', 'ไอ', 1], ['phlegm', 'Phlegm', 'เสมหะ', 1], ['cold', 'Cold', 'หวัด', 1], ['allergy', 'Allergy', 'ภูมิแพ้', 1], ['stomach', 'Stomach ache', 'ปวดท้อง', 1], ['diarrhea', 'Diarrhea', 'ท้องเสีย', 1], ['constipation', 'Constipation', 'ท้องผูก', 1], ['nausea', 'Nausea', 'คลื่นไส้', 1], ['worms', 'Worms', 'พยาธิ', 1], ['muscle', 'Muscle pain', 'ปวดกล้ามเนื้อ', 1], ['joint', 'Joint pain', 'ปวดข้อ', 1], ['inflammation', 'Inflammation', 'อักเสบ', 1], ['cramps', 'Period cramps', 'ปวดประจำเดือน', 1], ['anemia', 'Anemia', 'โลหิตจาง', 1], ['weak', 'Weakness', 'อ่อนเพลีย', 1], ['anxiety', 'Anxiety', 'เครียด', 1], ['insomnia', 'Insomnia', 'นอนไม่หลับ', 1]];
   const condName = k => { const c = CONDS.find(x => x[0] === k); return c ? T(c[1], c[2]) : k; };
   const LEVELS = [['Mild', 'เล็กน้อย'], ['Moderate', 'ปานกลาง'], ['Serious', 'หนัก'], ['Severe', 'รุนแรง'], ['Critical', 'วิกฤต']];
@@ -66,7 +69,7 @@
     const r = curRec(); if (!r || !r.uid) return;
     // health chip on prisoner files
     const box = host.querySelector('.dz-idbox');
-    const h = isViewer() && r.registryType === 'prisoner' ? map[r.uid] : null;
+    const h = isViewer() && INJ(r) ? map[r.uid] : null;
     let chip = host.querySelector('.h14-chip');
     if (box && h) {
       if (!chip || chip.dataset.uid !== r.uid) { chip?.remove(); chip = el('p', 'h14-chip'); chip.dataset.uid = r.uid; chip.append(silhouette(h.health), el('span')); box.append(chip); }
@@ -76,14 +79,22 @@
       chip.classList.toggle('is-injured', !!h.injured);
     } else chip?.remove();
     // call doctor on doctor profiles
-    const isDocFile = host.dataset.theme === 'doctor' && !r.onlineOwn;
-    const mine = allRecs().filter(x => x.onlineOwn && (x.registryType || 'prisoner') === 'prisoner');
+    const mine = allRecs().filter(x => x.onlineOwn && INJ(x));
+    // every call goes to ALL doctors: the button shows on any doctor file and on your own (injurable) character's file
+    const ownPrisoner = r.onlineOwn && INJ(r);
+    const isDocFile = (host.dataset.theme === 'doctor' && !r.onlineOwn) || ownPrisoner;
     const actions = host.querySelector('.dz-actions');
     let b = host.querySelector('.h14-call');
     if (isDocFile && mine.length && actions) {
       if (!b) { b = el('button', 'h14-call'); b.type = 'button'; b.onclick = () => openCall(curRec()); actions.prepend(b); }
       const t = T('✚ CALL DOCTOR', '✚ เรียกหมอ'); if (b.textContent !== t) b.textContent = t;
     } else b?.remove();
+    // treatment history (owner + health viewers) on every injurable file
+    let hb = host.querySelector('.h14-histbtn');
+    if (actions && INJ(r) && (r.onlineOwn || isViewer())) {
+      if (!hb) { hb = el('button', 'h14-histbtn'); hb.type = 'button'; hb.onclick = () => openHistory(curRec()); (b && b.nextSibling) ? actions.insertBefore(hb, b.nextSibling) : actions.prepend(hb); }
+      const t = T('✚ TREATMENT HISTORY', '✚ ประวัติการรักษา'); if (hb.textContent !== t) hb.textContent = t;
+    } else hb?.remove();
     const bar = document.querySelector('#records > .windowbar');
     let nb = bar?.querySelector('.h14-navcall');
     if (bar && isDocFile && mine.length && document.body.classList.contains('profile-open')) {
@@ -93,18 +104,17 @@
   }
 
   /* ---------------- call doctor dialog ---------------- */
-  function openCall(doc) {
-    if (!doc) return;
-    const mine = allRecs().filter(x => x.onlineOwn && (x.registryType || 'prisoner') === 'prisoner');
+  function openCall(from) {
+    const mine = allRecs().filter(x => x.onlineOwn && INJ(x));
     document.querySelector('.h14-dlg')?.remove();
     const d = document.createElement('dialog'); d.className = 'h14-dlg'; d.setAttribute('data-no-translate', ''); d.setAttribute('aria-label', T('Call doctor', 'เรียกหมอ'));
     const picked = new Map(); let level = 2, active = null;
-    const head = el('div', 'h14-dlg-head'); head.innerHTML = CROSS; head.append(el('span', '', T('CALL DOCTOR · IN-ROLE INJURY', 'เรียกหมอ · บาดเจ็บในโรล')), el('small', '', 'DR. ' + String(doc.alias || doc.name || '').toUpperCase()));
+    const head = el('div', 'h14-dlg-head'); head.innerHTML = CROSS; head.append(el('span', '', T('CALL DOCTOR · IN-ROLE INJURY', 'เรียกหมอ · บาดเจ็บในโรล')), el('small', '', T('TO ALL DOCTORS', 'ส่งถึงหมอทุกคน')));
     const close = el('button', 'h14-x', '×'); close.type = 'button'; close.setAttribute('aria-label', T('Close', 'ปิด')); close.onclick = () => d.close(); head.append(close);
     const body = el('div', 'h14-dlg-body');
     const sel = el('select', 'h14-who'); sel.id = 'h14-who';
     for (const m of mine) sel.add(new Option((m.alias || m.name || 'Unknown') + (m.id ? ' · #' + m.id : ''), m.uid));
-    const lWho = el('label', 'h14-lab', T('INJURED PRISONER', 'นักโทษที่บาดเจ็บ')); lWho.htmlFor = 'h14-who';
+    const lWho = el('label', 'h14-lab', T('INJURED CHARACTER', 'ตัวละครที่บาดเจ็บ')); lWho.htmlFor = 'h14-who';
     const title = el('h2', 'h14-title', T('Where does it hurt?', 'เจ็บตรงไหน?'));
     const hint = el('p', 'h14-hint', T('Tap the body to mark each injured spot, or describe the pain. At least one is needed.', 'แตะจุดบนร่างกายที่บาดเจ็บ หรือเขียนอธิบายอาการปวด ต้องมีอย่างน้อยหนึ่งอย่าง'));
     const fig = el('div', 'h14-body'); fig.append(el('span', 'h14-bodyimg'));
@@ -136,17 +146,30 @@
     const msg = el('p', 'h14-msg'); msg.setAttribute('role', 'status');
     const send = el('button', 'h14-send', T('✚ CALL DOCTOR', '✚ เรียกหมอ')); send.type = 'button';
     const showStatus = async () => {
-      msg.textContent = ''; send.disabled = false;
-      try { const c = await call('custia_health14_my_call', { p_prisoner: sel.value }); if (c && c.status) { msg.textContent = c.status === 'taken' ? T('A doctor has taken your case and is on the way.', 'หมอรับเคสแล้ว กำลังมา') : T('Your call is waiting for the doctor.', 'คำขอของคุณกำลังรอหมอ'); send.disabled = true; } } catch {}
+      msg.textContent = ''; send.disabled = false; clearInterval(cdT);
+      try {
+        const c = await call('custia_health14_my_call', { p_prisoner: sel.value });
+        if (c && c.status) { msg.textContent = c.status === 'taken' ? T('A doctor has taken your case and is on the way.', 'หมอรับเคสแล้ว กำลังมา') : T('Your call is waiting for a doctor.', 'คำขอของคุณกำลังรอหมอรับเคส'); send.disabled = true; }
+        else if (c && c.cooldown_until) startCooldown(c.cooldown_until);
+      } catch (e) { /* ignore */ }
     };
+    let cdT = 0;
+    const startCooldown = until => {
+      const end = new Date(until).getTime(); clearInterval(cdT);
+      const tick = () => { const left = Math.ceil((end - Date.now()) / 1000); if (left <= 0) { clearInterval(cdT); send.disabled = false; send.textContent = T('✚ CALL DOCTOR', '✚ เรียกหมอ'); msg.textContent = ''; return; }
+        send.disabled = true; send.textContent = T('WAIT ', 'รอ ') + mmss(left); msg.textContent = T('Resting after treatment — you can call a doctor again in ', 'กำลังพักรักษาตามที่หมอสั่ง เรียกหมอได้อีกครั้งใน ') + mmss(left); };
+      tick(); cdT = setInterval(tick, 1000);
+    };
+    if (from && from.onlineOwn && mine.some(m => m.uid === from.uid)) sel.value = from.uid;
     sel.onchange = showStatus;
     send.onclick = async () => {
       if (!picked.size && !pain.value.trim()) { msg.textContent = T('Mark a spot on the body or describe the pain.', 'เลือกจุดบนร่างกายหรือเขียนอาการก่อน'); return; }
       send.disabled = true; msg.textContent = T('Sending…', 'กำลังส่ง…');
       try {
-        const r = await call('custia_health14_call2', { p_prisoner: sel.value, p_doctor: doc.uid, p_conditions: Object.fromEntries(picked), p_pain: pain.value.trim(), p_level: level });
-        const M = { sent: T('Sent. The doctor will see it right away.', 'ส่งแล้ว หมอจะเห็นทันที') + (r?.blood_loss != null ? T(' Blood loss: ', ' เสียเลือด: ') + r.blood_loss + '%' : ''), already_open: T('This prisoner already has an open call.', 'นักโทษคนนี้มีคำขอที่ยังเปิดอยู่แล้ว'), rate_limited: T('Too many calls. Try again in a few minutes.', 'ส่งบ่อยเกินไป ลองใหม่อีกครั้งในไม่กี่นาที'), not_your_prisoner: T('You can only call for your own prisoner.', 'เรียกได้เฉพาะนักโทษของคุณเอง'), not_a_doctor: T('This character is not a doctor.', 'ตัวละครนี้ไม่ใช่หมอ'), own_doctor: T('You cannot call your own doctor character.', 'เรียกหมอที่เป็นตัวละครของตัวเองไม่ได้'), empty: T('Mark a spot or describe the pain.', 'เลือกจุดหรือเขียนอาการก่อน'), too_long: T('Description is too long.', 'คำอธิบายยาวเกินไป'), sign_in: T('Please sign in.', 'กรุณาเข้าสู่ระบบ') };
+        const r = await call('custia_health14_call2', { p_prisoner: sel.value, p_doctor: null, p_conditions: Object.fromEntries(picked), p_pain: pain.value.trim(), p_level: level });
+        const M = { sent: T('Sent to every doctor. The first one to take it will come.', 'ส่งถึงหมอทุกคนแล้ว หมอที่รับเคสก่อนจะมาหา') + (r?.blood_loss != null ? T(' Blood loss: ', ' เสียเลือด: ') + r.blood_loss + '%' : ''), already_open: T('This character already has an open call.', 'ตัวละครนี้มีคำขอที่ยังเปิดอยู่แล้ว'), cooldown: T('Still resting after the last treatment.', 'ยังอยู่ในช่วงพักรักษาจากครั้งก่อน'), cannot_be_injured: T('The Clairvoyant and the Judge cannot be injured.', 'ผู้หยั่งรู้และผู้พิพากษาบาดเจ็บไม่ได้'), rate_limited: T('Too many calls. Try again in a few minutes.', 'ส่งบ่อยเกินไป ลองใหม่อีกครั้งในไม่กี่นาที'), not_your_prisoner: T('You can only call for your own prisoner.', 'เรียกได้เฉพาะนักโทษของคุณเอง'), not_a_doctor: T('This character is not a doctor.', 'ตัวละครนี้ไม่ใช่หมอ'), own_doctor: T('You cannot call your own doctor character.', 'เรียกหมอที่เป็นตัวละครของตัวเองไม่ได้'), empty: T('Mark a spot or describe the pain.', 'เลือกจุดหรือเขียนอาการก่อน'), too_long: T('Description is too long.', 'คำอธิบายยาวเกินไป'), sign_in: T('Please sign in.', 'กรุณาเข้าสู่ระบบ') };
         msg.textContent = M[r?.status] || String(r?.status || 'error');
+        if (r?.status === 'cooldown' && r.cooldown_until) startCooldown(r.cooldown_until);
         if (r?.status === 'sent') { form.classList.add('is-sent'); mapAt = 0; }
         else send.disabled = r?.status === 'already_open';
       } catch (e) { msg.textContent = e.message; send.disabled = false; }
@@ -155,10 +178,47 @@
     form.append(lWho, sel, title, hint, fig, conds, chips, lPain, pain, brow, range, note, send, msg);
     if (mine.length < 2) { lWho.hidden = true; sel.hidden = true; }
     body.append(form); d.append(head, body); document.body.append(d);
-    d.addEventListener('close', () => d.remove());
+    d.addEventListener('close', () => { clearInterval(cdT); d.remove(); });
     d.showModal(); showStatus();
   }
   window.custiaHealth14.openCall = openCall;
+
+  /* ---------------- treatment history ---------------- */
+  const fmt = t => { try { return new Date(t).toLocaleString(H.lang === 'th' ? 'th-TH' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch { return t || ''; } };
+  async function openHistory(r) {
+    if (!r || !r.uid) return;
+    document.querySelector('.h14-hdlg')?.remove();
+    const d = document.createElement('dialog'); d.className = 'h14-dlg h14-hdlg'; d.setAttribute('data-no-translate', ''); d.setAttribute('aria-label', T('Treatment history', 'ประวัติการรักษา'));
+    const head = el('div', 'h14-dlg-head'); head.innerHTML = CROSS; head.append(el('span', '', T('TREATMENT HISTORY', 'ประวัติการรักษา')), el('small', '', String(r.alias || r.name || '').toUpperCase() + (r.id ? ' · #' + r.id : '')));
+    const close = el('button', 'h14-x', '×'); close.type = 'button'; close.setAttribute('aria-label', T('Close', 'ปิด')); close.onclick = () => d.close(); head.append(close);
+    const body = el('div', 'h14-dlg-body h14-hist'); body.append(el('p', 'h14-hint', T('Loading…', 'กำลังโหลด…')));
+    d.append(head, body); document.body.append(d); d.addEventListener('close', () => d.remove()); d.showModal();
+    let list = [];
+    try { list = (await call('custia_health14_history', { p_character: r.uid })) || []; } catch (e) { body.replaceChildren(el('p', 'h14-msg', e.message)); return; }
+    body.replaceChildren();
+    const h = map[r.uid]; const st = el('div', 'h14-hstat');
+    const injured = list.some(c => c.status === 'open' || c.status === 'taken' || (c.rest_until && new Date(c.rest_until).getTime() > Date.now())) || h?.injured;
+    st.append(el('b', '', injured ? T('STATUS · INJURED', 'สถานะ · บาดเจ็บ') : T('STATUS · STABLE', 'สถานะ · ปกติ')), el('span', '', T('TREATMENTS ', 'การรักษา ') + list.filter(c => c.status === 'treated').length + ' · ' + T('CALLS ', 'คำขอ ') + list.length));
+    st.classList.toggle('is-injured', !!injured); body.append(st);
+    if (!list.length) { body.append(el('p', 'h14-hint', T('No treatment records yet.', 'ยังไม่มีประวัติการรักษา'))); return; }
+    const STAT = { open: T('WAITING', 'รอหมอ'), taken: T('IN TREATMENT', 'กำลังรักษา'), treated: T('TREATED', 'รักษาแล้ว') };
+    const ul = el('ol', 'h14-hlist');
+    for (const c of list) {
+      const li = el('li', 'h14-hitem is-' + c.status);
+      const top = el('div', 'h14-htop'); top.append(el('time', '', fmt(c.created_at)), el('span', 'h14-hbadge', STAT[c.status] || c.status));
+      const parts = (c.parts || []).map(k => partName(k) + (c.conditions?.[k] ? ' · ' + condName(c.conditions[k]) : ''));
+      li.append(top, el('p', 'h14-hparts', parts.join(' / ') || T('See description', 'ดูคำอธิบาย')));
+      if (c.pain) li.append(el('p', 'h14-hpain', '“' + c.pain + '”'));
+      const meta = [T('Pain ', 'ความเจ็บ ') + (c.pain_level || 1) + '/5', T('Blood loss ', 'เสียเลือด ') + (c.blood_loss || 0) + '%'];
+      if (c.mistakes) meta.push(T('Mistakes ', 'พลาด ') + c.mistakes);
+      if (c.doctor_name) meta.push('DR. ' + String(c.doctor_name).toUpperCase());
+      if (c.treated_at) meta.push(T('Treated ', 'รักษาเมื่อ ') + fmt(c.treated_at));
+      if (c.rest_minutes) meta.push(T('Rest ', 'พักรักษา ') + c.rest_minutes + T(' min', ' นาที') + (new Date(c.rest_until).getTime() > Date.now() ? T(' (until ', ' (ถึง ') + new Date(c.rest_until).toLocaleTimeString(H.lang === 'th' ? 'th-TH' : 'en-GB', { hour: '2-digit', minute: '2-digit' }) + ')' : ''));
+      li.append(el('p', 'h14-hmeta', meta.join(' · '))); ul.append(li);
+    }
+    body.append(ul);
+  }
+  window.custiaHealth14.openHistory = openHistory;
 
   /* ---------------- doctor: popup + shortcuts ---------------- */
   const SEEN = 'custia.h14seen';

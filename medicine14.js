@@ -60,6 +60,8 @@
       else if (v === 'insomnia') add('melatonin', 1);
       else if (v === 'inflammation') add('prednisolone', L >= 3 ? 2 : 1);
       else if (v === 'cold') { add('vitc', 2); add('paracetamol', 1); }
+      else if (v === 'burn') { add('paracetamol', L >= 3 ? 2 : 1); add('amoxicillin', 1); }
+      else if (v === 'cardiac') add('aspirin', 1);
       else if (v === 'gunshot') { add('amoxicillin', 2); add(L >= 3 ? 'tramadol' : 'codeine', 1); if (L >= 4) add('iron', 1); }
       else if (v === 'stab') { add('amoxicillin', 2); add('paracetamol', 1); }
       else if (v === 'dislocation') add(L >= 3 ? 'diclofenac' : 'ibuprofen', 1);
@@ -130,7 +132,7 @@
       const body = el('div', 'm14-body'); const lab = el('div', 'm14-label'); lab.append(el('b', '', m[1]), el('small', '', T(m[2], m[2])));
       const mouth = el('div', 'm14-mouth'); for (let i = 0; i < 5; i++) { const p = pillSVG(m, 'm14-pill'); p.dataset.id = id; p.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg'); p.style.setProperty('--x', (i * 18 - 36) + '%'); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', T('Pill: ', 'เม็ดยา: ') + m[1]); mouth.append(p); }
       body.append(mouth, lab); b.append(cap, body);
-      cap.onclick = () => { ctx(); if (openB === b) { b.classList.remove('is-open'); openB = null; SND.close(); cap.setAttribute('aria-label', T('Open ', 'เปิดฝา ') + m[1]); return; } if (openB) { openB.classList.remove('is-open'); SND.close(); } b.classList.add('is-open'); openB = b; SND.open(); setTimeout(SND.rattle, 120); cap.setAttribute('aria-label', T('Close ', 'ปิดฝา ') + m[1]); say(T('Drag a pill from the open bottle onto the tray.', 'ลากเม็ดยาจากกระปุกที่เปิดอยู่ไปวางบนถาด')); };
+      cap.onclick = () => { ctx(); if (openB === b) { b.classList.remove('is-open'); openB = null; SND.close(); cap.setAttribute('aria-label', T('Open ', 'เปิดฝา ') + m[1]); return; } if (openB) { openB.classList.remove('is-open'); SND.close(); } b.classList.add('is-open'); openB = b; SND.open(); setTimeout(SND.rattle, 120); cap.setAttribute('aria-label', T('Close ', 'ปิดฝา ') + m[1]); say(T('Drag a pill onto the tray (or click a pill).', 'ลากเม็ดยาไปวางบนถาด (หรือคลิกที่เม็ดยา)')); };
       shelf.append(b); return b;
     });
     /* tray */
@@ -148,21 +150,34 @@
       const rm = () => { p.remove(); inTray[id]--; SND.back(); }; p.addEventListener('click', rm); p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') rm(); });
       tray.append(p); SND.drop(); return true;
     };
-    /* drag pills */
-    let ghost = null, gid = null;
+    /* drag pills — the ghost lives inside the modal <dialog> (top layer), otherwise it is hidden behind it on desktop */
+    let ghost = null, gid = null, sx = 0, sy = 0, dragged = false, scrollRaf = 0, lastY = 0;
+    const layer = () => root.closest('dialog') || document.body;
+    const scroller = () => { let n = root; while (n && n !== document.body) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight) return n; n = n.parentElement; } return document.scrollingElement; };
+    const place = (x, y) => { if (!ghost) return; const L = layer(); let ox = 0, oy = 0; if (L !== document.body && getComputedStyle(L).transform !== 'none') { const r = L.getBoundingClientRect(); ox = r.left; oy = r.top; } ghost.style.left = (x - ox) + 'px'; ghost.style.top = (y - oy) + 'px'; };
+    const autoScroll = () => { if (!ghost) return; const sc = scroller(); const top = sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top, bot = sc === document.scrollingElement ? innerHeight : sc.getBoundingClientRect().bottom; const edge = 70; let v = 0; if (lastY > bot - edge) v = Math.min(18, (lastY - (bot - edge)) / 3); else if (lastY < top + edge) v = -Math.min(18, ((top + edge) - lastY) / 3); if (v) sc.scrollTop += v; scrollRaf = requestAnimationFrame(autoScroll); };
+    const addRandom = id => { const r = tray.getBoundingClientRect(); return putPill(id, r.left + r.width * (0.2 + Math.random() * 0.6), r.top + r.height * (0.3 + Math.random() * 0.4)); };
+    shelf.addEventListener('dragstart', e => e.preventDefault());
     shelf.addEventListener('pointerdown', e => {
       const p = e.target.closest('.m14-pill'); if (!p) return; const b = p.closest('.m14-bottle'); if (!b.classList.contains('is-open')) return;
-      e.preventDefault(); gid = p.dataset.id; ghost = pillSVG(M(gid), 'm14-ghost'); document.body.append(ghost); move(e); root.setPointerCapture?.(e.pointerId);
+      e.preventDefault(); ctx(); gid = p.dataset.id; sx = e.clientX; sy = e.clientY; lastY = e.clientY; dragged = false;
+      ghost = pillSVG(M(gid), 'm14-ghost'); layer().append(ghost); place(e.clientX, e.clientY);
+      try { root.setPointerCapture(e.pointerId); } catch (_) {}
+      cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(autoScroll);
     });
-    const move = e => { if (ghost) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; } };
+    const move = e => { if (!ghost) return; if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) dragged = true; lastY = e.clientY; place(e.clientX, e.clientY); };
     root.addEventListener('pointermove', move);
-    root.addEventListener('pointerup', e => {
-      if (!ghost) return; ghost.remove(); ghost = null; const r = tray.getBoundingClientRect();
-      if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) putPill(gid, e.clientX, e.clientY);
+    const end = e => {
+      if (!ghost) return; ghost.remove(); ghost = null; cancelAnimationFrame(scrollRaf); const r = tray.getBoundingClientRect();
+      if (e.type !== 'pointercancel') {
+        if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) putPill(gid, e.clientX, e.clientY);
+        else if (!dragged) addRandom(gid); // a simple click/tap on a pill also puts it on the tray
+      }
       gid = null;
-    });
-    // keyboard / tap fallback: tap a pill in an open bottle adds it to the tray
-    shelf.addEventListener('keydown', e => { const p = e.target.closest?.('.m14-pill'); if (p && (e.key === 'Enter' || e.key === ' ')) { const r = tray.getBoundingClientRect(); putPill(p.dataset.id, r.left + r.width * (0.2 + Math.random() * 0.6), r.top + r.height * (0.3 + Math.random() * 0.4)); } });
+    };
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    // keyboard fallback
+    shelf.addEventListener('keydown', e => { const p = e.target.closest?.('.m14-pill'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); addRandom(p.dataset.id); } });
     /* water */
     const water = el('div', 'm14-water');
     const temps = el('div', 'm14-temps'); let temp = null;

@@ -104,3 +104,5 @@ dialog.hg-dlg.is-hit{animation:hgHit .35s}
 .hg-ok{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;border-radius:14px;background:#7A0D0D;color:#F4EFEC;display:grid;place-items:center;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.18em;margin-bottom:16px}
 .hp-cond{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#F2DFDF;color:#7A0D0D;font-size:11px}
 .hp-btn.go{background:#B71C1C}
+
+.hp-set #hp-rest{width:100%}.hp-restnote{display:block;font-size:11px;line-height:1.5;opacity:.7;margin-top:4px}
