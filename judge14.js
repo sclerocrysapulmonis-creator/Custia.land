@@ -96,6 +96,13 @@
     try { const A = new (window.AudioContext || window.webkitAudioContext)(); [0, 1.4].forEach(t0 => { const o = A.createOscillator(), o2 = A.createOscillator(), g = A.createGain(); o.frequency.value = 110; o2.frequency.value = 277; o.connect(g); o2.connect(g); g.connect(A.destination);
       const t = A.currentTime + t0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2); o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3); }); } catch (e) {}
   }
-  setInterval(draw, 1000);
+  // entry to the Execution Day page for the Clairvoyant and Judges
+  function link() {
+    const on = ['judge', 'clairvoyant'].includes(H.dataset.personnel || '');
+    let a = document.querySelector('.j14-execlink');
+    if (on) { if (!a) { a = document.createElement('a'); a.className = 'j14-execlink'; a.href = 'execution.html'; a.setAttribute('data-no-translate', ''); document.body.append(a); }
+      const t = T('⚖ EXECUTION DAY', '⚖ วันประหาร'); if (a.textContent !== t) a.textContent = t; } else a?.remove();
+  }
+  setInterval(() => { draw(); link(); }, 1000);
   window.custiaJudge14 = { draw, openSentence };
 })();

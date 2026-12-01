@@ -33,3 +33,4 @@ html body dialog.j14-dlg .j14-go{background:#9b1c1c!important;color:#fff!importa
 html body dialog.j14-dlg .j14-go:disabled{opacity:.35!important}
 html body dialog.j14-dlg .j14-x{background:rgba(255,255,255,.08)!important;color:#e9efe9!important;border:0!important}
 .j14-verdict{text-align:left}
+html body a.j14-execlink{position:fixed;right:14px;bottom:150px;z-index:9988;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#0d0b08!important;color:#C9A227!important;border:1.5px solid #C9A227!important;font:700 11.5px 'IBM Plex Mono','IBM Plex Sans Thai',monospace!important;letter-spacing:.14em;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.4)}
