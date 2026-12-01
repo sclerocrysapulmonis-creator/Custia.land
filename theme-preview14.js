@@ -1,4 +1,4 @@
-/* CUSTIA Stage 14.33 — theme preview for guests and players without a staff rank.
+/* CUSTIA Stage 14.33/14.38 — theme preview for guests and admins only.
    Lets anyone look at the site in each personnel theme (looks only — no staff powers). */
 (function(){
 if(window.custiaThemePreview14)return;
@@ -34,7 +34,19 @@ function build(){if(chip)return;const st=document.createElement('style');st.text
 function draw(){const cur=get();const o=OPTS.find(x=>x[0]===cur)||OPTS[0];
   chip.style.setProperty('--c',o[3]);chip.innerHTML=`<i></i>${T('THEME','ธีม')} · ${TH()?o[2]:o[1]}`;
   sheet.innerHTML=`<b>${T('Theme preview','ดูธีมของแต่ละยศ')}</b><p>${T('Changes the look only — no staff access.','เปลี่ยนแค่หน้าตาเว็บ ไม่ได้ให้สิทธิ์ยศ')}</p><div class="g">${OPTS.map(x=>`<button type="button" data-v="${x[0]}" style="--c:${x[3]}" aria-pressed="${x[0]===cur}"><i></i>${TH()?x[2]:x[1]}</button>`).join('')}</div>`}
-function sync(){const staff=!!H.dataset.staffRole;
+/* 14.38: only guests (signed out) and admins (PULMONIS, Lipponnz, nu99et_7) get the theme picker */
+const SB='https://mtupbtlqbjtladkogjrq.supabase.co',KEYPUB='sb_publishable_BuroUNv_POvAOMO4Gf2JsQ_3o6sPyCu';
+let allowed=null,checking=null;
+function token(){try{const v=JSON.parse(localStorage.getItem('sb-mtupbtlqbjtladkogjrq-auth-token')||'null');return v&&(v.access_token||v.currentSession?.access_token)||null}catch(e){return null}}
+async function check(){const t=token();if(!t)return true;
+  try{const r=await fetch(SB+'/rest/v1/rpc/custia_theme_admin14',{method:'POST',headers:{apikey:KEYPUB,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:'{}'});
+    if(!r.ok)return false;return (await r.json())===true}catch(e){return false}}
+function drop(){if(chip){chip.remove();sheet.remove();chip=sheet=null}
+  if(get()){try{localStorage.removeItem(KEY)}catch(e){}window.dispatchEvent(new CustomEvent('custia-personnel',{detail:null}))}}
+async function sync(){
+  if(allowed===null){checking=checking||check();allowed=await checking;checking=null}
+  if(!allowed){drop();return}
+  const staff=!!H.dataset.staffRole;
   if(staff){if(chip){chip.remove();sheet.remove();chip=sheet=null}return}
   build();draw();const up=!!document.querySelector('.pf14-chip');chip.classList.toggle('up',up);sheet.classList.toggle('up',up)}
 window.addEventListener('custia-theme-changed',()=>setTimeout(sync,30));
