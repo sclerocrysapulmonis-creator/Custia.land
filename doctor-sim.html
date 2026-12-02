@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custia — Simulate as Prison Doctor</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="wound14.css?v=3"><link rel="stylesheet" href="xray14.css?v=1"><link rel="stylesheet" href="medicine14.css?v=2"><link rel="stylesheet" href="care14.css?v=4"><link rel="stylesheet" href="health-page14.css?v=1">
+<style>
+/* Doctor simulator: clinic paper, surgical red, every procedure picked from menus. Guests can play. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#F4EFEC;color:#1A1A1A;font-family:'IBM Plex Mono','IBM Plex Sans Thai',monospace;overflow-x:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#B71C1C;color:#F4EFEC;padding:12px 18px}
+header a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+header strong{font-size:12px;letter-spacing:.14em}
+.wp{max-width:560px;margin:0 auto;padding:16px 14px 48px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font:900 clamp(26px,6vw,34px)/1.05 'Poppins','IBM Plex Sans Thai',sans-serif}h1 span{color:#B71C1C}
+.warnchip{align-self:flex-start;font-size:12px;font-weight:600;color:#B71C1C;border:1.5px solid #B71C1C;border-radius:999px;padding:2px 10px}
+.panel{display:grid;gap:10px;background:#fff;border:1.5px solid #1A1A1A;border-radius:16px;padding:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;color:#7A0D0D;font-weight:600}
+select{font:600 16px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;min-height:46px;border-radius:12px;border:1.5px solid #1A1A1A;background:#F4EFEC;color:#1A1A1A;padding:0 36px 0 12px;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#B71C1C 50%),linear-gradient(135deg,#B71C1C 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;width:100%}
+select:focus-visible,button:focus-visible{outline:3px solid #B71C1C;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #1A1A1A;background:#fff;color:#1A1A1A;font:600 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;cursor:pointer}
+.btn.go{background:#B71C1C;border-color:#B71C1C;color:#F4EFEC}
+.stat{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.1em;color:#7A0D0D;margin:0}
+.help{margin:0;min-height:22px;font-size:14px;line-height:1.5}
+#stage:empty{display:none}[hidden]{display:none!important}
+.casecard{background:#fff;border:1.5px dashed #B71C1C;border-radius:16px;padding:14px}
+.casecard h2{margin:0 0 6px;font:800 18px 'Poppins','IBM Plex Sans Thai',sans-serif}
+.casecard ul{margin:6px 0 12px;padding-left:20px;line-height:1.7}
+.gate{position:fixed;inset:0;z-index:50;background:#1a1a1ae6;display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gate .box{max-width:440px;background:#F4EFEC;border-radius:20px;border-top:6px solid #B71C1C;padding:20px;display:grid;gap:12px}
+.gate h2{margin:0;font:900 22px 'Poppins','IBM Plex Sans Thai',sans-serif;color:#B71C1C}
+.gate p{margin:0;line-height:1.6}
+.gate .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:#1A1A1A;font-weight:400;letter-spacing:0}
+.gate .chk input{width:20px;height:20px;accent-color:#B71C1C}
+#custia-lang{position:fixed;bottom:12px;right:12px;display:flex;z-index:60}#custia-lang button{padding:8px;border:1px solid #B71C1C;background:white}#custia-lang button[aria-pressed=true]{background:#B71C1C;color:white}
+</style></head><body>
+<header><a href="minigames.html">← MINI GAMES</a><strong>CUSTIA / 01 · MEDICAL</strong></header>
+<main class="wp" data-no-translate="true">
+  <h1 id="ttl">Simulate as prison doctor<span>.</span></h1>
+  <span class="warnchip" id="chip"></span>
+  <section class="panel">
+    <div class="grid2">
+      <label style="grid-column:1/-1"><span id="lProc"></span><select id="proc"></select></label>
+      <div id="opts" class="grid2" style="grid-column:1/-1"></div>
+    </div>
+    <div class="row"><button class="btn" id="again" type="button"></button></div>
+  </section>
+  <p class="stat" id="stat"></p>
+  <p class="help" id="help" role="status"></p>
+  <div id="stage"></div>
+</main>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh" data-no-translate="true">
+  <div class="box">
+    <h2 id="gh"></h2>
+    <p id="gp"></p>
+    <label class="chk"><input type="checkbox" id="gskip"><span id="gs"></span></label>
+    <div class="row"><button class="btn go" id="gok" type="button"></button><a class="btn" id="gback" href="minigames.html" style="display:inline-flex;align-items:center;text-decoration:none"></a></div>
+  </div>
+</div>
+<script src="wound14.js?v=3"></script><script src="xray14.js?v=1"></script><script src="medicine14.js?v=2"></script><script src="care14.js?v=4"></script><script src="health-games14.js?v=6"></script>
+<script>
+{
+const H=document.documentElement,T=(en,th)=>H.lang==='th'?th:en,$=id=>document.getElementById(id);
+const PARTS=[['head','Head','ศีรษะ'],['chest','Chest','หน้าอก'],['abdomen','Abdomen','ท้อง'],['left_arm','Left arm','แขนซ้าย'],['right_arm','Right arm','แขนขวา'],['left_hand','Left hand','มือซ้าย'],['right_hand','Right hand','มือขวา'],['left_leg','Left leg','ขาซ้าย'],['right_leg','Right leg','ขาขวา'],['left_foot','Left foot','เท้าซ้าย'],['right_foot','Right foot','เท้าขวา']];
+if(!window.custiaHealth14)window.custiaHealth14={partName:k=>{const p=PARTS.find(x=>x[0]===k);return p?T(p[1],p[2]):k}};
+const PROCS=[
+  ['case','Random patient (full treatment)','สุ่มผู้ป่วย (รักษาครบทุกขั้น)'],
+  ['wound','Wound care','ทำแผล'],
+  ['bullet','Surgery · remove the bullet','ผ่าตัดเอากระสุน'],
+  ['xray','X-ray','เอกซเรย์'],
+  ['meds','Medicine','จัดยา'],
+  ['cpr','CPR · restart the heart','ปั๊มหัวใจ (CPR)'],
+  ['burn','Burn care','แผลไฟไหม้']
+];
+const XPARTS=[['head','Head','ศีรษะ'],['chest','Chest','หน้าอก'],['abdomen','Abdomen','ท้อง'],['right_arm','Arm','แขน'],['right_hand','Hand','มือ'],['right_leg','Leg','ขา'],['right_foot','Foot','เท้า']];
+const KINDS=[['fracture','Fracture','กระดูกหัก'],['gunshot','Gunshot','ถูกยิง'],['dislocation','Dislocation','ข้อเคลื่อน']];
+const WLV=[[1,'Level 1 · small cut','ระดับ 1 · แผลเล็ก'],[2,'Level 2 · open wound','ระดับ 2 · แผลเปิด'],[3,'Level 3 · deep wound','ระดับ 3 · แผลลึก']];
+const MCASES=[[{left_arm:'bleeding'},'Bleeding','แผลเลือดออก'],[{right_leg:'fracture'},'Broken leg','ขาหัก'],[{chest:'bruise',head:'pain'},'Bruise + headache','ช้ำ + ปวดหัว'],[{left_hand:'burning'},'Burn','แสบ'],[{abdomen:'itch'},'Itch','คัน'],[{chest:'cough'},'Cough','ไอ'],[{abdomen:'worms',x:'constipation'},'Worms + constipation','พยาธิ + ท้องผูก'],[{head:'insomnia',y:'cold'},'Insomnia + cold','นอนไม่หลับ + หวัด'],[{right_arm:'inflammation'},'Inflammation','อักเสบ'],[{head:'fever'},'Fever','ไข้'],[{back:'muscle'},'Muscle pain','ปวดกล้ามเนื้อ'],[{knee:'joint'},'Joint pain','ปวดข้อ'],[{abdomen:'cramps'},'Period cramps','ปวดประจำเดือน'],[{chest:'phlegm'},'Phlegm','เสมหะ'],[{face:'allergy'},'Allergy','ภูมิแพ้'],[{abdomen:'stomach'},'Stomach ache','ปวดท้อง/กรด'],[{abdomen:'diarrhea'},'Diarrhea','ท้องเสีย'],[{abdomen:'nausea'},'Nausea','คลื่นไส้'],[{body:'anemia'},'Anemia','โลหิตจาง'],[{body:'weak'},'Weakness','อ่อนเพลีย'],[{head:'anxiety'},'Anxiety','เครียด']];
+const CONDS=[['bleeding','Bleeding','เลือดออก'],['stab','Stab wound','ถูกแทง'],['gunshot','Gunshot','ถูกยิง'],['fracture','Fracture','กระดูกหัก'],['burn','Burn','ไฟไหม้'],['dislocation','Dislocation','ข้อเคลื่อน'],['bruise','Bruise','ฟกช้ำ'],['cardiac','Cardiac arrest','หัวใจหยุดเต้น']];
+const S={proc:'case',wl:1,pain:3,part:'right_arm',kind:'fracture',mc:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('custia.doctorSim')||'{}'))}catch(e){}
+if(!PROCS.some(p=>p[0]===S.proc))S.proc='case';
+const save=()=>{try{localStorage.setItem('custia.doctorSim',JSON.stringify(S))}catch(e){}};
+let m=0,cur=null,patient=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newPatient(){
+  const n=1+Math.floor(Math.random()*3),used=new Set(),conditions={};
+  for(let i=0;i<n;i++){let c=pick(CONDS)[0];let p=c==='cardiac'?'chest':pick(PARTS)[0];if(c==='cardiac'&&used.has('chest'))c='bleeding';if(used.has(p))continue;used.add(p);conditions[p]=c}
+  return{conditions,pain_level:1+Math.floor(Math.random()*5),blood_loss:Math.floor(Math.random()*15)};
+}
+const opt=(list,val,lab)=>list.map(x=>{const v=typeof x==='number'?x:x[0];return `<option value="${v}"${String(v)===String(val)?' selected':''}>${typeof x==='number'?T('Pain ','ความเจ็บ ')+x:T(x[1],x[2])}</option>`}).join('');
+const sel=(id,label,list,val)=>`<label>${label}<select id="${id}">${opt(list,val)}</select></label>`;
+function renderControls(){
+  $('lProc').textContent=T('PROCEDURE','การรักษา');
+  $('proc').innerHTML=opt(PROCS,S.proc);
+  const P=[1,2,3,4,5];let h='';
+  if(S.proc==='wound')h=sel('wl',T('LEVEL','ระดับแผล'),WLV,S.wl);
+  else if(S.proc==='xray')h=sel('part',T('BODY PART','ส่วนของร่างกาย'),XPARTS,S.part)+sel('kind',T('INJURY','อาการบาดเจ็บ'),KINDS,S.kind)+sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
+  else if(S.proc==='meds')h=sel('mc',T('SYMPTOMS','อาการ'),MCASES.map((c,i)=>[i,c[1],c[2]]),S.mc)+sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
+  else if(S.proc!=='case')h=sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
+  $('opts').innerHTML=h;$('opts').hidden=!h;
+  $('again').textContent=S.proc==='case'?T('↻ NEW PATIENT','↻ สุ่มผู้ป่วยใหม่'):T('↻ RESTART','↻ เริ่มใหม่');
+}
+const stat=()=>{$('stat').innerHTML=`<span>${T('MISTAKES ','พลาด ')}${m}</span><span>${T('BLOOD LOSS +','เสียเลือด +')}${m}%</span>`};
+function caseCard(){
+  const st=$('stage');const li=Object.entries(patient.conditions).map(([p,c])=>{const pp=PARTS.find(x=>x[0]===p),cc=CONDS.find(x=>x[0]===c);return `<li>${pp?T(pp[1],pp[2]):p} — <b>${cc?T(cc[1],cc[2]):c}</b></li>`}).join('');
+  st.innerHTML=`<div class="casecard"><h2>${T('Incoming patient','ผู้ป่วยเข้ามาใหม่')}</h2><div>${T('Pain','ความเจ็บ')} ${patient.pain_level}/5 · ${T('Blood loss','เสียเลือด')} ${patient.blood_loss}%</div><ul>${li}</ul><button class="btn go" id="treat" type="button">${T('START TREATMENT','เริ่มรักษา')}</button></div>`;
+  $('treat').onclick=()=>window.custiaHealthGames.start(patient,{onMistake:()=>{m++;stat()},onDone:r=>{$('help').textContent=T('Treatment finished. Suggested health: ','รักษาเสร็จแล้ว สุขภาพที่แนะนำ: ')+r.health+'%'}});
+}
+function go(fresh){
+  cur?.stop?.();cur=null;m=0;stat();$('help').textContent='';const st=$('stage');st.replaceChildren();
+  const o={painLevel:+S.pain,onHelp:t=>{$('help').textContent=t},onMistake:()=>{m++;stat()},onDone:()=>{$('help').textContent=T('Done! Mistakes: ','เสร็จแล้ว! พลาด: ')+m}};
+  if(S.proc==='case'){if(fresh||!patient)patient=newPatient();caseCard();return}
+  if(S.proc==='wound')window.custiaWound14.mount(st,Object.assign(o,{level:+S.wl,painLevel:+S.wl===1?2:+S.wl===2?3:4}));
+  else if(S.proc==='bullet')window.custiaWound14.mount(st,Object.assign(o,{mode:'bullet'}));
+  else if(S.proc==='xray')window.custiaXray14.mount(st,Object.assign(o,{part:S.part,kind:S.kind,onHelp:null}));
+  else if(S.proc==='meds')window.custiaMeds14.mount(st,Object.assign(o,{conditions:MCASES[+S.mc][0]}));
+  else if(S.proc==='cpr'||S.proc==='burn')cur=window.custiaCare14[S.proc](st,o);
+}
+document.querySelector('.panel').addEventListener('change',e=>{
+  const t=e.target;if(t.tagName!=='SELECT')return;
+  if(t.id==='proc'){S.proc=t.value;renderControls()}else S[t.id]=t.value;
+  save();go(true);
+});
+$('again').onclick=()=>go(true);
+function texts(){
+  $('ttl').firstChild.textContent=T('Simulate as prison doctor','จำลองเป็นหมอเรือนจำ');
+  $('chip').textContent='⚠ '+T('Contains blood and wounds','มีภาพเลือดและบาดแผล');
+  $('gh').textContent=T('⚠ Content warning','⚠ คำเตือนก่อนเล่น');
+  $('gp').textContent=T('This game shows blood, open wounds, stitches and surgery (cartoon style). Mistakes add blood loss. If you are sensitive to blood, please go back.','เกมนี้มีภาพเลือด บาดแผลเปิด การเย็บแผล และการผ่าตัด (ภาพแบบการ์ตูน) ทำพลาดแล้วจะเสียเลือดเพิ่ม ถ้าไม่สะดวกดูภาพเลือด กดกลับได้เลย');
+  $('gs').textContent=T("Don't warn me again on this device",'ไม่ต้องเตือนอีกในเครื่องนี้');
+  $('gok').textContent=T('I UNDERSTAND · PLAY','เข้าใจแล้ว · เริ่มเล่น');$('gback').textContent=T('Back','กลับ');
+}
+let gated=true;try{gated=localStorage.getItem('custia.doctorWarn')!=='off'}catch(e){}
+$('gate').hidden=!gated;
+$('gok').onclick=()=>{if($('gskip').checked){try{localStorage.setItem('custia.doctorWarn','off')}catch(e){}}$('gate').hidden=true;go(false)};
+new MutationObserver(()=>{texts();renderControls();go(false)}).observe(H,{attributes:true,attributeFilter:['lang']});
+texts();renderControls();stat();if(!gated)go(false);
+}
+</script>
+<script src="language.js?v=0951"></script><script src="lang-ko14.js?v=1"></script>
+</body></html>
