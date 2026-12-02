@@ -4,7 +4,7 @@
    - Phone / tablet back gesture and the Esc key return to the list instead of leaving the page. */
 (function () {
   const B = document.body; if (!B || !document.getElementById('records')) return;
-  const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+  const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const bar = () => document.querySelector('#records > .windowbar');
   const backBtn = () => bar()?.querySelector('button[data-close="records"]');
   let pushed = false, skipPop = false;

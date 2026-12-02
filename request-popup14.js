@@ -1,7 +1,7 @@
 /* CUSTIA Stage 14.13 — on-screen popup for incoming message requests (any page with the MAIL button).
    Listens to 'custia-mail-request' from mail-notifications948.js. Accept / Decline right in the popup. */
 import { rpc } from './mail-notifications948.js?v=1415';
-const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const KEY = 'custia.reqpop14';
 const seen = new Set((() => { try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { return []; } })());

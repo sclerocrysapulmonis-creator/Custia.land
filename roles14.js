@@ -10,7 +10,7 @@
     manager:'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Anton&display=swap'};
   const role=()=>ROLES.includes(H.dataset.personnel)?H.dataset.personnel:'';
   const th=()=>H.lang==='th';
-  const T=(en,tx)=>th()?tx:en;
+  const T=(en,tx)=>th()?tx:(window.custiaKoT?window.custiaKoT(en):en);
   const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;e.setAttribute('data-r14','');e.setAttribute('data-no-translate','');return e};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const page=()=>{const b=document.body;

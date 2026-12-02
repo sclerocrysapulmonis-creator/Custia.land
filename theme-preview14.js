@@ -3,7 +3,7 @@
 (function(){
 if(window.custiaThemePreview14)return;
 const H=document.documentElement,KEY='custia.themePreview';
-const TH=()=>H.lang==='th';const T=(en,th)=>TH()?th:en;
+const TH=()=>H.lang==='th';const T=(en,th)=>TH()?th:(window.custiaKoT?window.custiaKoT(en):en);
 const OPTS=[['','PRISONER','นักโทษ','#e0003c'],['guard','GUARD','ผู้คุม','#b07cff'],['teacher','TEACHER','ครู','#f0558c'],['doctor','DOCTOR','หมอ','#b71c1c'],['manager','MANAGER','ผู้จัดการ','#e8e6e0'],['judge','JUDGE','ผู้พิพากษา','#7FA08E'],['clairvoyant','CLAIRVOYANT','ผู้หยั่งรู้','#8ab4ff']];
 const get=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return''}};
 const css=`.tp14-chip{position:fixed;left:12px;bottom:118px;z-index:9989;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(14,14,16,.86);color:#fff;border:1px solid rgba(255,255,255,.25);font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.35)}

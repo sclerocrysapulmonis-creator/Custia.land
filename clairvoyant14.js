@@ -3,7 +3,7 @@
 (function(){
   const H=document.documentElement;
   const th=()=>H.lang==='th';
-  const T=(en,tx)=>th()?tx:en;
+  const T=(en,tx)=>th()?tx:(window.custiaKoT?window.custiaKoT(en):en);
   const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;e.setAttribute('data-cv14','');e.setAttribute('data-no-translate','');return e};
   const img=(src,cls,alt='')=>{const i=el('img',cls);i.src=src;i.alt=alt;i.decoding='async';i.loading='lazy';return i};
   const page=()=>{const b=document.body;

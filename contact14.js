@@ -3,7 +3,7 @@
    on-screen request popup → accept → chat opens in Mail. Uses the existing custia_mail_* functions. */
 import { rpc } from './mail-notifications948.js?v=1415';
 
-const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const MSG = {
   open_chat: ['You can already chat with this player.', 'คุณคุยกับผู้เล่นคนนี้ได้อยู่แล้ว'],

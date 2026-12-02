@@ -2,7 +2,7 @@
    Visual only: online.js still loads and saves the profile, logs out and checks codes. No auth/email changes. */
 (() => {
   const $ = id => document.getElementById(id);
-  const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+  const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const LOGO = '<g fill="currentColor"><circle cx="60" cy="31" r="29"/><circle cx="31" cy="60" r="29"/><circle cx="89" cy="60" r="29"/><circle cx="60" cy="89" r="29"/></g><rect x="52" y="52" width="16" height="16" rx="3" class="hole"/>';
 

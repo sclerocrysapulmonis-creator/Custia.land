@@ -4,7 +4,7 @@
 import {db} from './mail-notifications948.js?v=1415';
 
 const TH=()=>document.documentElement.lang==='th';
-const T=(en,th)=>TH()?th:en;
+const T=(en,th)=>TH()?th:(window.custiaKoT?window.custiaKoT(en):en);
 const LATER='custia.annLater14';
 const later=new Set((()=>{try{return JSON.parse(sessionStorage.getItem(LATER)||'[]')}catch(e){return[]}})());
 const saveLater=()=>{try{sessionStorage.setItem(LATER,JSON.stringify([...later]))}catch(e){}};

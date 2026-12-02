@@ -4,7 +4,7 @@
    - Dead prisoners show the verdict; admins (testing) can undo it with "REVIVE (TEST)". */
 (function () {
   if (window.custiaJudge14) return;
-  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : en);
+  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; e.setAttribute('data-no-translate', ''); return e; };
   const cur = () => { try { return typeof current !== 'undefined' ? current : null; } catch { return null; } };
   async function getDb() {

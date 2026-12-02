@@ -4,7 +4,7 @@ const grid=document.querySelector('.recordgrid');if(!grid)return;
 const store='custia.extras.v082',key=r=>r.uid||r.owner+'|'+r.id;
 const read=()=>{try{return JSON.parse(localStorage.getItem(store)||'{}')}catch{return{}}};
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n};
-const T=(en,th)=>document.documentElement.lang==='th'?th:en;
+const T=(en,th)=>document.documentElement.lang==='th'?th:(window.custiaKoT?window.custiaKoT(en):en);
 const sec=el('section','hist');grid.after(sec);
 const ROT=[-1.5,4,-5];let idx=0,editing=false,last='',busy=false;
 const logo='<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo" style="color:#d0002a;--logo-hole:#eee"/></svg>';

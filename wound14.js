@@ -4,7 +4,7 @@
    Mistakes (wrong point, thread dropped, plaster off the wound) call onMistake(). Sounds are made with WebAudio. */
 (function () {
   const H = document.documentElement;
-  const T = (en, th) => (H.lang === 'th' ? th : en);
+  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const el = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
   /* ---------- sound ---------- */
   let ac = null;

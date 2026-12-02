@@ -3,7 +3,7 @@
 import {db} from './mail-notifications948.js?v=1415';
 const ALLOWED=['manager','clairvoyant','judge','guard'];
 const TH=()=>document.documentElement.lang==='th';
-const T=(en,th)=>TH()?th:en;
+const T=(en,th)=>TH()?th:(window.custiaKoT?window.custiaKoT(en):en);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let dlg,list=[],pick=null,amt=1;
 

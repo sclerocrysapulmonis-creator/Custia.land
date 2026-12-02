@@ -5,7 +5,7 @@
 import { db, rpc } from './mail-notifications948.js?v=1415';
 const $ = id => document.getElementById(id);
 const H = document.documentElement;
-const T = (en, th) => (H.lang === 'th' || localStorage.getItem('custia.language') === 'th' ? th : en);
+const T = (en, th) => (H.lang === 'th' || localStorage.getItem('custia.language') === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; e.setAttribute('data-no-translate', ''); return e; };
 const urls = new Map();
 async function photo(path) {

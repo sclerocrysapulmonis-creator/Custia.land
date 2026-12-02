@@ -1,6 +1,6 @@
 (()=>{
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const T=(en,th)=>document.documentElement.lang==='th'?th:en;
+const T=(en,th)=>document.documentElement.lang==='th'?th:(window.custiaKoT?window.custiaKoT(en):en);
 const asset='';let last='',opened=false,editing=false,audio=null;
 function sound(){try{audio?.pause();audio=new Audio(asset+'lenspulse-foley-paper-handling-amp-page-turning-sfx-584919.mp3');audio.volume=.55;audio.play().catch(()=>{});const a=audio;setTimeout(()=>a.pause(),700)}catch{}}
 window.custiaTeacherHistoryStop=()=>{audio?.pause()};

@@ -5,7 +5,7 @@
 <main class="wp"><div class="wp-row" style="justify-content:flex-end"><button type="button" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en">EN</button></div>
 <h1 id="h">CPR &amp; ไฟไหม้<span>.</span></h1><div class="wp-row tabs" id="tabs"></div><div class="wp-row" id="lv"></div><p class="wp-stat" id="stat"></p><div id="stage"></div></main>
 <script src="care14.js?v=4"></script>
-<script>(function(){const H=document.documentElement,T=(e,t)=>H.lang==='th'?t:e;let tab='cpr',L=3,m=0,cur=null;
+<script>(function(){const H=document.documentElement,T=(e,t)=>H.lang==='th'?t:(window.custiaKoT?window.custiaKoT(e):e);let tab='cpr',L=3,m=0,cur=null;
 const TABS=[['cpr','CPR · HEART','ปั๊มหัวใจ'],['burn','BURN','แผลไฟไหม้']];
 const row=(id,list,c,set)=>{const r=document.getElementById(id);r.replaceChildren(...list.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=typeof x==='number'?T('Pain ','เจ็บ ')+x:T(x[1],x[2]);const v=typeof x==='number'?x:x[0];b.setAttribute('aria-pressed',String(v===c));b.onclick=()=>{set(v);go()};return b}))};
 const st=()=>document.getElementById('stat').textContent=T('MISTAKES ','พลาด ')+m+' · '+T('BLOOD LOSS +','เสียเลือด +')+m+'%';

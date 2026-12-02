@@ -3,7 +3,7 @@
   const B = document.body; if (!B.classList.contains('h14-page')) return;
   const H = document.documentElement, api = window.custiaHealth14; if (!api) return;
   const { PARTS, partName, condName, LEVELS, silhouette, call } = api;
-  const T = (en, th) => (H.lang === 'th' ? th : en);
+  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const role = () => H.dataset.personnel || '';
   const doctor = () => role() === 'doctor';
   const viewer = () => ['doctor', 'guard', 'teacher', 'clairvoyant'].includes(role());

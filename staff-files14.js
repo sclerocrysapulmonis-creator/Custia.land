@@ -8,7 +8,7 @@
 (function(){
 if(window.custiaStaff14)return;
 const TH=()=>document.documentElement.lang==='th';
-const T=(en,th)=>TH()?th:en;
+const T=(en,th)=>TH()?th:(window.custiaKoT?window.custiaKoT(en):en);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const val=v=>String(v??'').trim();
 const para=v=>val(v)?esc(v).replace(/\n/g,'<br>'):`<span class="sf14-none">${T('— not filled in yet','— ยังไม่ได้กรอก')}</span>`;

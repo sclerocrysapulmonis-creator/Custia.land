@@ -3,7 +3,7 @@
    Higher pain level = smaller / more spots. Wrong mark = mistake. kinds: fracture (crack), gunshot (bullet), dislocation. */
 (function () {
   const H = document.documentElement;
-  const T = (en, th) => (H.lang === 'th' ? th : en);
+  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   let ac = null; const ctx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };

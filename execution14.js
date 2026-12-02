@@ -5,7 +5,7 @@
 import { db } from './mail-notifications948.js?v=1415';
 const H = document.documentElement;
 try { H.lang = localStorage.getItem('custia.language') === 'th' ? 'th' : (localStorage.getItem('custia.language') || 'en'); } catch {}
-const T = (e, t) => H.lang === 'th' ? t : e, $ = id => document.getElementById(id);
+const T = (e, t) => H.lang === 'th' ? t : (window.custiaKoT?window.custiaKoT(e):e), $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 async function call(n, a) { const r = await db.rpc(n, a || {}); if (r.error) throw Error(r.error.message); return r.data; }
 let ac = null; const ctx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };

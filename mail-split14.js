@@ -4,7 +4,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const th = () => document.documentElement.lang === 'th' || localStorage.getItem('custia.language') === 'th';
-  const T = (en, t) => (th() ? t : en);
+  const T = (en, t) => (th() ? t : (window.custiaKoT?window.custiaKoT(en):en));
   let ch = null, peer = '', bar = null;
   const seen = { owner: new Set(), oc: new Set() };
 

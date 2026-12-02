@@ -1,7 +1,7 @@
 /* CUSTIA Stage 14.20 — Alive / Dead status on every character profile (display only).
    Value comes from custia_characters.life_status; only Judge / Manager / Clairvoyant can change it (server side). */
 (function () {
-  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : en);
+  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const cur = () => { try { return typeof current !== 'undefined' ? current : null; } catch { return null; } };
   function draw() {
     const host = document.getElementById('dossier13'); const r = cur(); if (!host || !r) return;

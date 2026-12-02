@@ -3,7 +3,7 @@
    Phones and desktops keep the current home page. */
 (() => {
   if (!document.body.classList.contains('beta-home')) return;
-  const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+  const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const TEX_KEY = 'custia-tab14-texture';
   const PAGES = [
     { main: 'tab14-arches.jpg', side: 'tab14-beams.jpg', small: 'tab14-corridor.jpg', mainTag: 'RRC125', sideTag: 'ARCHIVE / A-317', smallTag: 'IMG_003', foot: 'FACILITY / CORRIDOR C' },

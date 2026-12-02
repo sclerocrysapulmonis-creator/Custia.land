@@ -3,7 +3,7 @@
    profile can call a doctor, a doctor profile sees Prisoner Health, etc. Everyone else never sees this. */
 import {db} from './mail-notifications948.js?v=1415';
 const TH=()=>document.documentElement.lang==='th';
-const T=(en,th)=>TH()?th:en;
+const T=(en,th)=>TH()?th:(window.custiaKoT?window.custiaKoT(en):en);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL={Prisoner:'#d0d0d0',Guard:'#b07cff',Teacher:'#f0558c',Doctor:'#2fb08f',Manager:'#e3c26a',Judge:'#7FA08E',Clairvoyant:'#8ab4ff'};
 const TH_ROLE={Prisoner:'นักโทษ',Guard:'ผู้คุม',Teacher:'ครู',Doctor:'หมอ',Manager:'ผู้จัดการ',Judge:'ผู้พิพากษา',Clairvoyant:'ผู้หยั่งรู้'};
