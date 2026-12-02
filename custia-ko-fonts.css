@@ -1,0 +1,7 @@
+/* Korean typography pilot — preserves existing English/Thai and role colors. */
+@font-face{font-family:CustiaKoreanHeader;src:url("fonts/KOHIBaeum.ttf") format("truetype");font-weight:400 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF;}
+@font-face{font-family:CustiaKoreanText;src:url("fonts/neurimboGothicRegular.otf.ttf") format("opentype");font-weight:400;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF;}
+html[lang="ko"] body :is(h1,h2,h3,.beta-hero-title,.beta-hero-title span,.c12-brand){font-family:CustiaKoreanHeader,system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:normal;word-break:keep-all;}
+html[lang="ko"] body :is(button,.portalbutton,.c12-tabs a,label){font-family:CustiaKoreanText,system-ui,sans-serif!important;letter-spacing:0!important;}
+/* Role styles can set higher-specificity important font rules. */
+html[lang="ko"][data-personnel] body.r14 #home .beta-hero-title,html[lang="ko"][data-personnel] body.r14 #home .beta-hero-title span{font-family:CustiaKoreanHeader,system-ui,sans-serif!important;letter-spacing:0!important;}

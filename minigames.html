@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custia — Mini Games</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&family=VT323&display=swap">
-<link rel="stylesheet" href="restoration0917.css">
+<link rel="stylesheet" href="restoration0917.css"><link rel="stylesheet" href="custia-ko-fonts.css?v=1">
 <style>
 /* Mini games lobby: each cabinet carries its own theme; the page follows the one in front.
    01 doctor = clinic paper + surgical red · 02 calendar = Custia red on charcoal
@@ -117,26 +117,26 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);padding:1
 <footer>CUSTIA RECREATIONAL SYSTEM</footer>
 <script>
 {
-const H=document.documentElement,T=(en,th)=>H.lang==='th'?th:en;
+const H=document.documentElement,T=(en,th,ko)=>H.lang==='th'?th:H.lang==='ko'?(ko||en):en;
 const ECG='<svg viewBox="0 0 200 46" aria-hidden="true"><path d="M0 26h46l6-10 6 20 8-34 8 44 6-20h40l5-6 5 6h70"/></svg>';
 const CAL='<div class="cal">'+Array.from({length:21},(_,i)=>'<i'+([3,9,16].includes(i)?' class="on"':'')+'></i>').join('')+'</div>';
 const G=[
   {k:'doc',href:'doctor-sim.html',name:'SIMULATE AS PRISON DOCTOR',
-   d:['Treat inmates as the prison doctor: wounds, X-ray, surgery, medicine, CPR and burns.','ฝึกรักษาผู้ต้องขังแบบหมอเรือนจำ ทั้งทำแผล เอกซเรย์ ผ่าตัด จัดยา CPR และแผลไฟไหม้'],
-   warn:['Contains blood and wounds','มีภาพเลือดและบาดแผล'],
-   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 01</span><b>MEDICAL</b></div><div class="scr"><i class="cross"></i>${ECG}<small>VITALS · ONLINE</small></div><div class="nm">SIMULATE AS<br>PRISON DOCTOR</div><div class="grill"></div><div class="play">PLAY</div><div class="st">${T('AVAILABLE','พร้อมเล่น')}</div></div>`},
+   d:['Treat inmates as the prison doctor: wounds, X-ray, surgery, medicine, CPR and burns.','ฝึกรักษาผู้ต้องขังแบบหมอเรือนจำ ทั้งทำแผล เอกซเรย์ ผ่าตัด จัดยา CPR และแผลไฟไหม้','교도소 의사가 되어 수감자를 치료하세요. 상처 처치, 엑스레이, 수술, 투약, 심폐소생술, 화상 치료까지.'],
+   warn:['Contains blood and wounds','มีภาพเลือดและบาดแผล','피와 상처 묘사가 있습니다'],
+   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 01</span><b>MEDICAL</b></div><div class="scr"><i class="cross"></i>${ECG}<small>VITALS · ONLINE</small></div><div class="nm">SIMULATE AS<br>PRISON DOCTOR</div><div class="grill"></div><div class="play">PLAY</div><div class="st">${T('AVAILABLE','พร้อมเล่น','플레이 가능')}</div></div>`},
   {k:'cal',href:'calendar.html',name:'CALENDAR',
-   d:['Reconstruct each case from the evidence on the calendar. Solo or multiplayer.','ไขคดีจากหลักฐานบนปฏิทิน เล่นคนเดียวหรือเล่นหลายคนก็ได้'],
-   note:['Multiplayer needs an account','โหมดหลายคนต้องล็อกอิน'],
-   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 02</span><b>INVESTIGATION</b></div><div class="scr"><strong style="font:800 clamp(18px,3vw,30px) 'Poppins',sans-serif;letter-spacing:.08em">CALENDAR</strong>${CAL}</div><div class="nm">CALENDAR<br>INVESTIGATION</div><div class="grill"></div><div class="play">PLAY</div><div class="st">${T('AVAILABLE','พร้อมเล่น')}</div></div>`},
+   d:['Reconstruct each case from the evidence on the calendar. Solo or multiplayer.','ไขคดีจากหลักฐานบนปฏิทิน เล่นคนเดียวหรือเล่นหลายคนก็ได้','달력 위의 증거로 사건을 재구성하세요. 혼자 또는 여럿이 함께 플레이할 수 있습니다.'],
+   note:['Multiplayer needs an account','โหมดหลายคนต้องล็อกอิน','멀티플레이는 로그인이 필요합니다'],
+   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 02</span><b>INVESTIGATION</b></div><div class="scr"><strong style="font:800 clamp(18px,3vw,30px) 'Poppins',sans-serif;letter-spacing:.08em">CALENDAR</strong>${CAL}</div><div class="nm">CALENDAR<br>INVESTIGATION</div><div class="grill"></div><div class="play">PLAY</div><div class="st">${T('AVAILABLE','พร้อมเล่น','플레이 가능')}</div></div>`},
   {k:'e3',href:'zone-e3.html',name:'ZONE-E-3',
-   d:['Night watch over the surveillance cameras of sector E-3. Something is down there.','เฝ้ากล้องวงจรปิดของเขต E-3 ตอนกลางคืน มีบางอย่างอยู่ข้างล่างนั้น'],
-   warn:['Horror: disturbing faces, jump scares, sudden red flashes','สยองขวัญ: ใบหน้าน่ากลัว ภาพชวนสะดุ้ง แสงแดงกะพริบ'],
+   d:['Night watch over the surveillance cameras of sector E-3. Something is down there.','เฝ้ากล้องวงจรปิดของเขต E-3 ตอนกลางคืน มีบางอย่างอยู่ข้างล่างนั้น','E-3 구역의 감시 카메라를 밤새 지켜보세요. 저 아래에 무언가가 있습니다.'],
+   warn:['Horror: disturbing faces, jump scares, sudden red flashes','สยองขวัญ: ใบหน้าน่ากลัว ภาพชวนสะดุ้ง แสงแดงกะพริบ','공포: 섬뜩한 얼굴, 깜짝 놀라는 장면, 갑작스러운 붉은 섬광'],
    skin:()=>`<div class="skin clean"><div class="mq"><span>CUSTIA / 03</span><span>—</span></div><div class="scr"><strong style="font:300 40px 'Poppins',sans-serif">E-3</strong></div><div class="nm">ZONE-E-3</div><div class="grill"></div><div class="play">PLAY</div><div class="st">STANDBY</div></div>
      <div class="skin old"><i class="scratch"></i><div class="mq"><span>CUSTIA / 03</span><b>● REC</b></div><div class="scr"><strong>ZONE-E-3</strong><small>NO SIGNAL</small></div><div class="nm" style="font-family:'VT323',monospace;font-weight:400;font-size:22px;letter-spacing:.14em">SUBTERRANEAN<br>SURVEILLANCE</div><div class="grill"></div><div class="play">PLAY</div><div class="st">TERMINAL 04</div></div>`},
   {k:'soon',href:null,name:'COMING SOON',
-   d:['A new cabinet is being prepared.','เครื่องเกมใหม่กำลังเตรียมอยู่'],
-   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 04</span><span>—</span></div><div class="scr"><strong>?</strong><small>COMING SOON</small></div><div class="nm">GAME 04</div><div class="grill"></div><div class="play">${T('SOON','เร็วๆ นี้')}</div><div class="st">STANDBY</div></div>`}
+   d:['A new cabinet is being prepared.','เครื่องเกมใหม่กำลังเตรียมอยู่','새 게임기를 준비하고 있습니다.'],
+   skin:()=>`<div class="skin"><div class="mq"><span>CUSTIA / 04</span><span>—</span></div><div class="scr"><strong>?</strong><small>COMING SOON</small></div><div class="nm">GAME 04</div><div class="grill"></div><div class="play">${T('SOON','เร็วๆ นี้','준비 중')}</div><div class="st">STANDBY</div></div>`}
 ];
 const N=G.length,stage=document.getElementById('stage'),info=document.getElementById('info'),notice=document.getElementById('notice');
 let active=0,start=null;
@@ -154,7 +154,7 @@ function build(){
 }
 function open(i){
   const g=G[i];notice.textContent='';
-  if(!g.href){notice.textContent=T('This game is not ready yet.','เกมนี้ยังไม่เปิดให้เล่น');return}
+  if(!g.href){notice.textContent=T('This game is not ready yet.','เกมนี้ยังไม่เปิดให้เล่น','아직 준비 중인 게임입니다.');return}
   try{sessionStorage.setItem('custia.mg',String(i))}catch(e){}
   location.href=g.href;
 }
@@ -166,7 +166,7 @@ function draw(){
   });
   document.body.dataset.g=active;
   const g=G[active];
-  info.innerHTML=`<b>${g.name}</b><p>${T(...g.d)}</p><div class="chips">${g.href?`<span class="chip ok">${T('Guests can play','ผู้เยี่ยมชมเล่นได้')}</span>`:''}${g.warn?`<span class="chip warn">⚠ ${T(...g.warn)}</span>`:''}${g.note?`<span class="chip">${T(...g.note)}</span>`:''}</div>`;
+  info.innerHTML=`<b>${g.name}</b><p>${T(...g.d)}</p><div class="chips">${g.href?`<span class="chip ok">${T('Guests can play','ผู้เยี่ยมชมเล่นได้','게스트도 플레이 가능')}</span>`:''}${g.warn?`<span class="chip warn">⚠ ${T(...g.warn)}</span>`:''}${g.note?`<span class="chip">${T(...g.note)}</span>`:''}</div>`;
   document.getElementById('count').textContent=String(active+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
   document.getElementById('prev').disabled=active===0;document.getElementById('next').disabled=active===N-1;notice.textContent='';
 }
@@ -175,7 +175,8 @@ document.getElementById('prev').onclick=()=>move(-1);document.getElementById('ne
 stage.addEventListener('pointerdown',e=>start=e.clientX);
 stage.addEventListener('pointerup',e=>{if(start!==null&&Math.abs(e.clientX-start)>30){move(e.clientX<start?1:-1);stage.addEventListener('click',ev=>ev.stopImmediatePropagation(),{capture:true,once:true})}start=null});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
-new MutationObserver(build).observe(H,{attributes:true,attributeFilter:['lang']});
+let shown=H.lang;const relang=()=>{if(H.lang!==shown){shown=H.lang;build()}};
+new MutationObserver(relang).observe(H,{attributes:true,attributeFilter:['lang']});document.addEventListener('custia:languagechange',relang);
 build();
 }
-</script><script src="language.js?v=0951"></script><script type="module" src="notifications947.js"></script><script type="module" src="mail-notifications948.js?v=1415"></script><script type="module" src="ann-popup14.js?v=2"></script><script src="lang-ko14.js?v=1"></script><script type="module" src="profile14.js?v=1"></script></body></html>
+</script><script src="language.js?v=native1"></script><script type="module" src="notifications947.js"></script><script type="module" src="mail-notifications948.js?v=1415"></script><script type="module" src="ann-popup14.js?v=2"></script><script src="lang-ko14.js?v=native1"></script><script type="module" src="profile14.js?v=1"></script></body></html>

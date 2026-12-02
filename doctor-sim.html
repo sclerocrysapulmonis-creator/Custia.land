@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custia — Simulate as Prison Doctor</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=IBM+Plex+Mono:wght@400;600;800&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
-<link rel="stylesheet" href="wound14.css?v=3"><link rel="stylesheet" href="xray14.css?v=1"><link rel="stylesheet" href="medicine14.css?v=2"><link rel="stylesheet" href="care14.css?v=4"><link rel="stylesheet" href="health-page14.css?v=1">
+<link rel="stylesheet" href="wound14.css?v=3"><link rel="stylesheet" href="xray14.css?v=1"><link rel="stylesheet" href="medicine14.css?v=2"><link rel="stylesheet" href="care14.css?v=4"><link rel="stylesheet" href="health-page14.css?v=1"><link rel="stylesheet" href="custia-ko-fonts.css?v=1">
 <style>
 /* Doctor simulator: clinic paper, surgical red, every procedure picked from menus. Guests can play. */
 *{box-sizing:border-box;min-width:0}
@@ -62,23 +62,23 @@ select:focus-visible,button:focus-visible{outline:3px solid #B71C1C;outline-offs
 <script src="wound14.js?v=3"></script><script src="xray14.js?v=1"></script><script src="medicine14.js?v=2"></script><script src="care14.js?v=4"></script><script src="health-games14.js?v=6"></script>
 <script>
 {
-const H=document.documentElement,T=(en,th)=>H.lang==='th'?th:en,$=id=>document.getElementById(id);
-const PARTS=[['head','Head','ศีรษะ'],['chest','Chest','หน้าอก'],['abdomen','Abdomen','ท้อง'],['left_arm','Left arm','แขนซ้าย'],['right_arm','Right arm','แขนขวา'],['left_hand','Left hand','มือซ้าย'],['right_hand','Right hand','มือขวา'],['left_leg','Left leg','ขาซ้าย'],['right_leg','Right leg','ขาขวา'],['left_foot','Left foot','เท้าซ้าย'],['right_foot','Right foot','เท้าขวา']];
-if(!window.custiaHealth14)window.custiaHealth14={partName:k=>{const p=PARTS.find(x=>x[0]===k);return p?T(p[1],p[2]):k}};
+const H=document.documentElement,T=(en,th,ko)=>H.lang==='th'?th:H.lang==='ko'?(ko||en):en,$=id=>document.getElementById(id);
+const PARTS=[['head','Head','ศีรษะ','머리'],['chest','Chest','หน้าอก','가슴'],['abdomen','Abdomen','ท้อง','복부'],['left_arm','Left arm','แขนซ้าย','왼팔'],['right_arm','Right arm','แขนขวา','오른팔'],['left_hand','Left hand','มือซ้าย','왼손'],['right_hand','Right hand','มือขวา','오른손'],['left_leg','Left leg','ขาซ้าย','왼다리'],['right_leg','Right leg','ขาขวา','오른다리'],['left_foot','Left foot','เท้าซ้าย','왼발'],['right_foot','Right foot','เท้าขวา','오른발']];
+if(!window.custiaHealth14)window.custiaHealth14={partName:k=>{const p=PARTS.find(x=>x[0]===k);return p?T(p[1],p[2],p[3]):k}};
 const PROCS=[
-  ['case','Random patient (full treatment)','สุ่มผู้ป่วย (รักษาครบทุกขั้น)'],
-  ['wound','Wound care','ทำแผล'],
-  ['bullet','Surgery · remove the bullet','ผ่าตัดเอากระสุน'],
-  ['xray','X-ray','เอกซเรย์'],
-  ['meds','Medicine','จัดยา'],
-  ['cpr','CPR · restart the heart','ปั๊มหัวใจ (CPR)'],
-  ['burn','Burn care','แผลไฟไหม้']
+  ['case','Random patient (full treatment)','สุ่มผู้ป่วย (รักษาครบทุกขั้น)','무작위 환자 (전체 치료)'],
+  ['wound','Wound care','ทำแผล','상처 처치'],
+  ['bullet','Surgery · remove the bullet','ผ่าตัดเอากระสุน','수술 · 총알 제거'],
+  ['xray','X-ray','เอกซเรย์','엑스레이'],
+  ['meds','Medicine','จัดยา','투약'],
+  ['cpr','CPR · restart the heart','ปั๊มหัวใจ (CPR)','심폐소생술 (CPR)'],
+  ['burn','Burn care','แผลไฟไหม้','화상 치료']
 ];
-const XPARTS=[['head','Head','ศีรษะ'],['chest','Chest','หน้าอก'],['abdomen','Abdomen','ท้อง'],['right_arm','Arm','แขน'],['right_hand','Hand','มือ'],['right_leg','Leg','ขา'],['right_foot','Foot','เท้า']];
-const KINDS=[['fracture','Fracture','กระดูกหัก'],['gunshot','Gunshot','ถูกยิง'],['dislocation','Dislocation','ข้อเคลื่อน']];
-const WLV=[[1,'Level 1 · small cut','ระดับ 1 · แผลเล็ก'],[2,'Level 2 · open wound','ระดับ 2 · แผลเปิด'],[3,'Level 3 · deep wound','ระดับ 3 · แผลลึก']];
-const MCASES=[[{left_arm:'bleeding'},'Bleeding','แผลเลือดออก'],[{right_leg:'fracture'},'Broken leg','ขาหัก'],[{chest:'bruise',head:'pain'},'Bruise + headache','ช้ำ + ปวดหัว'],[{left_hand:'burning'},'Burn','แสบ'],[{abdomen:'itch'},'Itch','คัน'],[{chest:'cough'},'Cough','ไอ'],[{abdomen:'worms',x:'constipation'},'Worms + constipation','พยาธิ + ท้องผูก'],[{head:'insomnia',y:'cold'},'Insomnia + cold','นอนไม่หลับ + หวัด'],[{right_arm:'inflammation'},'Inflammation','อักเสบ'],[{head:'fever'},'Fever','ไข้'],[{back:'muscle'},'Muscle pain','ปวดกล้ามเนื้อ'],[{knee:'joint'},'Joint pain','ปวดข้อ'],[{abdomen:'cramps'},'Period cramps','ปวดประจำเดือน'],[{chest:'phlegm'},'Phlegm','เสมหะ'],[{face:'allergy'},'Allergy','ภูมิแพ้'],[{abdomen:'stomach'},'Stomach ache','ปวดท้อง/กรด'],[{abdomen:'diarrhea'},'Diarrhea','ท้องเสีย'],[{abdomen:'nausea'},'Nausea','คลื่นไส้'],[{body:'anemia'},'Anemia','โลหิตจาง'],[{body:'weak'},'Weakness','อ่อนเพลีย'],[{head:'anxiety'},'Anxiety','เครียด']];
-const CONDS=[['bleeding','Bleeding','เลือดออก'],['stab','Stab wound','ถูกแทง'],['gunshot','Gunshot','ถูกยิง'],['fracture','Fracture','กระดูกหัก'],['burn','Burn','ไฟไหม้'],['dislocation','Dislocation','ข้อเคลื่อน'],['bruise','Bruise','ฟกช้ำ'],['cardiac','Cardiac arrest','หัวใจหยุดเต้น']];
+const XPARTS=[['head','Head','ศีรษะ','머리'],['chest','Chest','หน้าอก','가슴'],['abdomen','Abdomen','ท้อง','복부'],['right_arm','Arm','แขน','팔'],['right_hand','Hand','มือ','손'],['right_leg','Leg','ขา','다리'],['right_foot','Foot','เท้า','발']];
+const KINDS=[['fracture','Fracture','กระดูกหัก','골절'],['gunshot','Gunshot','ถูกยิง','총상'],['dislocation','Dislocation','ข้อเคลื่อน','탈구']];
+const WLV=[[1,'Level 1 · small cut','ระดับ 1 · แผลเล็ก','1단계 · 작은 상처'],[2,'Level 2 · open wound','ระดับ 2 · แผลเปิด','2단계 · 벌어진 상처'],[3,'Level 3 · deep wound','ระดับ 3 · แผลลึก','3단계 · 깊은 상처']];
+const MCASES=[[{left_arm:'bleeding'},'Bleeding','แผลเลือดออก','출혈'],[{right_leg:'fracture'},'Broken leg','ขาหัก','다리 골절'],[{chest:'bruise',head:'pain'},'Bruise + headache','ช้ำ + ปวดหัว','타박상 + 두통'],[{left_hand:'burning'},'Burn','แสบ','화상'],[{abdomen:'itch'},'Itch','คัน','가려움'],[{chest:'cough'},'Cough','ไอ','기침'],[{abdomen:'worms',x:'constipation'},'Worms + constipation','พยาธิ + ท้องผูก','기생충 + 변비'],[{head:'insomnia',y:'cold'},'Insomnia + cold','นอนไม่หลับ + หวัด','불면증 + 감기'],[{right_arm:'inflammation'},'Inflammation','อักเสบ','염증'],[{head:'fever'},'Fever','ไข้','발열'],[{back:'muscle'},'Muscle pain','ปวดกล้ามเนื้อ','근육통'],[{knee:'joint'},'Joint pain','ปวดข้อ','관절통'],[{abdomen:'cramps'},'Period cramps','ปวดประจำเดือน','생리통'],[{chest:'phlegm'},'Phlegm','เสมหะ','가래'],[{face:'allergy'},'Allergy','ภูมิแพ้','알레르기'],[{abdomen:'stomach'},'Stomach ache','ปวดท้อง/กรด','복통·위산'],[{abdomen:'diarrhea'},'Diarrhea','ท้องเสีย','설사'],[{abdomen:'nausea'},'Nausea','คลื่นไส้','메스꺼움'],[{body:'anemia'},'Anemia','โลหิตจาง','빈혈'],[{body:'weak'},'Weakness','อ่อนเพลีย','무기력'],[{head:'anxiety'},'Anxiety','เครียด','불안']];
+const CONDS=[['bleeding','Bleeding','เลือดออก','출혈'],['stab','Stab wound','ถูกแทง','자상'],['gunshot','Gunshot','ถูกยิง','총상'],['fracture','Fracture','กระดูกหัก','골절'],['burn','Burn','ไฟไหม้','화상'],['dislocation','Dislocation','ข้อเคลื่อน','탈구'],['bruise','Bruise','ฟกช้ำ','타박상'],['cardiac','Cardiac arrest','หัวใจหยุดเต้น','심정지']];
 const S={proc:'case',wl:1,pain:3,part:'right_arm',kind:'fracture',mc:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('custia.doctorSim')||'{}'))}catch(e){}
 if(!PROCS.some(p=>p[0]===S.proc))S.proc='case';
@@ -90,28 +90,28 @@ function newPatient(){
   for(let i=0;i<n;i++){let c=pick(CONDS)[0];let p=c==='cardiac'?'chest':pick(PARTS)[0];if(c==='cardiac'&&used.has('chest'))c='bleeding';if(used.has(p))continue;used.add(p);conditions[p]=c}
   return{conditions,pain_level:1+Math.floor(Math.random()*5),blood_loss:Math.floor(Math.random()*15)};
 }
-const opt=(list,val,lab)=>list.map(x=>{const v=typeof x==='number'?x:x[0];return `<option value="${v}"${String(v)===String(val)?' selected':''}>${typeof x==='number'?T('Pain ','ความเจ็บ ')+x:T(x[1],x[2])}</option>`}).join('');
+const opt=(list,val,lab)=>list.map(x=>{const v=typeof x==='number'?x:x[0];return `<option value="${v}"${String(v)===String(val)?' selected':''}>${typeof x==='number'?T('Pain ','ความเจ็บ ','통증 ')+x:T(x[1],x[2],x[3])}</option>`}).join('');
 const sel=(id,label,list,val)=>`<label>${label}<select id="${id}">${opt(list,val)}</select></label>`;
 function renderControls(){
-  $('lProc').textContent=T('PROCEDURE','การรักษา');
+  $('lProc').textContent=T('PROCEDURE','การรักษา','치료');
   $('proc').innerHTML=opt(PROCS,S.proc);
   const P=[1,2,3,4,5];let h='';
-  if(S.proc==='wound')h=sel('wl',T('LEVEL','ระดับแผล'),WLV,S.wl);
-  else if(S.proc==='xray')h=sel('part',T('BODY PART','ส่วนของร่างกาย'),XPARTS,S.part)+sel('kind',T('INJURY','อาการบาดเจ็บ'),KINDS,S.kind)+sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
-  else if(S.proc==='meds')h=sel('mc',T('SYMPTOMS','อาการ'),MCASES.map((c,i)=>[i,c[1],c[2]]),S.mc)+sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
-  else if(S.proc!=='case')h=sel('pain',T('PAIN','ความเจ็บ'),P,S.pain);
+  if(S.proc==='wound')h=sel('wl',T('LEVEL','ระดับแผล','상처 단계'),WLV,S.wl);
+  else if(S.proc==='xray')h=sel('part',T('BODY PART','ส่วนของร่างกาย','부위'),XPARTS,S.part)+sel('kind',T('INJURY','อาการบาดเจ็บ','부상'),KINDS,S.kind)+sel('pain',T('PAIN','ความเจ็บ','통증'),P,S.pain);
+  else if(S.proc==='meds')h=sel('mc',T('SYMPTOMS','อาการ','증상'),MCASES.map((c,i)=>[i,c[1],c[2],c[3]]),S.mc)+sel('pain',T('PAIN','ความเจ็บ','통증'),P,S.pain);
+  else if(S.proc!=='case')h=sel('pain',T('PAIN','ความเจ็บ','통증'),P,S.pain);
   $('opts').innerHTML=h;$('opts').hidden=!h;
-  $('again').textContent=S.proc==='case'?T('↻ NEW PATIENT','↻ สุ่มผู้ป่วยใหม่'):T('↻ RESTART','↻ เริ่มใหม่');
+  $('again').textContent=S.proc==='case'?T('↻ NEW PATIENT','↻ สุ่มผู้ป่วยใหม่','↻ 새 환자'):T('↻ RESTART','↻ เริ่มใหม่','↻ 다시 시작');
 }
-const stat=()=>{$('stat').innerHTML=`<span>${T('MISTAKES ','พลาด ')}${m}</span><span>${T('BLOOD LOSS +','เสียเลือด +')}${m}%</span>`};
+const stat=()=>{$('stat').innerHTML=`<span>${T('MISTAKES ','พลาด ','실수 ')}${m}</span><span>${T('BLOOD LOSS +','เสียเลือด +','출혈 +')}${m}%</span>`};
 function caseCard(){
-  const st=$('stage');const li=Object.entries(patient.conditions).map(([p,c])=>{const pp=PARTS.find(x=>x[0]===p),cc=CONDS.find(x=>x[0]===c);return `<li>${pp?T(pp[1],pp[2]):p} — <b>${cc?T(cc[1],cc[2]):c}</b></li>`}).join('');
-  st.innerHTML=`<div class="casecard"><h2>${T('Incoming patient','ผู้ป่วยเข้ามาใหม่')}</h2><div>${T('Pain','ความเจ็บ')} ${patient.pain_level}/5 · ${T('Blood loss','เสียเลือด')} ${patient.blood_loss}%</div><ul>${li}</ul><button class="btn go" id="treat" type="button">${T('START TREATMENT','เริ่มรักษา')}</button></div>`;
-  $('treat').onclick=()=>window.custiaHealthGames.start(patient,{onMistake:()=>{m++;stat()},onDone:r=>{$('help').textContent=T('Treatment finished. Suggested health: ','รักษาเสร็จแล้ว สุขภาพที่แนะนำ: ')+r.health+'%'}});
+  const st=$('stage');const li=Object.entries(patient.conditions).map(([p,c])=>{const pp=PARTS.find(x=>x[0]===p),cc=CONDS.find(x=>x[0]===c);return `<li>${pp?T(pp[1],pp[2],pp[3]):p} — <b>${cc?T(cc[1],cc[2],cc[3]):c}</b></li>`}).join('');
+  st.innerHTML=`<div class="casecard"><h2>${T('Incoming patient','ผู้ป่วยเข้ามาใหม่','새 환자 도착')}</h2><div>${T('Pain','ความเจ็บ','통증')} ${patient.pain_level}/5 · ${T('Blood loss','เสียเลือด','출혈')} ${patient.blood_loss}%</div><ul>${li}</ul><button class="btn go" id="treat" type="button">${T('START TREATMENT','เริ่มรักษา','치료 시작')}</button></div>`;
+  $('treat').onclick=()=>window.custiaHealthGames.start(patient,{onMistake:()=>{m++;stat()},onDone:r=>{$('help').textContent=T('Treatment finished. Suggested health: ','รักษาเสร็จแล้ว สุขภาพที่แนะนำ: ','치료 완료. 권장 체력: ')+r.health+'%'}});
 }
 function go(fresh){
   cur?.stop?.();cur=null;m=0;stat();$('help').textContent='';const st=$('stage');st.replaceChildren();
-  const o={painLevel:+S.pain,onHelp:t=>{$('help').textContent=t},onMistake:()=>{m++;stat()},onDone:()=>{$('help').textContent=T('Done! Mistakes: ','เสร็จแล้ว! พลาด: ')+m}};
+  const o={painLevel:+S.pain,onHelp:t=>{$('help').textContent=t},onMistake:()=>{m++;stat()},onDone:()=>{$('help').textContent=T('Done! Mistakes: ','เสร็จแล้ว! พลาด: ','완료! 실수: ')+m}};
   if(S.proc==='case'){if(fresh||!patient)patient=newPatient();caseCard();return}
   if(S.proc==='wound')window.custiaWound14.mount(st,Object.assign(o,{level:+S.wl,painLevel:+S.wl===1?2:+S.wl===2?3:4}));
   else if(S.proc==='bullet')window.custiaWound14.mount(st,Object.assign(o,{mode:'bullet'}));
@@ -126,19 +126,20 @@ document.querySelector('.panel').addEventListener('change',e=>{
 });
 $('again').onclick=()=>go(true);
 function texts(){
-  $('ttl').firstChild.textContent=T('Simulate as prison doctor','จำลองเป็นหมอเรือนจำ');
-  $('chip').textContent='⚠ '+T('Contains blood and wounds','มีภาพเลือดและบาดแผล');
-  $('gh').textContent=T('⚠ Content warning','⚠ คำเตือนก่อนเล่น');
-  $('gp').textContent=T('This game shows blood, open wounds, stitches and surgery (cartoon style). Mistakes add blood loss. If you are sensitive to blood, please go back.','เกมนี้มีภาพเลือด บาดแผลเปิด การเย็บแผล และการผ่าตัด (ภาพแบบการ์ตูน) ทำพลาดแล้วจะเสียเลือดเพิ่ม ถ้าไม่สะดวกดูภาพเลือด กดกลับได้เลย');
-  $('gs').textContent=T("Don't warn me again on this device",'ไม่ต้องเตือนอีกในเครื่องนี้');
-  $('gok').textContent=T('I UNDERSTAND · PLAY','เข้าใจแล้ว · เริ่มเล่น');$('gback').textContent=T('Back','กลับ');
+  $('ttl').firstChild.textContent=T('Simulate as prison doctor','จำลองเป็นหมอเรือนจำ','교도소 의사 시뮬레이션');
+  $('chip').textContent='⚠ '+T('Contains blood and wounds','มีภาพเลือดและบาดแผล','피와 상처 묘사가 있습니다');
+  $('gh').textContent=T('⚠ Content warning','⚠ คำเตือนก่อนเล่น','⚠ 콘텐츠 경고');
+  $('gp').textContent=T('This game shows blood, open wounds, stitches and surgery (cartoon style). Mistakes add blood loss. If you are sensitive to blood, please go back.','เกมนี้มีภาพเลือด บาดแผลเปิด การเย็บแผล และการผ่าตัด (ภาพแบบการ์ตูน) ทำพลาดแล้วจะเสียเลือดเพิ่ม ถ้าไม่สะดวกดูภาพเลือด กดกลับได้เลย','이 게임에는 피, 벌어진 상처, 봉합과 수술 장면(만화풍)이 나옵니다. 실수하면 출혈이 늘어납니다. 피를 보기 힘드시다면 뒤로 가 주세요.');
+  $('gs').textContent=T("Don't warn me again on this device",'ไม่ต้องเตือนอีกในเครื่องนี้','이 기기에서 다시 보지 않기');
+  $('gok').textContent=T('I UNDERSTAND · PLAY','เข้าใจแล้ว · เริ่มเล่น','확인했습니다 · 시작');$('gback').textContent=T('Back','กลับ','뒤로');
 }
 let gated=true;try{gated=localStorage.getItem('custia.doctorWarn')!=='off'}catch(e){}
 $('gate').hidden=!gated;
 $('gok').onclick=()=>{if($('gskip').checked){try{localStorage.setItem('custia.doctorWarn','off')}catch(e){}}$('gate').hidden=true;go(false)};
-new MutationObserver(()=>{texts();renderControls();go(false)}).observe(H,{attributes:true,attributeFilter:['lang']});
+let shown=H.lang;const relang=()=>{if(H.lang===shown)return;shown=H.lang;texts();renderControls();if($('gate').hidden)go(false)};
+new MutationObserver(relang).observe(H,{attributes:true,attributeFilter:['lang']});document.addEventListener('custia:languagechange',relang);
 texts();renderControls();stat();if(!gated)go(false);
 }
 </script>
-<script src="language.js?v=0951"></script><script src="lang-ko14.js?v=1"></script>
+<script src="language.js?v=native1"></script><script src="lang-ko14.js?v=native1"></script>
 </body></html>
