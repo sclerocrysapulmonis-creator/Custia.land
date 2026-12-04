@@ -6,7 +6,7 @@
 (function () {
   if (window.__health14) return; window.__health14 = true;
   const H = document.documentElement;
-  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
+  const T = (en, th) => (H.lang === 'th' ? th : en);
   const VIEW = ['doctor', 'guard', 'teacher', 'clairvoyant'];
   const role = () => H.dataset.personnel || '';
   const isViewer = () => VIEW.includes(role());

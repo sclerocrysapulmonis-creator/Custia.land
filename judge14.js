@@ -4,7 +4,7 @@
    - Dead prisoners show the verdict; admins (testing) can undo it with "REVIVE (TEST)". */
 (function () {
   if (window.custiaJudge14) return;
-  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
+  const H = document.documentElement, T = (en, th) => (H.lang === 'th' ? th : en);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; e.setAttribute('data-no-translate', ''); return e; };
   const cur = () => { try { return typeof current !== 'undefined' ? current : null; } catch { return null; } };
   async function getDb() {
@@ -13,7 +13,11 @@
   }
   async function call(name, args) { const db = await getDb(); const r = await db.rpc(name, args || {}); if (r.error) throw r.error; return r.data; }
   const isJudge = () => H.dataset.personnel === 'judge';
-  let admin = null; (async () => { try { admin = !!(await call('custia_is_admin14')); } catch { admin = false; } })();
+  // admin check: the sign-in session may load after this script → re-check a few times and on sign-in changes
+  let admin = null, checking = false;
+  async function checkAdmin() { if (checking || admin) return; checking = true; try { admin = !!(await call('custia_is_admin14')); } catch { admin = false; } checking = false; }
+  [0, 1500, 4000, 9000, 20000].forEach(t => setTimeout(checkAdmin, t));
+  (async () => { try { const db = await getDb(); db.auth.onAuthStateChange(() => { admin = null; setTimeout(checkAdmin, 300); }); } catch {} })();
   const verdicts = {}; // uid -> verdict|null (cache)
   const nameOf = r => String(r.alias || r.name || 'Unknown') + (r.id ? ' · #' + r.id : '');
   const dead = r => (r.onlineRow && r.onlineRow.life_status) === 'dead';
@@ -103,6 +107,15 @@
     if (on) { if (!a) { a = document.createElement('a'); a.className = 'j14-execlink'; a.href = 'execution.html'; a.setAttribute('data-no-translate', ''); document.body.append(a); }
       const t = T('⚖ EXECUTION DAY', '⚖ วันประหาร'); if (a.textContent !== t) a.textContent = t; } else a?.remove();
   }
-  setInterval(() => { draw(); link(); }, 1000);
+  // admin board entry lives on the admin's own profile (portal.html), not floating over the site
+  function adminLink() {
+    document.querySelector('.j14-adminlink')?.remove();
+    const host = document.getElementById('identity'); let a = document.querySelector('.j14-adminboard');
+    if (admin && host && document.getElementById('logout')) {
+      if (!a) { a = document.createElement('a'); a.className = 'j14-adminboard'; a.href = 'admin.html'; a.setAttribute('data-no-translate', ''); host.after(a); }
+      const t = T('⚙ ADMIN BOARD', '⚙ กระดานแอดมิน'); if (a.textContent !== t) a.textContent = t;
+    } else a?.remove();
+  }
+  setInterval(() => { draw(); link(); adminLink(); }, 1000);
   window.custiaJudge14 = { draw, openSentence };
 })();

@@ -3,7 +3,7 @@
    Every mistake calls onMistake() (server adds +1% blood loss, health never below 1). */
 (function () {
   const H = document.documentElement;
-  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
+  const T = (en, th) => (H.lang === 'th' ? th : en);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const rnd = n => Math.floor(Math.random() * n);
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };

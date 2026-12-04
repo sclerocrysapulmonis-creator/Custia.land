@@ -5,7 +5,7 @@
 import { db } from './mail-notifications948.js?v=1415';
 const H = document.documentElement;
 try { H.lang = localStorage.getItem('custia.language') === 'th' ? 'th' : (localStorage.getItem('custia.language') || 'en'); } catch {}
-const T = (e, t) => H.lang === 'th' ? t : (window.custiaKoT?window.custiaKoT(e):e), $ = id => document.getElementById(id);
+const T = (e, t) => H.lang === 'th' ? t : e, $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 async function call(n, a) { const r = await db.rpc(n, a || {}); if (r.error) throw Error(r.error.message); return r.data; }
 let ac = null; const ctx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { ac = null; } return ac; };
@@ -26,6 +26,10 @@ async function boot() {
   texts();
   const s = (await db.auth.getSession()).data.session; signedIn = !!s;
   if (signedIn) { try { host = await call('custia_exec14_host'); } catch { host = null; } }
+  try { const st = await call('custia_site14_settings'); let adm = false; if (signedIn) { try { adm = !!(await call('custia_is_admin14')); } catch {} }
+    if (st && st.game_execution === false && !adm) { $('setup').replaceChildren(el('p', 'j-k', T('CLOSED FOR AN UPDATE', 'ปิดปรับปรุงชั่วคราว')), el('p', 'j-small', T('The Execution Day minigame is being updated by the admins. Please come back later.', 'มินิเกมวันประหารกำลังถูกอัปเดตโดยแอดมิน กรุณากลับมาใหม่ภายหลัง'))); return; }
+    if (st && st.game_execution === false && adm) $('warn').textContent += T('  · ADMIN: this minigame is switched OFF for players.', '  · แอดมิน: มินิเกมนี้ปิดสำหรับผู้เล่นอยู่');
+  } catch (e) {}
   home();
 }
 

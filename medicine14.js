@@ -4,7 +4,7 @@
    Wrong / missing pills or a bad water level on submit = mistakes (onMistake). */
 (function () {
   const H = document.documentElement;
-  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
+  const T = (en, th) => (H.lang === 'th' ? th : en);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* id, EN name, TH use, shape, colour A, colour B, label colour */

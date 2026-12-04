@@ -3,7 +3,7 @@
   const B = document.body; if (!B.classList.contains('h14-page')) return;
   const H = document.documentElement, api = window.custiaHealth14; if (!api) return;
   const { PARTS, partName, condName, LEVELS, silhouette, call } = api;
-  const T = (en, th) => (H.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
+  const T = (en, th) => (H.lang === 'th' ? th : en);
   const role = () => H.dataset.personnel || '';
   const doctor = () => role() === 'doctor';
   const viewer = () => ['doctor', 'guard', 'teacher', 'clairvoyant'].includes(role());
@@ -94,6 +94,7 @@
       if (c && (c.status === 'open' || c.status === 'taken') && window.custiaHealthGames) {
         const g = el('button', 'hp-btn go', S.sug[c.id] ? T('TREAT AGAIN ▶', 'รักษาอีกครั้ง ▶') : T('START TREATMENT ▶', 'เริ่มรักษา ▶')); g.type = 'button';
         g.onclick = async () => {
+          try { const st = await call('custia_site14_settings'); if (st && st.game_treatment === false && !(await call('custia_is_admin14'))) { msg.textContent = T('Treatment minigames are closed for an update. Please try again later.', 'มินิเกมการรักษาปิดปรับปรุงชั่วคราว กรุณาลองใหม่ภายหลัง'); return; } } catch (e) { /* settings unavailable → allow */ }
           if (c.status === 'open') { try { const t = await call('custia_health14_take', { p_call: c.id }); if (t === 'unavailable') { msg.textContent = T('Another doctor already took this case.', 'หมอคนอื่นรับเคสนี้ไปแล้ว'); refresh(); return; } c.status = 'taken'; } catch (e) { msg.textContent = e.message; return; } }
           S.busy = true;
           window.custiaHealthGames.start(c, {
