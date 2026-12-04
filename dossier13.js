@@ -28,7 +28,7 @@
   ];
   const TAB_LEFT = ['8%', '46%', '22%', '62%', '4%', '38%'];
 
-  const T = (en, th) => (document.documentElement.lang === 'th' ? th : en);
+  const T = (en, th) => (document.documentElement.lang === 'th' ? th : (window.custiaKoT?window.custiaKoT(en):en));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.dataset.tab = 'dz'; if (fn) b.onclick = fn; return b; }; // data-tab keeps legacy #records button-hiding rules off
   const svg = (markup, cls, vb) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); if (vb) s.setAttribute('viewBox', vb); s.innerHTML = markup; return s; };
@@ -142,22 +142,6 @@
 
 
   /* Stage 14.11 — cut away empty transparent space around a full-body picture so it fills the frame. */
-  // wide poses (arm out…) used to shrink to the panel width → fill the panel height instead and crop the sides
-  function fitBody(im) {
-    const box = im.parentElement; if (!box || !im.naturalWidth) return;
-    const r = im.naturalWidth / im.naturalHeight, br = box.clientWidth / Math.max(1, box.clientHeight - 30);
-    if (im.dataset.headsrc !== im.currentSrc) { im.dataset.headsrc = im.currentSrc; // keep the head in view when the sides are cropped
-      try { const w = 120, h = Math.max(1, Math.round(120 / r)), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, w, h);
-        const d = g.getImageData(0, 0, w, Math.max(1, Math.round(h * 0.14))).data; let sx = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 12) { sx += (i / 4) % w; n++; }
-        im.dataset.headx = n ? Math.round(sx / n / w * 100) : 50; } catch { im.dataset.headx = 50; } }
-    if (r > br) { // fill the height, but never zoom in more than 1.7× the panel width (very wide poses)
-      const bw = box.clientWidth, h = Math.min(box.clientHeight - 30, bw * 1.7 / r), iw = h * r, hp = +im.dataset.headx / 100 * iw;
-      const pos = Math.max(0, Math.min(100, (hp - bw / 2) / Math.max(1, iw - bw) * 100));
-      im.style.objectPosition = pos.toFixed(1) + '% bottom'; im.style.setProperty('height', h + 'px', 'important'); }
-    else { im.style.objectPosition = ''; im.style.removeProperty('height'); }
-    im.classList.toggle('dz-fill', r > br);
-    if (!im._fitRO && window.ResizeObserver) { im._fitRO = new ResizeObserver(() => fitBody(im)); im._fitRO.observe(box); }
-  }
   function trimBody(im) {
     try {
       if (im.dataset.trimmed) return; im.dataset.trimmed = '1';
@@ -192,7 +176,7 @@
     const page = el('div', 'dz-left');
     const tab = el('div', 'dz-foldertab'); tab.append(svg(LOGO, 'dz-logo', '0 0 120 120'), document.createTextNode('CUSTIA DOCUMENT')); page.append(tab);
     const paper = el('div', 'dz-body');
-    if (r.body) { const im = new Image(); im.crossOrigin = 'anonymous'; im.addEventListener('load', () => trimBody(im), { once: true }); im.addEventListener('load', () => fitBody(im)); im.src = r.body; im.alt = 'Full body of ' + (r.alias || r.name || ''); im.onerror = () => { if (im.crossOrigin && !im.dataset.retry) { im.dataset.retry = '1'; im.dataset.trimmed = '1'; im.removeAttribute('crossorigin'); im.src = r.body; return; } im.replaceWith(el('span', 'dz-bodyph', 'FULL BODY')); }; paper.append(im); }
+    if (r.body) { const im = new Image(); im.crossOrigin = 'anonymous'; im.addEventListener('load', () => trimBody(im), { once: true }); im.src = r.body; im.alt = 'Full body of ' + (r.alias || r.name || ''); im.onerror = () => { if (im.crossOrigin && !im.dataset.retry) { im.dataset.retry = '1'; im.dataset.trimmed = '1'; im.removeAttribute('crossorigin'); im.src = r.body; return; } im.replaceWith(el('span', 'dz-bodyph', 'FULL BODY')); }; paper.append(im); }
     else { paper.append(svg(BODY, 'dz-bodyicon', '0 0 44 96')); paper.setAttribute('data-empty', ''); }
     paper.append(el('span', 'dz-bodycap', 'FULL BODY · ' + (r.Height ? r.Height + 'CM' : '—')));
     page.append(paper, el('span', 'dz-clip'));
@@ -299,12 +283,14 @@
     const wrap = el('div', 'dz-relwrap');
     const tab = el('div', 'dz-foldertab'); tab.append(svg(LOGO, 'dz-logo', '0 0 120 120'), document.createTextNode('RELATIONSHIPS · ' + (r.alias || r.name || '').toUpperCase())); wrap.append(tab);
     if (rankOf(r) === 'Clairvoyant') { const m = el('div', 'dz-relempty r14r-none'); m.textContent = T('THE CLAIRVOYANT IS BOUND TO NO ONE.', 'ผู้หยั่งรู้ไม่ผูกพันกับผู้ใด'); m.style.cssText = 'position:relative;padding:60px 20px;text-align:center;font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.2em;opacity:.8'; wrap.append(m); return wrap; }
-    const rtheme = themeOf(r);
+    let rtheme = themeOf(r);
+    // Stage 14.55: each member of The Seven has their own board (Sanguis keeps the space one)
+    if (rtheme === 'manager' && window.custiaRel14?.sevenTheme) rtheme = window.custiaRel14.sevenTheme(r) || rtheme;
     if (window.custiaRel14 && window.custiaRel14.themes.includes(rtheme)) {
       if (!st.relSel || !st.rels.includes(st.relSel)) st.relSel = st.rels[0] || null;
       const note = el('div', 'dz-relnote');
       const rels = st.rels.map(x => { const o = recordOf(x.target); return { x, name: o?.alias || 'Unknown', no: o?.id || '???', portrait: o?.portrait || '', label: labelOf(x), color: colorOf(x), note: val(x.note) }; });
-      const sub = { guard: 'GUARD', teacher: 'TEACHER', doctor: 'PRISON DOCTOR', manager: 'MANAGER', judge: 'THE BENCH' }[rtheme];
+      const sub = { guard: 'GUARD', teacher: 'TEACHER', doctor: 'PRISON DOCTOR', manager: 'MANAGER', judge: 'THE BENCH' }[rtheme] || 'THE SEVEN';
       const board = window.custiaRel14.build(rtheme, { owner: { name: (rtheme === 'doctor' && !/^dr\.?\s/i.test(r.alias || '') ? 'Dr. ' : rtheme === 'judge' && !/^hon\.?\s/i.test(r.alias || '') ? 'Hon. ' : '') + (r.alias || r.name || ''), sub, portrait: r.portrait || '' }, rels, sel: st.relSel, onSelect: x => { st.relSel = x; drawNote(note, r); } });
       const shell = el('div', 'r14r-shell'); shell.setAttribute('data-theme', rtheme);
       drawNote(note, r);

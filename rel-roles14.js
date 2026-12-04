@@ -12,10 +12,10 @@ let ac=null;
 function blip(f1,f2,type,vol){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+.14);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.045,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)}catch(e){}}
 const SND={judge:()=>{},guard:()=>blip(880,1320,'square',.03),teacher:()=>blip(520,660,'triangle'),doctor:()=>blip(660,990,'sine'),manager:()=>blip(330,495,'sine')};
 const empty=()=>`<p class="r14r-empty">${TH()?'ยังไม่มีความสัมพันธ์':'NO LINKS ON FILE'}</p>`;
-function selectable(root,theme,rels,o){
+function selectable(root,theme,rels,o){const snd=SND[theme]||(()=>{});
   root.addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b||!root.contains(b))return;const r=rels[+b.dataset.ri];
     root.querySelectorAll('[data-ri].is-sel').forEach(n=>n.classList.remove('is-sel'));root.querySelectorAll(`[data-ri="${b.dataset.ri}"]`).forEach(n=>n.classList.add('is-sel'));
-    SND[theme]();o.onSelect&&o.onSelect(r.x);if(theme==='manager')root._pause=r});
+    snd();o.onSelect&&o.onSelect(r.x);if(theme==='manager')root._pause=r});
 }
 const selIdx=(rels,sel)=>rels.findIndex(r=>r.x===sel);
 
@@ -119,5 +119,9 @@ let current=null;
 addEventListener('resize',()=>{if(current&&current.isConnected&&current._resize)current._resize()});
 function build(theme,o){if(!B[theme])return null;if(!document.querySelector('link[href^="rel-roles14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='rel-roles14.css?v=2';document.head.append(l)}
   const el=B[theme](o);current=el;return el}
-window.custiaRel14={build,themes:Object.keys(B),replay(){if(current&&current.isConnected&&current._replay)current._replay()}};
+const api={build,themes:Object.keys(B),replay(){if(current&&current.isConnected&&current._replay)current._replay()},
+  // Stage 14.55: other files can add boards (seven-rel14.js)
+  register(name,fn){B[name]=fn;if(!api.themes.includes(name))api.themes.push(name)},
+  h:{esc,pic,empty,TH,blip,selectable,selIdx}};
+window.custiaRel14=api;
 })();
