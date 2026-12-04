@@ -108,14 +108,8 @@
       const t = T('⚖ EXECUTION DAY', '⚖ วันประหาร'); if (a.textContent !== t) a.textContent = t; } else a?.remove();
   }
   // admin board entry lives on the admin's own profile (portal.html), not floating over the site
-  function adminLink() {
-    document.querySelector('.j14-adminlink')?.remove();
-    const host = document.getElementById('identity'); let a = document.querySelector('.j14-adminboard');
-    if (admin && host && document.getElementById('logout')) {
-      if (!a) { a = document.createElement('a'); a.className = 'j14-adminboard'; a.href = 'admin.html'; a.setAttribute('data-no-translate', ''); host.after(a); }
-      const t = T('⚙ ADMIN BOARD', '⚙ กระดานแอดมิน'); if (a.textContent !== t) a.textContent = t;
-    } else a?.remove();
-  }
+  // the admin board button is added by support14.js (profile page only)
+  function adminLink() { document.querySelector('.j14-adminlink')?.remove(); }
   setInterval(() => { draw(); link(); adminLink(); }, 1000);
   window.custiaJudge14 = { draw, openSentence };
 })();

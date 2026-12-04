@@ -3,13 +3,63 @@
    Tickets are stored in Supabase (custia_tickets14) and mirrored to Google Sheets by an Apps Script.
    Signed-in players get an on-site notice when an admin answers. */
 import { db } from './mail-notifications948.js?v=1415';
+// Separate admin site: put its address here once it is deployed (e.g. 'https://custia-admin.vercel.app/')
+const ADMIN_URL = 'https://admincustia-1db5.vercel.app/';
 const H = document.documentElement, FB = 'https://www.facebook.com/share/1CRYZ7quJp/';
 const T = (en, th, ko) => (H.lang === 'th' ? th : H.lang === 'ko' && ko ? ko : en);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; e.setAttribute('data-no-translate', ''); return e; };
-async function call(n, a) { const r = await db.rpc(n, a || {}); if (r.error) throw Error(r.error.message); return r.data; }
+// Direct REST calls: supabase-js getSession() can hang on some tablets when several tabs of the site
+// are open (auth lock). Read the saved session ourselves and call PostgREST with fetch + timeouts.
+const SB_URL = 'https://mtupbtlqbjtladkogjrq.supabase.co', SB_KEY = 'sb_publishable_BuroUNv_POvAOMO4Gf2JsQ_3o6sPyCu', SB_STORE = 'sb-mtupbtlqbjtladkogjrq-auth-token';
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(Error('timeout')), ms))]);
+function savedSession() { try { const v = JSON.parse(localStorage.getItem(SB_STORE) || 'null'); return v && (v.access_token ? v : v.currentSession) || null; } catch { return null; } }
+async function token() {
+  let s = savedSession(); if (!s) return null;
+  if (s.expires_at && s.expires_at * 1000 < Date.now() + 30000) { try { await withTimeout(db.auth.refreshSession(), 5000); } catch {} s = savedSession(); }
+  return s && s.access_token || null;
+}
+async function call(n, a) {
+  const t = await token();
+  const r = await withTimeout(fetch(SB_URL + '/rest/v1/rpc/' + n, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + (t || SB_KEY), 'Content-Type': 'application/json' }, body: JSON.stringify(a || {}) }), 12000);
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch { j = txt; }
+  if (!r.ok) throw Error((j && (j.message || j.hint)) || ('HTTP ' + r.status)); return j;
+}
+
 const fmt = t => t ? new Date(t).toLocaleString(H.lang === 'th' ? 'th-TH' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-let session = null; db.auth.getSession().then(r => { session = r.data.session; if (session) checkAnswers(); });
-db.auth.onAuthStateChange((_e, s) => { session = s; });
+let session = savedSession(); if (session) { checkAnswers(); adminEntry(); }
+db.auth.onAuthStateChange((_e, s) => { const had = !!session; session = s || savedSession(); if (s && !had) { adminEntry(); } if (s) setTimeout(bridgeToAdmin, 200); });
+
+/* Sign-in bridge for the separate admin site: it sends admins to portal.html?to=admin; once signed in here
+   (and confirmed admin) we hand the session back to ADMIN_URL in the URL fragment (never sent to a server). */
+try { if (/[?&]to=admin\b/.test(location.search)) localStorage.setItem('custia.toAdmin', String(Date.now())); } catch {}
+async function bridgeToAdmin() {
+  let t = 0; try { t = +localStorage.getItem('custia.toAdmin') || 0; } catch {}
+  if (!t || Date.now() - t > 10 * 60e3 || !/^https:/.test(ADMIN_URL)) return;
+  const s = savedSession(); if (!s || !s.refresh_token) return;
+  let ok = false; try { ok = (await call('custia_is_admin14')) === true; } catch {}
+  try { localStorage.removeItem('custia.toAdmin'); } catch {}
+  if (!ok) { alert(T('This account is not an admin.', 'บัญชีนี้ไม่ใช่แอดมิน')); return; }
+  location.replace(ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: s.access_token, r: s.refresh_token }))));
+}
+setTimeout(bridgeToAdmin, 300); [1500, 4000].forEach(ms => setTimeout(bridgeToAdmin, ms));
+
+/* "⚙ ADMIN BOARD" on the admin's own profile (portal.html) — runs after the session is ready */
+let isAdmin = false;
+async function adminEntry() {
+  try { isAdmin = (await call('custia_is_admin14')) === true; } catch { isAdmin = false; }
+  const put = () => {
+    const host = document.getElementById('identity'); if (!host || !document.getElementById('logout')) return;
+    let a = document.querySelector('.j14-adminboard');
+    if (isAdmin) { if (!a) { a = document.createElement('a'); a.className = 'j14-adminboard'; a.setAttribute('data-no-translate', ''); host.after(a); } a.href = ADMIN_URL; if (/^https?:/.test(ADMIN_URL)) { a.target = '_blank'; a.rel = 'noopener';
+      // hand the current sign-in to the admin site directly (no second Discord login needed)
+      a.onclick = e => { const ss = savedSession(); if (!ss || !ss.refresh_token) return; e.preventDefault();
+        window.open(ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: ss.access_token, r: ss.refresh_token }))), '_blank', 'noopener'); }; } a.textContent = T('⚙ ADMIN BOARD', '⚙ กระดานแอดมิน', '⚙ 관리자 보드'); }
+    else a?.remove();
+  };
+  put(); [500, 1500, 4000].forEach(t => setTimeout(put, t));
+  new MutationObserver(() => { if (isAdmin && !document.querySelector('.j14-adminboard')) put(); }).observe(document.body, { childList: true, subtree: true });
+}
+window.__custiaAdminCheck = async () => ({ signedIn: !!session, admin: !!(await call('custia_is_admin14').catch(() => false)) });
 
 function shell(kind, title, sub) {
   document.querySelector('.s14-dlg')?.remove();
