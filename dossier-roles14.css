@@ -237,3 +237,5 @@ body.db13.db13-personnel :is(.db13-filters button[aria-pressed=true]){background
 #dossier13[data-theme=judge] .dz-speaker .dz-reels{display:none!important}
 #dossier13[data-theme=judge] .dz-speaker .dz-tape-title{font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;white-space:normal}
 #dossier13[data-theme=judge] .dz-speaker .dz-tape-state{font:600 10px 'IBM Plex Mono',monospace;color:#3a2f12}
+
+#dossier13 .dz-body img.dz-fill{object-fit:cover!important;width:100%!important;height:calc(100% - 30px)!important}
