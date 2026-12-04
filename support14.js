@@ -35,11 +35,11 @@ try { if (/[?&]to=admin\b/.test(location.search)) localStorage.setItem('custia.t
 async function bridgeToAdmin() {
   let t = 0; try { t = +localStorage.getItem('custia.toAdmin') || 0; } catch {}
   if (!t || Date.now() - t > 10 * 60e3 || !/^https:/.test(ADMIN_URL)) return;
-  const s = savedSession(); if (!s || !s.refresh_token) return;
+  const s = savedSession(); if (!s || !s.access_token) return;
   let ok = false; try { ok = (await call('custia_is_admin14')) === true; } catch {}
   try { localStorage.removeItem('custia.toAdmin'); } catch {}
   if (!ok) { alert(T('This account is not an admin.', 'บัญชีนี้ไม่ใช่แอดมิน')); return; }
-  location.replace(ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: s.access_token, r: s.refresh_token }))));
+  location.replace(ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: s.access_token }))));
 }
 setTimeout(bridgeToAdmin, 300); [1500, 4000].forEach(ms => setTimeout(bridgeToAdmin, ms));
 
@@ -52,8 +52,9 @@ async function adminEntry() {
     let a = document.querySelector('.j14-adminboard');
     if (isAdmin) { if (!a) { a = document.createElement('a'); a.className = 'j14-adminboard'; a.setAttribute('data-no-translate', ''); host.after(a); } a.href = ADMIN_URL; if (/^https?:/.test(ADMIN_URL)) { a.target = '_blank'; a.rel = 'noopener';
       // hand the current sign-in to the admin site directly (no second Discord login needed)
-      a.onclick = e => { const ss = savedSession(); if (!ss || !ss.refresh_token) return; e.preventDefault();
-        window.open(ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: ss.access_token, r: ss.refresh_token }))), '_blank', 'noopener'); }; } a.textContent = T('⚙ ADMIN BOARD', '⚙ กระดานแอดมิน', '⚙ 관리자 보드'); }
+      a.onclick = e => { if (!savedSession()) return; e.preventDefault();
+        const w = window.open('about:blank', '_blank');            // open now (popup rules), fill after a fresh token
+        token().then(t => { const url = t ? ADMIN_URL + '#sb=' + encodeURIComponent(btoa(JSON.stringify({ a: t }))) : ADMIN_URL; if (w) w.location.href = url; else location.href = url; }); }; } a.textContent = T('⚙ ADMIN BOARD', '⚙ กระดานแอดมิน', '⚙ 관리자 보드'); }
     else a?.remove();
   };
   put(); [500, 1500, 4000].forEach(t => setTimeout(put, t));
