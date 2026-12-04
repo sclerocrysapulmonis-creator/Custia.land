@@ -10,7 +10,7 @@ const {esc,pic,empty,TH,blip,selectable}=R14.h;
 const SEATS={'222':'frolic','333':'sitis','444':'tabes','555':'chen','666':'gaki','777':'len'};
 const NAMES={frolic:'frolic',sitis:'sitis',tabes:'tabes',chen:'chen',gaki:'gaki',len:'len'};
 function assets(){
-  if(!document.querySelector('link[href^="seven-rel14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='seven-rel14.css?v=1';document.head.append(l)}
+  if(!document.querySelector('link[href^="seven-rel14.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='seven-rel14.css?v=2';document.head.append(l)}
   if(!document.querySelector('link[data-s7font]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.s7font='1';l.href='https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mali:wght@500;600&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap';document.head.append(l)}
 }
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -85,11 +85,11 @@ const CUT=`<svg class="st-fork" viewBox="0 0 14 90" aria-hidden="true"><path d="
 function sitis(o){const rels=o.rels,root=shell('sitis',o);
   root.innerHTML=`<div class="st-head">${TH()?'โต๊ะอาหารของ':'THE TABLE OF'} ${esc(o.owner.name).toUpperCase()} · ${TH()?'เมนูคืนนี้':"TONIGHT'S MENU"}</div><div class="st-room"><div class="st-table"><div class="st-host"><div class="st-chair"><span><img src="${esc(pic(o.owner.portrait))}" alt=""></span></div><b>${esc(o.owner.name)}</b><small>${TH()?'เจ้าของโต๊ะ':'HOST'}</small></div><div class="st-cloth"><div class="st-runner"><i class="st-candle"></i><i class="st-candle"></i><i class="st-candle"></i></div><div class="st-plates"></div></div></div></div>`;
   const box=root.querySelector('.st-plates');
-  rels.forEach((r,i)=>{const b=relBtn('st-seat',i,o.sel===r.x,`<span class="st-plate"><span class="st-food"><img src="${esc(pic(r.portrait))}" alt=""></span>${CUT}<span class="st-glass" style="--c:${esc(r.color)}"></span></span><span class="st-card"><b>${esc(r.name)}</b><i style="color:${esc(r.color)}">${esc(r.label)}</i></span>`);b.style.animationDelay=(.1+i*.07)+'s';box.append(b)});
+  rels.forEach((r,i)=>{const b=relBtn('st-seat',i,o.sel===r.x,`<span class="st-plate"><span class="st-food"><img src="${esc(pic(r.portrait))}" alt=""></span><span class="st-cloche"></span><span class="st-steam"><i></i><i></i><i></i></span>${CUT}<span class="st-glass" style="--c:${esc(r.color)}"></span></span><span class="st-card"><b>${esc(r.name)}</b><i style="color:${esc(r.color)}">${esc(r.label)}</i></span>`);b.style.animationDelay=(.1+i*.07)+'s';box.append(b)});
   if(!rels.length)box.insertAdjacentHTML('beforeend',empty());
   function lay(W){root.classList.toggle('is-v',W<720)}
   sizeWatch(root,lay);lay(root.clientWidth||900);
-  root.addEventListener('click',e=>{if(e.target.closest('[data-ri]'))blip(1500,1490,'sine',.05)});
+  root.addEventListener('click',e=>{if(e.target.closest('[data-ri]')){blip(2200,2150,'sine',.04);setTimeout(()=>blip(1600,1580,'sine',.03),120)}});
   root._replay=()=>{box.querySelectorAll('.st-seat').forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation=''})};
   selectable(root,'sitis',rels,o);return root}
 

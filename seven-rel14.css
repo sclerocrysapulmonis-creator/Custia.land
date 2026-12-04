@@ -6,13 +6,13 @@
 .s7 .r14r-empty{position:absolute;left:0;right:0;top:62%;color:#fff}
 .s7 [class$="-head"]{position:absolute;left:16px;top:14px;z-index:9;font:600 11px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.2em}
 /* the database page hides/reskins buttons inside #records — undo that for our boards */
-html body #dossier13 .s7 button.s7b,html body .s7 button.s7b{display:block!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;text-transform:none!important;letter-spacing:normal!important;color:inherit!important;font-size:inherit!important;line-height:1.3!important}
-html body #dossier13 .s7 img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:0!important;margin:0!important;border:0!important}
-html body #dossier13 .s7 .st-seat{position:relative!important}
-html body #dossier13 .s7 .fr-piece{position:relative!important}
-html body #dossier13 .s7-len button.ln-chip.s7b{position:relative!important;display:flex!important;padding:5px 12px 5px 5px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important}
-html body #dossier13 .s7-len button.ln-chip.s7b.is-sel{background:rgba(255,246,160,.22)!important;border-color:#fff6a0!important}
-html body #dossier13 .s7-len .ln-chip img{width:32px!important;height:32px!important;border-radius:50%!important;flex:none}
+#records #dossier13 .s7 button.s7b,html body .s7 button.s7b{display:block!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;text-transform:none!important;letter-spacing:normal!important;color:inherit!important;font-size:inherit!important;line-height:1.3!important}
+#records #dossier13 .s7 img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:0!important;margin:0!important;border:0!important}
+#records #dossier13 .s7 .st-seat{position:relative!important}
+#records #dossier13 .s7 .fr-piece{position:relative!important}
+#records #dossier13 .s7-len button.ln-chip.s7b{position:relative!important;display:flex!important;padding:5px 12px 5px 5px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important}
+#records #dossier13 .s7-len button.ln-chip.s7b.is-sel{background:rgba(255,246,160,.22)!important;border-color:#fff6a0!important}
+#records #dossier13 .s7-len .ln-chip img{width:32px!important;height:32px!important;border-radius:50%!important;flex:none}
 
 /* ============ TABES ============ */
 .s7-tabes{background:#0b0b0c;color:#e9e3d6;transition:height .3s}
@@ -216,3 +216,19 @@ html body #dossier13 .s7-len .ln-chip img{width:32px!important;height:32px!impor
 .s7-len .ln-chip i{display:block;font:normal 9px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
 .s7-len button.ln-chip.is-sel{background:rgba(255,246,160,.22)!important;border-color:#fff6a0!important}
 @media(max-width:640px){.s7-len .ln-sky{height:620px}.s7-len .ln-face{width:112px;height:112px}.s7-len .ln-pillow{width:180px;margin-left:0}.s7-len .ln-head2{width:40px;height:40px}}
+
+/* Sitis · cloche lifts when a dish is chosen */
+.s7-sitis .st-cloche{position:absolute;left:12px;right:12px;top:6px;bottom:18px;z-index:3;border-radius:50% 50% 8px 8px/70% 70% 8px 8px;background:radial-gradient(ellipse at 32% 22%,#fff 0,#e9edf2 18%,#b9c0c9 52%,#8a929c 80%,#6c737c);box-shadow:0 8px 10px rgba(40,30,20,.35),inset 0 -6px 8px rgba(0,0,0,.18);transform-origin:85% 100%;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .45s}
+.s7-sitis .st-cloche::before{content:'';position:absolute;left:50%;top:-9px;width:16px;height:12px;margin-left:-8px;border-radius:8px 8px 3px 3px;background:linear-gradient(#f4f6f9,#8a929c);box-shadow:0 2px 2px rgba(0,0,0,.25)}
+.s7-sitis .st-cloche::after{content:'';position:absolute;left:-6px;right:-6px;bottom:-5px;height:8px;border-radius:4px;background:linear-gradient(#d9dde3,#7d848d)}
+.s7-sitis button.st-seat:hover .st-cloche{transform:translateY(-8px) rotate(-6deg)}
+.s7-sitis button.st-seat.is-sel .st-cloche{transform:translate(34px,-70px) rotate(28deg);opacity:0;pointer-events:none}
+.s7-sitis .st-food{transition:filter .4s}
+.s7-sitis button.st-seat:not(.is-sel) .st-food{filter:brightness(.6)}
+.s7-sitis button.st-seat.is-sel .st-food{animation:stSteam 1.2s ease-out}
+@keyframes stSteam{0%{filter:brightness(1.5)}100%{filter:none}}
+.s7-sitis .st-steam{position:absolute;left:50%;top:10px;z-index:4;pointer-events:none;opacity:0}
+.s7-sitis button.st-seat.is-sel .st-steam{opacity:1}
+.s7-sitis .st-steam i{position:absolute;width:6px;height:26px;border-radius:6px;background:rgba(255,255,255,.75);filter:blur(2px);animation:stUp 1.8s ease-out infinite}
+.s7-sitis .st-steam i:nth-child(1){left:-16px}.s7-sitis .st-steam i:nth-child(2){left:-3px;animation-delay:.5s}.s7-sitis .st-steam i:nth-child(3){left:10px;animation-delay:1s}
+@keyframes stUp{0%{transform:translateY(10px) scaleY(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-40px) scaleY(1.2);opacity:0}}
