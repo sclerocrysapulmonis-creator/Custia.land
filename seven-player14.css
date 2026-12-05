@@ -1,0 +1,140 @@
+/* CUSTIA Stage 14.59 — theme-song players for The Seven (dossier page). Sanguis keeps the vinyl sleeve. */
+#records #dossier13 .dz-tapebtn.s7p,#dossier13 .dz-tapebtn.s7p{all:unset;position:absolute;left:2%;bottom:10px;z-index:3;cursor:pointer;display:flex!important;flex-direction:column;align-items:center;gap:8px;width:min(54%,240px)!important;aspect-ratio:auto!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;transform:rotate(-4deg)!important;clip-path:none!important;overflow:visible!important;transition:transform .25s;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+#records #dossier13 .dz-tapebtn.s7p:hover,#dossier13 .dz-tapebtn.s7p:hover{transform:rotate(-2deg) translateY(-4px)!important}
+#records #dossier13 .dz-tapebtn.s7p:focus-visible{outline:3px solid #d9a441;outline-offset:6px}
+#dossier13 .dz-tapebtn.s7p::before,#dossier13 .dz-tapebtn.s7p::after{content:none!important;display:none!important}
+#dossier13 .s7p .s7p-dev{position:relative;display:block;width:100%}
+#dossier13 .s7p .s7p-dev i,#dossier13 .s7p .s7p-dev span,#dossier13 .s7p .s7p-dev em,#dossier13 .s7p .s7p-dev b{box-sizing:border-box;font-style:normal}
+#dossier13 .s7p img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+#dossier13 .s7p .s7p-cap{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:100%;padding:4px 10px;background:#0a0a0a;color:#efeeec;box-shadow:2px 3px 8px rgba(0,0,0,.3)}
+#dossier13 .s7p .s7p-title{display:block;max-width:220px;font:italic 400 15px 'Instrument Serif','Cormorant Garamond',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dossier13 .s7p .dz-tape-state{font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+@keyframes s7pSpin{to{transform:rotate(360deg)}}
+@keyframes s7pBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* ---------- FROLIC · green retro speaker ---------- */
+#dossier13 .s7p .fr{height:92cqw}
+#dossier13 .s7p .fr-handle{position:absolute;left:20cqw;right:20cqw;top:0;height:40cqw;border:4.6cqw solid #c9a676;border-bottom:0;border-radius:40cqw 40cqw 0 0;box-shadow:inset 0 1cqw 0 rgba(255,255,255,.25)}
+#dossier13 .s7p .fr-body{position:absolute;left:0;right:0;top:25cqw;height:60cqw;display:flex;gap:3cqw;padding:4.5cqw;border-radius:6cqw;background:linear-gradient(170deg,#2a6249,#1a4434 60%,#143528);box-shadow:0 3cqw 6cqw rgba(0,0,0,.45),inset 0 0 0 1.2cqw #1d4b39,inset 0 1cqw 1.5cqw rgba(255,255,255,.14)}
+#dossier13 .s7p .fr-grille{position:relative;flex:1.3;border:.9cqw solid #c58d63;border-radius:1.6cqw;background:repeating-linear-gradient(180deg,#d39b70 0 .9cqw,transparent .9cqw 4.4cqw),radial-gradient(circle,#2a2a2a .45cqw,transparent .55cqw) 0 0/1.5cqw 1.5cqw,#121212;transform-origin:center}
+#dossier13 .s7p .fr-knob{position:absolute;left:4cqw;bottom:3cqw;width:9cqw;height:9cqw;border-radius:50%;background:radial-gradient(circle at 38% 32%,#f6cfa9,#c58d63 45%,#7b4f30);box-shadow:0 .6cqw 1cqw rgba(0,0,0,.5)}
+#dossier13 .s7p .fr-panel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around;border:.9cqw solid #c58d63;border-radius:1.6cqw;background:#1d4a37}
+#dossier13 .s7p .fr-dial{position:relative;width:27cqw;height:27cqw;border-radius:50%;background:radial-gradient(circle,#efe2c4 0 62%,#d6c194 63% 70%,#c58d63 71%);box-shadow:0 0 0 1cqw #a8714a,0 1cqw 2cqw rgba(0,0,0,.4)}
+#dossier13 .s7p .fr-dial::before{content:'';position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(#5c442c 0 2deg,transparent 2deg 18deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61% 74%,transparent 75%);mask:radial-gradient(circle,transparent 60%,#000 61% 74%,transparent 75%)}
+#dossier13 .s7p .fr-needle{position:absolute;left:50%;top:50%;width:7cqw;height:20cqw;margin:-10cqw 0 0 -3.5cqw;border-radius:3.5cqw;background:linear-gradient(90deg,#7b4f30,#f2c79f 45%,#a7714a);box-shadow:0 .8cqw 1.4cqw rgba(0,0,0,.45);transform:rotate(-40deg);transition:transform .6s}
+#dossier13 .s7p .fr-btns{display:flex;gap:2.6cqw}
+#dossier13 .s7p .fr-btns i{display:block;width:6cqw;height:6cqw;border-radius:50%;background:radial-gradient(circle at 38% 32%,#f6cfa9,#c58d63 50%,#6d4429);box-shadow:0 .6cqw .8cqw rgba(0,0,0,.5)}
+#dossier13 .s7p .fr-foot{position:absolute;top:84cqw;width:13cqw;height:5cqw;border-radius:0 0 2cqw 2cqw;background:#111}
+#dossier13 .s7p .fr-foot.l{left:10cqw}#dossier13 .s7p .fr-foot.r{right:10cqw}
+#dossier13.dz-playing .s7p .fr-needle{animation:frSweep 5s ease-in-out infinite alternate}
+#dossier13.dz-playing .s7p .fr-grille{animation:s7pBeat .9s ease-in-out infinite}
+@keyframes frSweep{from{transform:rotate(-40deg)}to{transform:rotate(55deg)}}
+#dossier13 .s7p-frolic .s7p-cap{background:#163a2b;color:#f2d6b6;box-shadow:inset 0 0 0 1px #c58d63,2px 3px 8px rgba(0,0,0,.3)}
+
+/* ---------- SITIS · pink radio ---------- */
+#dossier13 .s7p .si{height:84cqw}
+#dossier13 .s7p .si-handle{position:absolute;left:14cqw;right:14cqw;top:2cqw;height:22cqw;border:2cqw solid #cfd2d8;border-bottom:0;border-radius:4cqw 4cqw 0 0;box-shadow:inset 0 .6cqw 0 #fff}
+#dossier13 .s7p .si-handle::before{content:'';position:absolute;left:4cqw;right:4cqw;top:-3.2cqw;height:6cqw;border-radius:3cqw;background:linear-gradient(#ffd6df,#f0a9bb);box-shadow:0 .6cqw 1cqw rgba(150,60,80,.3)}
+#dossier13 .s7p .si-body{position:absolute;left:0;right:0;top:20cqw;height:62cqw;border-radius:12cqw/15cqw;background:radial-gradient(ellipse at 30% 18%,#ffe1e8,#f6b8c7 50%,#e797ac);box-shadow:0 3cqw 6cqw rgba(120,40,60,.35),inset 0 -2cqw 4cqw rgba(160,60,90,.22),inset 0 1.4cqw 2cqw rgba(255,255,255,.6)}
+#dossier13 .s7p .si-logo{position:absolute;left:10cqw;top:6cqw;font:italic 700 10cqw 'Cormorant Garamond',Georgia,serif;color:#2b1a21;border-bottom:.6cqw solid #2b1a21;line-height:1;padding:0 6cqw 0 1cqw}
+#dossier13 .s7p .si-heart{position:absolute;left:9cqw;top:22cqw;width:40cqw;height:34cqw;background:repeating-linear-gradient(180deg,#b9667d 0 1.2cqw,transparent 1.2cqw 3.3cqw);clip-path:polygon(50% 100%,8% 56%,1% 36%,3% 16%,15% 4%,32% 2%,50% 18%,68% 2%,85% 4%,97% 16%,99% 36%,92% 56%);transform-origin:50% 60%}
+#dossier13 .s7p .si-dial{position:absolute;right:6cqw;top:10cqw;width:40cqw;height:40cqw;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#e8a0b2 9% 11%,#fff5f7 12% 58%,#f2c6d1 59% 64%,#fff 65% 86%,#dcdce2 87%);box-shadow:0 0 0 1.4cqw #e7e8ec,0 0 0 2cqw #c4c6cc,0 1.4cqw 2.4cqw rgba(120,40,60,.25)}
+#dossier13 .s7p .si-dial::before{content:'';position:absolute;inset:8%;border-radius:50%;background:repeating-conic-gradient(#d67f96 0 1.5deg,transparent 1.5deg 12deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67% 78%,transparent 79%);mask:radial-gradient(circle,transparent 66%,#000 67% 78%,transparent 79%)}
+#dossier13 .s7p .si-needle{position:absolute;left:50%;top:10%;width:.9cqw;height:80%;margin-left:-.45cqw;border-radius:1cqw;background:#e0405f;transform:rotate(30deg);transition:transform .6s}
+#dossier13.dz-playing .s7p .si-needle{animation:siSweep 4.5s ease-in-out infinite alternate}
+#dossier13.dz-playing .s7p .si-heart{animation:siBeat .8s ease-in-out infinite}
+@keyframes siSweep{from{transform:rotate(-50deg)}to{transform:rotate(60deg)}}
+@keyframes siBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+#dossier13 .s7p-sitis .s7p-cap{background:#f6b8c7;color:#3a1b26}
+
+/* ---------- GAKI · black suitcase record player ---------- */
+#dossier13 .s7p .gk{height:100cqw}
+#dossier13 .s7p .gk-lid{position:absolute;left:3cqw;right:3cqw;top:0;height:50cqw;display:grid;place-items:center;border-radius:2cqw;background:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 .4cqw,transparent .4cqw 1cqw),linear-gradient(#1d1d1d,#0b0b0b);box-shadow:inset 0 0 0 1.6cqw #1a1a1a,inset 0 0 0 2cqw #000,0 2cqw 4cqw rgba(0,0,0,.5)}
+#dossier13 .s7p .gk-lid em{font:italic 600 12cqw 'Cormorant Garamond',Georgia,serif;color:#d9d4c7;text-shadow:0 .4cqw 0 #000;max-width:88%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dossier13 .s7p .gk .c1,#dossier13 .s7p .gk .c2,#dossier13 .s7p .gk .c3,#dossier13 .s7p .gk .c4{position:absolute;width:7cqw;height:7cqw;background:linear-gradient(135deg,#f0d38a,#a37a2c)}
+#dossier13 .s7p .gk .c1{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%)}#dossier13 .s7p .gk .c2{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+#dossier13 .s7p .gk .c3{left:0;bottom:0;clip-path:polygon(0 0,100% 100%,0 100%)}#dossier13 .s7p .gk .c4{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#dossier13 .s7p .gk-deck{position:absolute;left:0;right:0;top:46cqw;height:24cqw;border-radius:2cqw 2cqw 0 0;background:linear-gradient(#202020,#121212)}
+#dossier13 .s7p .gk-rec{position:absolute;left:5cqw;top:-21cqw;width:64cqw;height:64cqw;transform:scaleY(.36)}
+#dossier13 .s7p .gk-disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ddd 0 2%,#c8102e 2.6% 21%,#7d0a1d 21.5% 22%,transparent 22.5%),repeating-radial-gradient(circle,#0b0b0b 0 .55cqw,#1f1f1f .55cqw 1.1cqw);box-shadow:0 0 0 .6cqw #000}
+#dossier13 .s7p .gk-disc i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 18%,rgba(255,255,255,.2) 24%,transparent 30% 68%,rgba(255,255,255,.14) 74%,transparent 80%)}
+#dossier13 .s7p .gk-arm{position:absolute;right:13cqw;top:-4cqw;width:3.2cqw;height:24cqw;border-radius:2cqw;background:linear-gradient(90deg,#8d6a2a,#f3d48d,#9c7731);transform-origin:50% 0;transform:rotate(24deg);transition:transform .7s}
+#dossier13 .s7p .gk-arm::before{content:'';position:absolute;left:-3cqw;top:-3cqw;width:9cqw;height:9cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#555,#151515)}
+#dossier13 .s7p .gk-arm::after{content:'';position:absolute;left:-1cqw;bottom:-2cqw;width:5cqw;height:4cqw;border-radius:1cqw;background:#c8102e}
+#dossier13 .s7p .gk-box{position:absolute;left:0;right:0;top:68cqw;height:31cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7cqw;border-radius:0 0 2.6cqw 2.6cqw;background:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 .4cqw,transparent .4cqw 1cqw),linear-gradient(#1b1b1b,#0a0a0a);box-shadow:0 3cqw 6cqw rgba(0,0,0,.5)}
+#dossier13 .s7p .gk-spk{display:block;width:22cqw;height:17cqw;border-radius:9cqw;background:radial-gradient(circle,#2a2008 .45cqw,transparent .55cqw) 0 0/1.5cqw 1.5cqw,linear-gradient(#c7a457,#8c6c2b);box-shadow:inset 0 0 0 1cqw #6b5122}
+#dossier13 .s7p .gk-latch{display:block;width:8cqw;height:9cqw;border-radius:1cqw;background:linear-gradient(#f0d38a,#9a7228);box-shadow:0 .6cqw 1cqw rgba(0,0,0,.5)}
+#dossier13.dz-playing .s7p .gk-disc{animation:s7pSpin 1.8s linear infinite}
+#dossier13.dz-playing .s7p .gk-arm{transform:rotate(36deg)}
+#dossier13.dz-playing .s7p .gk-spk{animation:s7pBeat .7s ease-in-out infinite}
+#dossier13 .s7p-gaki .s7p-cap{background:#0b0b0b;color:#f0d38a;box-shadow:inset 0 0 0 1px #a37a2c,2px 3px 8px rgba(0,0,0,.35)}
+
+/* ---------- CHEN · white turntable with a water platter ---------- */
+#dossier13 .s7p .ch{height:96cqw}
+#dossier13 .s7p .ch-glow{position:absolute;left:-14cqw;right:-14cqw;top:-16cqw;height:90cqw;border-radius:50%;background:radial-gradient(ellipse at 30% 40%,rgba(120,230,255,.55),transparent 45%),radial-gradient(ellipse at 70% 30%,rgba(90,200,255,.45),transparent 40%),radial-gradient(ellipse at 50% 70%,rgba(140,255,240,.4),transparent 50%);filter:blur(5cqw);opacity:.25;transition:opacity .6s;pointer-events:none}
+#dossier13 .s7p .ch-lid{position:absolute;left:12cqw;right:5cqw;top:0;height:52cqw;border:.9cqw solid rgba(60,210,225,.95);border-radius:5cqw;background:linear-gradient(135deg,rgba(140,245,250,.35),rgba(140,245,250,.08) 55%,rgba(140,245,250,.22));box-shadow:inset 0 0 4cqw rgba(160,250,255,.45),0 0 2cqw rgba(60,210,225,.25);transform:skewX(-4deg)}
+#dossier13 .s7p .ch-deck{position:absolute;left:0;right:0;top:46cqw;height:24cqw;border-radius:6cqw 6cqw 0 0;background:linear-gradient(#ffffff,#ecebe7)}
+#dossier13 .s7p .ch-water{position:absolute;left:12cqw;top:-20cqw;width:62cqw;height:62cqw;border-radius:50%;transform:scaleY(.38);overflow:hidden;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6) 0 5%,transparent 16%),radial-gradient(circle at 70% 60%,rgba(255,255,255,.5) 0 4%,transparent 14%),radial-gradient(circle at 45% 78%,rgba(255,255,255,.45) 0 4%,transparent 13%),radial-gradient(circle,#7ff5ff,#18bfdc 65%,#0b8fb2);background-size:55% 55%,45% 45%,65% 65%,100% 100%;box-shadow:0 0 0 1.4cqw #e3e2dd,0 0 7cqw rgba(60,220,255,.75);animation:chWater 9s linear infinite;animation-play-state:paused}
+#dossier13 .s7p .ch-rec{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#d93a3a 0 22%,#111 24%),repeating-radial-gradient(circle,#0b0b0b 0 .5cqw,#222 .5cqw 1cqw)}
+#dossier13 .s7p .ch-arm{position:absolute;right:8cqw;top:-7cqw;width:24cqw;height:3.6cqw;border-radius:2cqw;background:linear-gradient(#f4f4f4,#9fa3a8);transform:rotate(-14deg);transform-origin:100% 50%;transition:transform .7s}
+#dossier13 .s7p .ch-arm::before{content:'';position:absolute;right:-3cqw;top:-3cqw;width:9cqw;height:9cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#a9adb2)}
+#dossier13 .s7p .ch-arm::after{content:'';position:absolute;left:-2cqw;top:-1.6cqw;width:6cqw;height:6cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b8bcc1)}
+#dossier13 .s7p .ch-box{position:absolute;left:0;right:0;top:68cqw;height:27cqw;display:flex;align-items:center;justify-content:space-around;padding:0 4cqw;border-radius:0 0 6cqw 6cqw;background:linear-gradient(#f7f6f2,#dedcd6);box-shadow:0 3cqw 6cqw rgba(0,0,0,.3)}
+#dossier13 .s7p .ch-knob{display:block;width:16cqw;height:16cqw;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.05) 0 4deg,transparent 4deg 8deg),radial-gradient(circle at 40% 35%,#fffdf6,#e2ddd0);box-shadow:0 1cqw 1.6cqw rgba(0,0,0,.25)}
+#dossier13 .s7p .ch-lcd{display:grid;place-items:center;width:34cqw;height:15cqw;border-radius:2cqw;background:#0c0c0e;box-shadow:inset 0 0 0 .6cqw #222}
+#dossier13 .s7p .ch-lcd b{font:700 8cqw 'JetBrains Mono',ui-monospace,monospace;color:#ffb347;text-shadow:0 0 1.6cqw rgba(255,170,60,.8);letter-spacing:.08em}
+#dossier13.dz-playing .s7p .ch-water{animation-play-state:running}
+#dossier13.dz-playing .s7p .ch-glow{opacity:1;animation:chLight 5s ease-in-out infinite alternate}
+#dossier13.dz-playing .s7p .ch-arm{transform:rotate(-26deg)}
+@keyframes chWater{0%{background-position:0 0,100% 0,30% 100%,0 0}50%{background-position:80% 60%,10% 90%,90% 20%,0 0}100%{background-position:0 0,100% 0,30% 100%,0 0}}
+@keyframes chLight{from{transform:translateX(-4cqw) scale(1)}to{transform:translateX(4cqw) scale(1.08)}}
+#dossier13 .s7p-chen .s7p-cap{background:#f7f6f2;color:#0b6f8a;box-shadow:inset 0 0 0 1px #3cd2e1,2px 3px 8px rgba(0,0,0,.2)}
+
+/* ---------- LEN · dream bubble ---------- */
+#dossier13 .s7p .ln{height:98cqw}
+#dossier13 .s7p .ln-blob{position:absolute;left:0;right:0;top:0;height:66cqw;display:flex;flex-direction:column;justify-content:center;gap:3.4cqw;padding:6cqw 9cqw;color:#4a3f6b;border-radius:46% 54% 42% 58%/55% 45% 60% 40%;background:linear-gradient(135deg,rgba(236,230,255,.92),rgba(255,236,247,.8) 50%,rgba(222,244,255,.88));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 6cqw rgba(255,255,255,.85),inset -2cqw -3cqw 6cqw rgba(180,160,255,.4),0 3cqw 8cqw rgba(110,90,200,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#dossier13 .s7p .ln-blob::before{content:'';position:absolute;left:12%;top:8%;width:30%;height:14%;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(1.6cqw);transform:rotate(-14deg)}
+#dossier13 .s7p .ln-blob::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1cqw;background:conic-gradient(from 30deg,#ffd1ec,#c9b8ff,#a8e6ff,#c8ffe4,#ffd1ec);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.75;pointer-events:none}
+#dossier13 .s7p .ln-top{position:relative;display:flex;align-items:center;gap:4cqw;min-width:0}
+#dossier13 .s7p .ln-top img,#dossier13 .s7p .ln-art{display:block;width:20cqw;height:20cqw;flex:none;border-radius:3.4cqw;overflow:hidden;background:linear-gradient(135deg,#b9a8ff,#ffc4e1);box-shadow:0 1cqw 2cqw rgba(90,70,170,.3)}
+#dossier13 .s7p .ln-meta{display:flex;flex-direction:column;min-width:0}
+#dossier13 .s7p .ln-meta b{font:600 6.4cqw 'Mali','Kanit',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dossier13 .s7p .ln-meta small{font:500 5cqw 'Mali','Kanit',sans-serif;opacity:.6}
+#dossier13 .s7p .ln-bar{position:relative;display:flex;align-items:center;gap:2cqw}
+#dossier13 .s7p .ln-bar b{font:500 4cqw 'JetBrains Mono',monospace;opacity:.75}
+#dossier13 .s7p .ln-bar>i{flex:1;height:1.3cqw;border-radius:1cqw;background:rgba(74,63,107,.18);overflow:hidden}
+#dossier13 .s7p .ln-bar u{display:block;height:100%;width:calc(var(--s7p,0)*100%);background:linear-gradient(90deg,#9b8af0,#e79ad0);text-decoration:none}
+#dossier13 .s7p .ln-ctl{position:relative;display:flex;justify-content:center;align-items:center;gap:10cqw}
+#dossier13 .s7p .ln-ctl i{display:block;background:#5a4d86}
+#dossier13 .s7p .ln-ctl .prev,#dossier13 .s7p .ln-ctl .next{width:8cqw;height:5cqw;clip-path:polygon(0 50%,50% 0,50% 50%,100% 0,100% 100%,50% 50%,50% 100%)}
+#dossier13 .s7p .ln-ctl .next{transform:scaleX(-1)}
+#dossier13 .s7p .ln-ctl .play{width:6cqw;height:7cqw;clip-path:polygon(0 0,100% 50%,0 100%)}
+#dossier13.dz-playing .s7p .ln-ctl .play{clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)}
+#dossier13 .s7p .ln-stem{position:absolute;left:43cqw;top:62cqw;width:9cqw;height:20cqw;background:linear-gradient(rgba(240,234,255,.9),rgba(230,225,255,.35));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+#dossier13 .s7p .ln-bud{position:absolute;left:40cqw;top:80cqw;width:14cqw;height:10cqw;border-radius:5cqw;background:radial-gradient(circle at 40% 35%,#fff,#e6e6ea);box-shadow:0 1cqw 2cqw rgba(0,0,0,.18)}
+#dossier13 .s7p .ln-bud::after{content:'';position:absolute;left:9cqw;top:5cqw;width:3.6cqw;height:13cqw;border-radius:2cqw;background:linear-gradient(90deg,#f3f3f5,#dcdce0);transform:rotate(-30deg)}
+#dossier13.dz-playing .s7p .ln-blob{animation:lnMorph 6s ease-in-out infinite}
+@keyframes lnMorph{0%,100%{border-radius:46% 54% 42% 58%/55% 45% 60% 40%}33%{border-radius:56% 44% 52% 48%/45% 58% 42% 55%}66%{border-radius:42% 58% 48% 52%/60% 42% 56% 44%}}
+#dossier13 .s7p-len .s7p-cap{background:rgba(236,230,255,.95);color:#4a3f6b;box-shadow:0 2px 10px rgba(110,90,200,.25)}
+
+/* ---------- TABES · black classic pocket player ---------- */
+#dossier13 .s7p .tb{display:flex;align-items:center;gap:4cqw;height:50cqw;padding:4cqw;border-radius:7cqw;background:linear-gradient(160deg,#2b2b2e,#0d0d0e 55%,#1c1c1f);box-shadow:0 3cqw 6cqw rgba(0,0,0,.5),inset 0 0 0 .6cqw #3a3a3e,inset 0 1cqw 1cqw rgba(255,255,255,.1)}
+#dossier13 .s7p .tb-screen{display:flex;flex-direction:column;gap:.9cqw;width:52cqw;height:41cqw;flex:none;padding:0 2.4cqw 1.6cqw;overflow:hidden;border:1.4cqw solid #050505;border-radius:1.6cqw;background:linear-gradient(#c3d3db,#9fb2bb);color:#10181c;box-shadow:inset 0 0 3cqw rgba(0,0,0,.35);font-family:'JetBrains Mono',ui-monospace,monospace}
+#dossier13 .s7p .tb-st{display:block;margin:0 -2.4cqw;padding:.7cqw 2.4cqw;background:#1e2a30;color:#c3d3db;font:700 4cqw 'JetBrains Mono',monospace}
+#dossier13 .s7p .tb-tt{display:block;overflow:hidden;white-space:nowrap}
+#dossier13 .s7p .tb-tt b{display:inline-block;font:700 5.6cqw 'JetBrains Mono',monospace;padding-right:6cqw}
+#dossier13 .s7p .tb-screen small{font:500 4cqw 'JetBrains Mono',monospace;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dossier13 .s7p .tb-pr{display:block;height:2.2cqw;margin-top:auto;border:.45cqw solid #10181c}
+#dossier13 .s7p .tb-pr i{display:block;height:100%;width:calc(var(--s7p,0)*100%);background:#10181c}
+#dossier13 .s7p .tb-tm{display:flex;justify-content:space-between}
+#dossier13 .s7p .tb-tm b{font:600 3.6cqw 'JetBrains Mono',monospace}
+#dossier13 .s7p .tb-wheel{position:relative;display:block;width:36cqw;height:36cqw;flex:none;border-radius:50%;background:radial-gradient(circle,#1a1a1b 0 30%,#2d2d30 31%);box-shadow:inset 0 0 0 .5cqw #3d3d42,0 .5cqw 1cqw rgba(0,0,0,.5);color:#b8b8bd}
+#dossier13 .s7p .tb-wheel em{position:absolute;left:0;right:0;top:3.6cqw;text-align:center;font:700 3.4cqw 'Inter Tight','Kanit',sans-serif;letter-spacing:.1em;color:#b8b8bd}
+#dossier13 .s7p .tb-wheel .prev,#dossier13 .s7p .tb-wheel .next{position:absolute;top:50%;width:5cqw;height:3.4cqw;margin-top:-1.7cqw;background:#b8b8bd;clip-path:polygon(0 50%,50% 0,50% 50%,100% 0,100% 100%,50% 50%,50% 100%)}
+#dossier13 .s7p .tb-wheel .prev{left:3.4cqw}#dossier13 .s7p .tb-wheel .next{right:3.4cqw;transform:scaleX(-1)}
+#dossier13 .s7p .tb-wheel .pp{position:absolute;left:50%;bottom:3.4cqw;width:6cqw;height:3.4cqw;margin-left:-3cqw;background:#b8b8bd;clip-path:polygon(0 0,40% 50%,0 100%,0 0,55% 0,70% 0,70% 100%,55% 100%,55% 0,85% 0,100% 0,100% 100%,85% 100%,85% 0)}
+#dossier13 .s7p .tb-center{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3c3c40,#18181a);box-shadow:inset 0 0 0 .5cqw #46464b}
+#dossier13.dz-playing .s7p .tb-tt b{animation:tbMarquee 9s linear infinite}
+@keyframes tbMarquee{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-60%)}}
+#dossier13 .s7p-tabes .s7p-cap{background:#111;color:#c3d3db}
+@media (prefers-reduced-motion:reduce){#dossier13 .s7p *{animation:none!important}}

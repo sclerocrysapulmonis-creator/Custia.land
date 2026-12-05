@@ -174,6 +174,18 @@ function len(o){const rels=o.rels,root=shell('len',o);
   root._replay=()=>{clock=0;passed=0;lastIdx=-1};
   selectable(root,'len',rels,o);return root}
 
+
+/* ===== Stage 14.59 — theme-song players for The Seven (dossier page) ===== */
+const PLAYER={
+ frolic:(t,n)=>`<span class="s7p-dev fr"><i class="fr-handle"></i><span class="fr-body"><span class="fr-grille"><i class="fr-knob"></i></span><span class="fr-panel"><span class="fr-dial"><i class="fr-needle"></i></span><span class="fr-btns"><i></i><i></i><i></i></span></span></span><i class="fr-foot l"></i><i class="fr-foot r"></i></span>`,
+ sitis:(t,n)=>`<span class="s7p-dev si"><i class="si-handle"></i><span class="si-body"><em class="si-logo">Radio</em><span class="si-heart"></span><span class="si-dial"><i class="si-needle"></i></span></span></span>`,
+ gaki:(t,n)=>`<span class="s7p-dev gk"><span class="gk-lid"><em>${esc(n)}</em><i class="c1"></i><i class="c2"></i></span><span class="gk-deck"><span class="gk-rec"><span class="gk-disc"><i></i></span></span><i class="gk-arm"></i></span><span class="gk-box"><i class="gk-spk l"></i><i class="gk-latch"></i><i class="gk-spk r"></i><i class="c3"></i><i class="c4"></i></span></span>`,
+ chen:(t,n)=>`<span class="s7p-dev ch"><i class="ch-glow"></i><span class="ch-lid"></span><span class="ch-deck"><span class="ch-water"><i class="ch-rec"></i></span><i class="ch-arm"></i></span><span class="ch-box"><i class="ch-knob"></i><span class="ch-lcd"><b class="s7p-time">00:00</b></span><i class="ch-knob"></i></span></span>`,
+ len:(t,n,p)=>`<span class="s7p-dev ln"><span class="ln-blob"><span class="ln-top">${p?`<img src="${esc(p)}" alt="">`:'<i class="ln-art"></i>'}<span class="ln-meta"><b>${esc(t)}</b><small>${esc(n)}</small></span></span><span class="ln-bar"><b class="s7p-time">0:00</b><i><u></u></i><b class="s7p-left">-0:00</b></span><span class="ln-ctl"><i class="prev"></i><i class="play"></i><i class="next"></i></span></span><i class="ln-stem"></i><i class="ln-bud"></i></span>`,
+ tabes:(t,n)=>`<span class="s7p-dev tb"><span class="tb-screen"><span class="tb-st">▶ ${TH()?'กำลังเล่น':'Now Playing'}</span><span class="tb-tt"><b>${esc(t)}</b></span><small>${esc(n)}</small><span class="tb-pr"><i></i></span><span class="tb-tm"><b class="s7p-time">0:00</b><b class="s7p-left">-0:00</b></span></span><span class="tb-wheel"><em>MENU</em><i class="prev"></i><i class="next"></i><i class="pp"></i><span class="tb-center"></span></span></span>`
+};
+R14.sevenPlayer=(name,title,owner,portrait)=>PLAYER[name]?PLAYER[name](title||'THEME',owner||'',portrait||'')+`<span class="s7p-cap"><b class="s7p-title">${esc(title||'THEME')}</b><span class="dz-tape-state"></span></span>`:null;
+
 const BOARDS={tabes,gaki,sitis,frolic,chen,len};
 for(const k in BOARDS)R14.register(k,o=>{assets();return BOARDS[k](o)});
 // which board a Seven member uses: by seat number first, then by name

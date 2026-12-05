@@ -93,10 +93,19 @@ function users() {
     sum.textContent = T('Accounts: ', 'บัญชีทั้งหมด: ') + all.length + ' · ' + T('with characters: ', 'มีตัวละคร: ') + all.filter(u => u.chars > 0).length;
     for (const u of all.filter(u => !k || name(u).toLowerCase().includes(k) || String(u.nickname || '').toLowerCase().includes(k))) {
       const r = el('div', 'a14-item'); const info = el('div');
-      const badges = [u.admin ? 'ADMIN' : '', u.staff ? u.staff.toUpperCase() : ''].filter(Boolean);
+      const badges = [u.admin ? 'ADMIN' : '', u.staff ? u.staff.toUpperCase() : '', u.unlimited ? T('UNLIMITED', 'ไม่จำกัด') : ''].filter(Boolean);
       info.append(el('b', '', name(u) + (badges.length ? '  · ' + badges.join(' · ') : '')),
-        el('small', '', T('characters ', 'ตัวละคร ') + u.chars + ' · ' + T('joined ', 'สมัคร ') + fmt(u.joined) + ' · ' + T('last sign-in ', 'เข้าล่าสุด ') + fmt(u.last_sign_in)));
+        el('small', '', T('characters ', 'ตัวละคร ') + u.chars + (u.unlimited ? ' / ∞' : ' / 2') + ' · ' + T('joined ', 'สมัคร ') + fmt(u.joined) + ' · ' + T('last sign-in ', 'เข้าล่าสุด ') + fmt(u.last_sign_in)));
       r.append(info);
+      /* Stage 14.58: unlimited characters toggle (admins are always unlimited) */
+      if (!u.admin) { const un = el('button', 'a14-btn a14-unl' + (u.unlimited ? ' on' : ''), u.unlimited ? T('∞ UNLIMITED · ON', '∞ ไม่จำกัด · เปิด') : T('∞ MAKE UNLIMITED', '∞ ให้สร้างไม่จำกัด')); un.type = 'button';
+        un.setAttribute('aria-pressed', u.unlimited ? 'true' : 'false');
+        un.title = T('Let this account create more than 2 characters', 'ให้บัญชีนี้สร้างตัวละครได้เกิน 2 ตัว');
+        un.onclick = async () => { un.disabled = true;
+          try { const res = await call('custia_admin14_unlimited', { p_user: u.id, p_on: !u.unlimited });
+            if (res?.status === 'ok') { u.unlimited = !!res.unlimited; draw(); toast(u.unlimited ? T('Unlimited characters ON for ', 'เปิดสร้างไม่จำกัดให้ ') + name(u) : T('Back to 2 characters for ', 'กลับเป็นจำกัด 2 ตัวให้ ') + name(u)); }
+            else toast(res?.status || 'error'); } catch (e) { toast(e.message); } finally { un.disabled = false; } };
+        r.append(un); }
       if (!u.admin) { const del = el('button', 'a14-del', T('DELETE ACCOUNT', 'ลบบัญชี')); del.type = 'button';
         del.onclick = async () => { if (!ask(T('Delete account ', 'ลบบัญชี ') + name(u) + T(' and its ', ' และตัวละคร ') + u.chars + T(' character(s)? This cannot be undone.', ' ตัว? ย้อนกลับไม่ได้'), u.username || u.id.slice(0, 8))) return;
           try { const res = await call('custia_admin14_delete_user', { p_user: u.id }); if (res?.status === 'deleted') { all = all.filter(x => x.id !== u.id); draw(); toast(T('Account deleted', 'ลบบัญชีแล้ว')); }

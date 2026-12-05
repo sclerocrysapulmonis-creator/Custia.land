@@ -56,6 +56,10 @@
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
   audio.onended = audio.onpause = () => { host.classList.remove('dz-playing'); syncCassette(); };
   audio.onplay = () => { host.classList.add('dz-playing'); syncCassette(); };
+  const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  audio.ontimeupdate = () => { const du = isFinite(audio.duration) ? audio.duration : 0, p = du ? audio.currentTime / du : 0; host.style.setProperty('--s7p', p.toFixed(4));
+    host.querySelectorAll('.s7p-time').forEach(x => { x.textContent = x.closest('.ch-lcd') ? mmss(audio.currentTime).padStart(5, '0') : mmss(audio.currentTime); });
+    host.querySelectorAll('.s7p-left').forEach(x => { x.textContent = '-' + mmss(du - audio.currentTime); }); };
 
   /* ---------- load ---------- */
   async function load(r) {
@@ -96,6 +100,8 @@
     const row = st.row || {};
     const theme = themeOf(r);
     if (theme) host.dataset.theme = theme; else delete host.dataset.theme;
+    const seven = theme === 'manager' && window.custiaRel14?.sevenTheme ? window.custiaRel14.sevenTheme(r) : null;
+    if (seven) host.dataset.seven = seven; else delete host.dataset.seven;
     if (theme && st.view === 'crime') st.view = 'file';
     if ((theme || r.kind === 'personnel' || !window.custiaItems14) && (st.view === 'items' || st.view === 'room')) st.view = 'file';
     if (st.view === 'classroom' && (themeOf(r) !== 'teacher' || !window.custiaItems14)) st.view = 'file';
@@ -193,6 +199,9 @@
   const GRAMO = '<path class="g-horn" d="M14 18c10-14 40-18 58-6 10 7 14 18 12 30-2 10-10 17-20 18-14 1-30-4-40-12C12 40 8 28 14 18z"/><path class="g-line" d="M30 20c8-6 26-8 36 0M24 32c12-8 36-8 50 2M40 14l6 40M58 12l-4 44M22 26l30 22M76 26 54 50"/><path class="g-arm" d="M60 58c14 6 24 18 26 34v8"/><ellipse class="g-disc" cx="60" cy="108" rx="44" ry="9"/><path class="g-box" d="M18 108v42l10 10h64l10-10v-42"/><path class="g-line" d="M30 124h30v24H30z M40 112l22-8"/><circle class="g-dot" cx="62" cy="104" r="4"/><path class="g-crank" d="M102 128h10"/>';
   function cassette(r) {
     const b = btn('dz-tapebtn'); if (r && themeOf(r) === 'doctor') { b.classList.add('dz-gramophone'); b.append(svg(GRAMO, 'dz-gramo', '0 0 120 170')); } if (r && themeOf(r) === 'judge') { b.classList.add('dz-speaker'); const g = el('span', 'dz-grille'); g.append(el('span', 'dz-cone')); b.append(g); } b.onclick = () => { if (audio.paused) audio.play().catch(e => alert('Cannot play: ' + e.message)); else audio.pause(); };
+    // Stage 14.59: each of The Seven (not Sanguis) has its own player
+    const sv = host.dataset.seven, sp = sv && window.custiaRel14?.sevenPlayer ? window.custiaRel14.sevenPlayer(sv, val(st.file?.theme_title) || 'THEME', r?.alias || r?.name || '', r?.portrait || '') : null;
+    if (sp) { b.classList.add('s7p', 's7p-' + sv); b.insertAdjacentHTML('beforeend', sp); queueMicrotask(syncCassette); return b; }
     const shell = el('span', 'dz-tape-shell'), label = el('span', 'dz-tape-label');
     label.append(el('span', 'dz-tape-title', 'SIDE A · ' + (val(st.file?.theme_title) || 'THEME.MP3').toUpperCase()));
     const reels = el('span', 'dz-reels');
