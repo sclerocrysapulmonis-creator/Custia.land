@@ -29,6 +29,10 @@ function switches() {
     ['creation_open', T('Character creation', 'การสร้างตัวละคร'), T('OFF = players can sign in but cannot create new characters.', 'ปิด = ล็อกอินได้ แต่สร้างตัวละครใหม่ไม่ได้')],
     ['game_treatment', T('Minigame · Doctor treatment', 'มินิเกม · การรักษาของหมอ'), T('OFF = treatment games show "under maintenance".', 'ปิด = มินิเกมรักษาขึ้นว่ากำลังปรับปรุง')],
     ['game_execution', T('Minigame · Execution Day', 'มินิเกม · วันประหาร'), T('OFF = the Execution Day page is closed for updates.', 'ปิด = หน้าวันประหารปิดปรับปรุง')],
+    ['mg_doc', T('Mini Games · Simulate as Prison Doctor', 'ช่องมินิเกม · SIMULATE AS PRISON DOCTOR'), T('OFF = the cabinet shows "Updating" and the game page is closed.', 'ปิด = ตู้เกมขึ้นว่ากำลังอัปเดต และเข้าหน้าเกมไม่ได้')],
+    ['mg_cal', T('Mini Games · Calendar', 'ช่องมินิเกม · CALENDAR'), T('OFF = the cabinet shows "Updating" and the game page is closed.', 'ปิด = ตู้เกมขึ้นว่ากำลังอัปเดต และเข้าหน้าเกมไม่ได้')],
+    ['mg_e3', T('Mini Games · Zone-E-3', 'ช่องมินิเกม · ZONE-E-3'), T('OFF = the cabinet shows "Updating" and the game page is closed.', 'ปิด = ตู้เกมขึ้นว่ากำลังอัปเดต และเข้าหน้าเกมไม่ได้')],
+    ['mg_gh', T('Mini Games · Custia Greenhouse', 'ช่องมินิเกม · CUSTIA GREENHOUSE'), T('OFF = the cabinet shows "Updating" and the game page is closed.', 'ปิด = ตู้เกมขึ้นว่ากำลังอัปเดต และเข้าหน้าเกมไม่ได้')],
   ];
   (async () => {
     let st = {}; try { st = (await call('custia_site14_settings')) || {}; } catch (e) { list.append(el('p', 'a14-msg', e.message)); return; }

@@ -121,6 +121,7 @@ body[data-g="1"] .chip.ok,body[data-g="2"] .chip.ok,body[data-g="3"] .chip.ok{co
 #notice{min-height:24px;margin:4px 0 0;font-size:13px;color:var(--acc)}
 footer{position:relative;z-index:2;text-align:center;color:var(--mute);padding:10px;font-size:12px;letter-spacing:.12em}
 #custia-lang{position:fixed;bottom:12px;right:12px;display:flex;z-index:5}#custia-lang button{padding:8px;border:1px solid #f0003c;background:white}#custia-lang button[aria-pressed=true]{background:#f0003c;color:white}
+.cab.upd .skin{filter:grayscale(.85) brightness(.55)}.updTag{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-7deg);z-index:6;background:#f2c94c;color:#141414;font:800 clamp(12px,1.6vw,16px) 'Poppins',sans-serif;letter-spacing:.12em;padding:9px 16px;border-radius:6px;box-shadow:0 6px 18px #0007;white-space:nowrap;pointer-events:none}.chip.upd{background:#f2c94c;color:#141414}
 @media(max-width:600px){header{padding:12px 14px}.cab{width:min(64vw,260px)}.info{min-height:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style><link rel="stylesheet" href="image-adjust938.css"><script src="image-adjust938.js"></script><link rel="stylesheet" href="announcement947.css"><link rel="stylesheet" href="interface951.css?v=0951"></head>
@@ -167,12 +168,19 @@ const G=[
 ];
 const N=G.length,stage=document.getElementById('stage'),info=document.getElementById('info'),notice=document.getElementById('notice');
 let active=0,start=null;
+/* Admin board → SITE SWITCHES: a game switched OFF shows "updating" (admins can still enter) */
+const MGK={doc:'mg_doc',cal:'mg_cal',e3:'mg_e3',gh:'mg_gh'};let OFF={},ADM=false;
+(async()=>{try{const U='https://mtupbtlqbjtladkogjrq.supabase.co',K='sb_publishable_BuroUNv_POvAOMO4Gf2JsQ_3o6sPyCu';
+  const rpc=async(n,t)=>{const r=await fetch(U+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+(t||K),'Content-Type':'application/json'},body:'{}'});return r.ok?r.json():null};
+  const st=await rpc('custia_site14_settings')||{};const o={};for(const k in MGK)if(st[MGK[k]]===false)o[k]=1;OFF=o;
+  if(Object.keys(o).length){let t=null;try{const v=JSON.parse(localStorage.getItem('sb-mtupbtlqbjtladkogjrq-auth-token')||'null');t=v&&(v.access_token||(v.currentSession&&v.currentSession.access_token))}catch(e){}
+    if(t){try{ADM=(await rpc('custia_is_admin14',t))===true}catch(e){}}build()}}catch(e){}})();
 try{const s=+sessionStorage.getItem('custia.mg');if(s>=0&&s<N)active=s}catch(e){}
 function build(){
   stage.replaceChildren();
   G.forEach((g,i)=>{
     const c=document.createElement('article');c.className='cab c-'+g.k;c.tabIndex=0;c.setAttribute('role','button');
-    c.setAttribute('aria-label',g.name);c.innerHTML=g.skin();
+    c.setAttribute('aria-label',g.name);c.innerHTML=g.skin();if(OFF[g.k]){c.classList.add('upd');const u=document.createElement('div');u.className='updTag';u.textContent=T('UPDATING','กำลังอัปเดต','업데이트 중');c.append(u)}
     c.onclick=()=>{if(active!==i){active=i;draw()}else open(i)};
     c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}};
     stage.append(c);
@@ -182,6 +190,7 @@ function build(){
 function open(i){
   const g=G[i];notice.textContent='';
   if(!g.href){notice.textContent=T('This game is not ready yet.','เกมนี้ยังไม่เปิดให้เล่น','아직 준비 중인 게임입니다.');return}
+  if(OFF[g.k]&&!ADM){notice.textContent=T('This game is being updated. Please come back later.','เกมนี้กำลังอัปเดต กรุณากลับมาใหม่ภายหลัง','이 게임은 업데이트 중입니다. 나중에 다시 와 주세요.');return}
   if(g.login&&!signedIn()){gate('login',g);return}
   if(g.age){gate('age',g);return}
   go(i);
@@ -215,7 +224,7 @@ function draw(){
   });
   document.body.dataset.g=active;
   const g=G[active];
-  info.innerHTML=`<b>${g.name}</b><p>${T(...g.d)}</p><div class="chips">${g.age?`<span class="chip age">18+</span>`:''}${g.login?`<span class="chip">${T('Members only · login','เฉพาะสมาชิก · ต้องล็อกอิน','회원 전용 · 로그인')}</span>`:g.href?`<span class="chip ok">${T('Guests can play','ผู้เยี่ยมชมเล่นได้','게스트도 플레이 가능')}</span>`:''}${g.warn?`<span class="chip warn">⚠ ${T(...g.warn)}</span>`:''}${g.warn2?`<span class="chip warn">⚠ ${T(...g.warn2)}</span>`:''}${g.note?`<span class="chip">${T(...g.note)}</span>`:''}</div>`;
+  info.innerHTML=`<b>${g.name}</b><p>${T(...g.d)}</p><div class="chips">${OFF[g.k]?`<span class="chip upd">${T('Updating','กำลังอัปเดต','업데이트 중')}${ADM?T(' · admin can enter',' · แอดมินเข้าได้',' · 관리자 입장 가능'):''}</span>`:''}${g.age?`<span class="chip age">18+</span>`:''}${g.login?`<span class="chip">${T('Members only · login','เฉพาะสมาชิก · ต้องล็อกอิน','회원 전용 · 로그인')}</span>`:g.href?`<span class="chip ok">${T('Guests can play','ผู้เยี่ยมชมเล่นได้','게스트도 플레이 가능')}</span>`:''}${g.warn?`<span class="chip warn">⚠ ${T(...g.warn)}</span>`:''}${g.warn2?`<span class="chip warn">⚠ ${T(...g.warn2)}</span>`:''}${g.note?`<span class="chip">${T(...g.note)}</span>`:''}</div>`;
   document.getElementById('count').textContent=String(active+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
   document.getElementById('prev').disabled=active===0;document.getElementById('next').disabled=active===N-1;notice.textContent='';
 }
