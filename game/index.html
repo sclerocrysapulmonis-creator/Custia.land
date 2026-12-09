@@ -4257,8 +4257,17 @@ function tbTick(){const now=performance.now();
   const st=S.flags.tbS=S.flags.tbS||{};if(st.d!==S.day){st.d=S.day;st.n=0;st.z=[]}
   TBZ.go=false;if(st.n>=2||st.z.includes(CUR))return;tbScare()}
 
-questDraw=(o=>function(objs){o(objs);tbTick();
-  if(tbHome())objs.push({y:TBP.y,f:()=>{tbDark(TBP.x,TBP.y,2.3*T,.62);tbDraw(TBP.x,TBP.y,1,{half:!S.flags.tbMet});tbDark(TBP.x,TBP.y,1.2*T,.22)}});
+/* the flashlight storage room (his room) is pitch dark; you only see a little around yourself (more once you carry the flashlight) */
+const TB_ROOM={x0:6,y0:23.35,x1:11,y1:29};
+function tbRoomDark(){const R=TB_ROOM,x0=R.x0*T,y0=R.y0*T,w=(R.x1-R.x0)*T,h=(R.y1-R.y0)*T,px=S.px,py=S.py-HERO_H*.45;
+  const inside=S.px>x0-T*.4&&S.px<x0+w+T*.4&&S.py>y0&&S.py<y0+h+T*.6;g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();
+  if(inside){const lit=typeof hasItem=='function'&&hasItem('flashlight'),r0=lit?1.4*T:.75*T,r1=lit?3.6*T:2.1*T,gr=g.createRadialGradient(px,py,r0,px,py,r1);
+    gr.addColorStop(0,'rgba(2,3,4,0)');gr.addColorStop(.55,'rgba(2,3,4,.72)');gr.addColorStop(1,'rgba(2,3,4,.95)');g.fillStyle=gr}else g.fillStyle='rgba(2,3,4,.95)';
+  g.fillRect(x0,y0,w,h);
+  if(tbHome()){const e=(performance.now()/1000)%4.2;if(!(e>.0&&e<.27)){g.fillStyle='rgba(200,225,235,.55)';const k=HERO_H*.967/1368;[[180,345],[352,345]].forEach(([ex,ey])=>{g.beginPath();g.ellipse(TBP.x+(ex-269)*k,TBP.y+(ey-1378)*k,2.2,1.1,0,0,7);g.fill()})}}
+  g.restore()}
+questDraw=(o=>function(objs){o(objs);tbTick();if(CUR==='sz2')objs.push({y:1e9-1,f:tbRoomDark});
+  if(tbHome())objs.push({y:TBP.y,f:()=>{tbDraw(TBP.x,TBP.y,1,{half:!S.flags.tbMet})}});
   if(TBS.on&&TBS.zone===CUR)objs.push({y:TBS.y,f:()=>{tbDark(TBS.x,TBS.y,2.4*T,.6*TBS.a);tbDraw(TBS.x,TBS.y,TBS.a,{eyes:TBS.phase==='in'&&dOpen?'up0':null,seed:2});tbDark(TBS.x,TBS.y,1.1*T,.2*TBS.a)}})})(questDraw);
 questAction=(o=>function(x,y){if(tbHome()&&S.flags.tbMet&&Math.hypot(S.px-TBP.x,S.py-TBP.y)<1.9*T)return{l:'คุย',f:talkTabes};return o(x,y)})(questAction);
 
@@ -4282,6 +4291,36 @@ setInterval(()=>{if(typeof S==='undefined'||!S||!S.chat||paused||TYPING)return;i
   if(r.tbPN===S.day&&r.tbPC>=({early:1,close:1,love:3}[st]))return;if(Math.random()>({early:.12,close:.2,love:.4}[st]))return;
   if(r.tbPN!==S.day){r.tbPN=S.day;r.tbPC=0}r.tbPC++;gpSeq('tabes',[[1400,tbPick(TB_PING[st],'ping_'+st)]]);
   setTimeout(()=>{if(!(PH_OPEN&&PH_APP==='thread'&&PH_CHAT==='tabes'))toast('ข้อความใหม่จาก Tabes')},1600);save()},3000);
+
+/* ===================== touch: floating analog stick =====================
+   Put a finger down anywhere on the game screen (not on a button) and drag: a stick appears under the finger and the
+   character walks in that exact direction. Replaces the 4-button d-pad on touch screens. Keyboard is unchanged. */
+const JOY={on:false,id:null,ox:0,oy:0,x:0,y:0,m:0};
+(function(){
+  const st=document.createElement('style');st.textContent=
+    '@media (hover:none),(pointer:coarse),(max-width:760px){.pad{display:none!important}}'+
+    '#joyB{position:fixed;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;border:2px solid rgba(201,242,122,.55);background:radial-gradient(circle,rgba(20,44,34,.35),rgba(20,44,34,.6));z-index:8;pointer-events:none;display:none;box-shadow:0 0 0 6px rgba(0,0,0,.12)}'+
+    '#joyK{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9f79a,#8ac24a);box-shadow:0 3px 10px rgba(0,0,0,.45)}'+
+    '#joyHint{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);z-index:8;pointer-events:none;background:rgba(10,20,16,.78);color:#e8f5d8;font:13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:999px;transition:opacity .6s;white-space:nowrap}';
+  document.head.append(st);
+  const B=document.createElement('div');B.id='joyB';const K=document.createElement('div');K.id='joyK';B.append(K);document.body.append(B);
+  const R=56;
+  const setKeys=()=>{const d=.38;keys.left=JOY.on&&JOY.x<-d;keys.right=JOY.on&&JOY.x>d;keys.up=JOY.on&&JOY.y<-d;keys.down=JOY.on&&JOY.y>d};
+  const upd=(cx,cy)=>{let dx=cx-JOY.ox,dy=cy-JOY.oy;const L=Math.hypot(dx,dy);if(L>R){dx*=R/L;dy*=R/L}
+    K.style.transform='translate('+dx+'px,'+dy+'px)';const m=Math.min(1,L/R);JOY.m=m;
+    if(m<.2){JOY.x=0;JOY.y=0}else{JOY.x=dx/(Math.hypot(dx,dy)||1);JOY.y=dy/(Math.hypot(dx,dy)||1)}setKeys()};
+  const end=e=>{if(!JOY.on||e.pointerId!==JOY.id)return;JOY.on=false;JOY.id=null;JOY.x=JOY.y=JOY.m=0;B.style.display='none';K.style.transform='';setKeys()};
+  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||JOY.on)return;const t=e.target;if(!t||!(t.id==='cv'||t.id==='cs'))return;
+    if(typeof dOpen!=='undefined'&&dOpen)return;
+    JOY.on=true;JOY.id=e.pointerId;JOY.ox=e.clientX;JOY.oy=e.clientY;B.style.left=e.clientX+'px';B.style.top=e.clientY+'px';B.style.display='block';upd(e.clientX,e.clientY);
+    try{localStorage.setItem('custia.joyHint','1')}catch(_){}const h=document.getElementById('joyHint');if(h)h.remove()},true);
+  addEventListener('pointermove',e=>{if(JOY.on&&e.pointerId===JOY.id){upd(e.clientX,e.clientY);e.preventDefault()}},{passive:false});
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,end,true));
+  addEventListener('blur',()=>{if(JOY.on)end({pointerId:JOY.id})});
+  /* one-time hint on touch screens */
+  try{if(matchMedia('(pointer:coarse)').matches&&!localStorage.getItem('custia.joyHint')){const h=document.createElement('div');h.id='joyHint';
+    h.textContent=({en:'Touch and drag anywhere to walk',ko:'화면 아무 곳이나 누르고 끌어서 걷기'}[(localStorage.getItem('custia-lang')||'th')]||'แตะค้างแล้วลากตรงไหนก็ได้บนจอเพื่อเดิน');document.body.append(h);setTimeout(()=>{h.style.opacity='0';setTimeout(()=>h.remove(),700)},6000)}}catch(_){}
+})();
 
 function rxProfile(B,id){phHead(B,'Profile · EXP V3');B.querySelector('.phBack').onclick=()=>phGo('thread',id);const r=rxState(id),v=RX[id],ok=rxAllowed(id,S.gender);const p=el('div','phNote');p.style.cssText='padding:16px;line-height:1.6';const role={scart:'แพทย์ · F5 โรงพยาบาล',wonder:'แพทย์ · F5 โรงพยาบาล',jame:'ผู้คุม โซน O',dennis:'ผู้คุมเวรดึก',strawberry:'ครู',sanguis:'นักโทษพิเศษหมายเลข 111 · ผู้จัดการ',cistra:'นักโทษพิเศษ'}[id]||JOB_C[id].role;p.append(avEl(id,72),el('h3',null,v[0]),el('p',null,'บทบาท: '+role),el('p',null,(rxOnline(id)?'● ออนไลน์':'○ ออฟไลน์')+' · '+rxHours(id)));function meter(t,n,col){p.append(el('div',null,t+' '+n+'/100'));const bg=el('div');bg.style.cssText='height:8px;background:#ddd;border-radius:8px;overflow:hidden;margin:4px 0 12px';const fg=el('div');fg.style.cssText='height:100%;width:'+n+'%;background:'+col;bg.append(fg);p.append(bg)}meter(v[1],r.base,'#599b79');if(ok)meter('Romantic Interest',r.rom,'#ce7894');p.append(el('p',null,'สถานะ: '+(r.bond==='romance'&&ok?(id==='wonder'?'Romantic Friendship':'Romantic bond'):r.bond==='friend'?'Friendship':r.base===100?'Unique Bond':r.base>=80?'Special':r.base>=60?'Close':r.base>=40?'Familiar':r.base>=20?'Acquaintance':'Stranger')));p.append(el('small',null,'เวลาออนไลน์และบทสนทนาเป็นข้อมูลทดลอง'));B.append(p)}
 
@@ -4616,8 +4655,8 @@ function loop(now){
   if(PH_OPEN&&PH_APP=='clock'&&!TITLE.on&&!CS.on&&!dOpen){S.min+=dt*30;clkAcc+=dt;if(S.min>=1800){newDay(1)}if(clkAcc>.1){clkAcc=0;clockPaint()}}
   if(SHOT.t>=0){SHOT.t+=dt;if(SHOT.t>1.25)SHOT.t=-1}
   if(!paused){
-    let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);if(SHOT.t>=0||EAT.on){dx=0;dy=0}moving=!!(dx||dy);
-    if(moving){if(dx&&dy){dx*=.707;dy*=.707}
+    let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);const ja=typeof JOY!='undefined'&&JOY.on&&JOY.m>=.2;if(ja){dx=JOY.x;dy=JOY.y}if(SHOT.t>=0||EAT.on){dx=0;dy=0}moving=!!(dx||dy);
+    if(moving){if(!ja&&dx&&dy){dx*=.707;dy*=.707}
       S.dir=Math.abs(dy)>=Math.abs(dx)?(dy>0?0:1):(dx>0?3:2);
       const base=who()=='m'?74:92,run=keys.run&&!HPS.phase,sp=base*(run?1.65:1)*dt,nx=S.px+dx*sp,ny=S.py+dy*sp;RUNNING=run;
       if(!blocked(nx,S.py))S.px=nx;if(!blocked(S.px,ny))S.py=ny;
