@@ -3580,7 +3580,8 @@ async function liveInit(){const cfg=window.CUSTIA_SB;if(!cfg||!cfg.url||!cfg.key
       .subscribe();
     LIVE.ready=true;phRender();
     const M=await sb.from('custia_game_chat').select('*').eq('by_admin',true).gt('id',liveSeen()).order('id');(M.data||[]).forEach(liveIncoming)}catch(e){console.warn('live chat off',e)}}
-setTimeout(liveInit,1500);
+const LIVE_OFF=/[?&]nolive\b/.test(location.search);
+if(!LIVE_OFF)setTimeout(liveInit,1500);
 /* free typing: while the developer is live, the player can type anything to a contact they have the number of */
 const LIVE_BUSY={scart:'ยุ่งอยู่ ไว้ค่อยว่ากัน',dasius:'เดี๋ยวตอบ ลูกค้าเข้า',wonder:'ขอโทษนะ ตอนนี้ยุ่งนิดนึง เดี๋ยวทักไปนะ!',sanguis:'ตอนนี้ไม่สะดวก ไว้คุยทีหลังนะ',garret:'ไม่ว่างอยู่ เดี๋ยวตอบ',jame:'เดี๋ยวนะ เป็ดกำลังวุ่น!',dennis:'ติดงานอยู่ เดี๋ยวตอบนะ',sillia:'ขอโทษนะ เดี๋ยวตอบน้า',strawberry:'ไม่ว่างอยู่ เดี๋ยวตอบ'};
 const LIVE_CSS=`.liveIn{display:flex;gap:6px;margin-top:6px}.liveIn input{flex:1;min-width:0;background:#0f2419;border:1px solid #2c5a43;border-radius:18px;color:#e9f3ec;font:inherit;font-size:14px;padding:9px 14px;outline:none}
@@ -3605,7 +3606,7 @@ phVN=function(c,choices){LIVE_VN(c,choices);
    for every keyboard resize step — rebuild once when the keyboard closes. */
 const liveLite=()=>LIVE.ready&&LIVE.on&&PH_OPEN&&PH_APP==='thread'&&!!document.querySelector('.liveIn');
 const LIVE_RAF=window.requestAnimationFrame.bind(window);
-window.requestAnimationFrame=function(cb){if(liveLite())return setTimeout(()=>LIVE_RAF(cb),34);return LIVE_RAF(cb)};
+if(!LIVE_OFF)window.requestAnimationFrame=function(cb){if(liveLite())return setTimeout(()=>LIVE_RAF(cb),34);return LIVE_RAF(cb)};
 let LIVE_RS=0;
 window.addEventListener('resize',e=>{if(LIVE.focus&&liveLite()){e.stopImmediatePropagation();LIVE_RS=1}},true);
 document.addEventListener('focusout',e=>{if(LIVE_RS&&e.target&&e.target.closest&&e.target.closest('.liveIn')){LIVE_RS=0;setTimeout(()=>{if(!LIVE.focus)window.dispatchEvent(new Event('resize'))},300)}});
