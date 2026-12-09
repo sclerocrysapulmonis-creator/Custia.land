@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+<script>/* Custia Greenhouse entry gate: members only + 18+ notice. Skipped when opened as a local file. */
+(function(){if(location.protocol==='file:')return;
+const L=(document.documentElement.lang||'th'),T=(en,th,ko)=>{let l='th';try{l=localStorage.getItem('custia-lang')||l}catch(e){}return l==='en'?en:l==='ko'?ko:th};
+let signed=false,ok18=false;try{const v=JSON.parse(localStorage.getItem('sb-mtupbtlqbjtladkogjrq-auth-token')||'null');signed=!!(v&&v.access_token);ok18=localStorage.getItem('custia.gh18')==='1'}catch(e){}
+if(signed&&ok18)return;
+const show=()=>{const g=document.createElement('div');g.id='ghGate';
+ g.style.cssText='position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c1410;padding:16px;font:15px/1.6 system-ui,"Noto Sans Thai",sans-serif;color:#dfeadf';
+ const d=document.createElement('div');d.style.cssText='max-width:420px;width:100%;background:#101b14;border:1px solid #2e4a37;border-radius:16px;padding:22px';
+ const h=document.createElement('h2');h.style.cssText='margin:0 0 8px;color:#8fd18a;font-size:20px;letter-spacing:.06em';
+ const btn=(t,pri)=>{const b=document.createElement(pri==='a'?'a':'button');b.textContent=t;b.style.cssText='min-height:44px;padding:0 16px;border-radius:10px;font:600 14px system-ui,sans-serif;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none;'+(pri?'background:#8fd18a;color:#0c1410;border:0':'background:none;color:#cfe6cc;border:1px solid #4b6a53');return b};
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px';
+ if(!signed){h.textContent=T('Members only','สำหรับสมาชิกเท่านั้น','회원 전용');const p=document.createElement('p');p.textContent=T('Sign in with Discord on the Custia site first, then open the game again.','กรุณาล็อกอินด้วย Discord ที่เว็บ Custia ก่อน แล้วเปิดเกมอีกครั้ง','먼저 Custia 사이트에서 Discord로 로그인한 뒤 게임을 다시 열어 주세요.');
+   const a=btn(T('Sign in','ไปหน้าล็อกอิน','로그인'),'a');a.href='../portal.html';const b=btn(T('Mini games','กลับหน้ามินิเกม','미니게임'));b.onclick=()=>location.href='../minigames.html';row.append(b,a);d.append(h,p,row)}
+ else{h.textContent=T('Before you enter','ก่อนเข้าเล่น','입장 전 확인');const ul=document.createElement('ul');ul.style.cssText='margin:8px 0;padding-left:18px';
+   [T('18+ only','เฉพาะผู้ที่อายุ 18 ปีขึ้นไป','18세 이상만'),T('Gore: blood, wounds and death scenes','ฉากเลือด บาดแผล และความตาย','고어: 피, 상처, 죽음 장면'),T('Strong language and cursing','คำหยาบและคำสบถ','욕설 및 거친 표현'),T('In-game chats may be recorded and read by the developer','ข้อความในแชทอาจถูกบันทึกและอ่านโดยผู้พัฒนา','게임 내 채팅은 기록되어 개발자가 읽을 수 있습니다')]
+   .forEach((t,k)=>{const li=document.createElement('li');li.textContent=(k<3?'⚠ ':'')+t;ul.append(li)});
+   const n=btn(T('Not now','ไม่ใช่ตอนนี้','다음에'));n.onclick=()=>location.href='../minigames.html';const y=btn(T('I am 18+ · Enter','ฉันอายุ 18+ · เข้าเล่น','18세 이상 · 입장'),1);
+   y.onclick=()=>{try{localStorage.setItem('custia.gh18','1')}catch(e){}g.remove()};row.append(n,y);d.append(h,ul,row)}
+ g.append(d);document.body.append(g)};
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 <script>window.CUSTIA_SB={url:'https://mtupbtlqbjtladkogjrq.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10dXBidGxxYmp0bGFka29nanJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MTM0MDAsImV4cCI6MjExMTA4OTQwMH0.GmV5YdzPRGKozKl-kQkyMSiH3SwYmMAo3JtMEJqsNXI'}</script>
 <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <meta charset="utf-8">
