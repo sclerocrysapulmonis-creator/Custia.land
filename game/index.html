@@ -3584,7 +3584,7 @@ setTimeout(liveInit,1500);
 /* free typing: while the developer is live, the player can type anything to a contact they have the number of */
 const LIVE_BUSY={scart:'ยุ่งอยู่ ไว้ค่อยว่ากัน',dasius:'เดี๋ยวตอบ ลูกค้าเข้า',wonder:'ขอโทษนะ ตอนนี้ยุ่งนิดนึง เดี๋ยวทักไปนะ!',sanguis:'ตอนนี้ไม่สะดวก ไว้คุยทีหลังนะ',garret:'ไม่ว่างอยู่ เดี๋ยวตอบ',jame:'เดี๋ยวนะ เป็ดกำลังวุ่น!',dennis:'ติดงานอยู่ เดี๋ยวตอบนะ',sillia:'ขอโทษนะ เดี๋ยวตอบน้า',strawberry:'ไม่ว่างอยู่ เดี๋ยวตอบ'};
 const LIVE_CSS=`.liveIn{display:flex;gap:6px;margin-top:6px}.liveIn input{flex:1;min-width:0;background:#0f2419;border:1px solid #2c5a43;border-radius:18px;color:#e9f3ec;font:inherit;font-size:14px;padding:9px 14px;outline:none}
-.liveIn input:focus{border-color:#7fd67a}.liveIn button{flex:none;border:0;border-radius:18px;background:#7fd67a;color:#0c1a12;font:600 13px/1 inherit;padding:0 14px;cursor:pointer}.liveIn button:disabled{opacity:.4}`;
+.liveIn input:focus{border-color:#7fd67a}#phVN.rTray:has(.liveIn){backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,20,14,.97)}.liveIn button{flex:none;border:0;border-radius:18px;background:#7fd67a;color:#0c1a12;font:600 13px/1 inherit;padding:0 14px;cursor:pointer}.liveIn button:disabled{opacity:.4}`;
 let LIVE_DRAFT='';
 function liveSend(c,t){t=String(t||'').trim().slice(0,300);if(!t)return;LIVE_DRAFT='';SND.play('tap');
   msg(c,'me',t,true);if(!LIVE.holds[c]){LIVE.free[c]=1;msg(c,'them',LIVE_BUSY[c]||'เดี๋ยวตอบนะ',false)}save();phRender();if(PH_APP==='thread'&&PH_CHAT===c)$('phBody').scrollTop=1e6}
@@ -3600,6 +3600,15 @@ phVN=function(c,choices){LIVE_VN(c,choices);
   inp.oninput=()=>{LIVE_DRAFT=inp.value};
   inp.onfocus=()=>{LIVE.focus=1};inp.onblur=()=>{LIVE.focus=0};if(LIVE.focus)setTimeout(()=>{if(inp.isConnected){inp.focus({preventScroll:true});const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}}},0);
   row.onsubmit=e=>{e.preventDefault();LIVE.focus=1;liveSend(c,inp.value)};row.append(inp,b);o.append(row)};
+/* phones struggle when the game keeps drawing at full speed behind an open chat with the keyboard up:
+   while a live chat thread is open, draw at ~20 fps (game time is unchanged), and don't rebuild the canvas
+   for every keyboard resize step — rebuild once when the keyboard closes. */
+const liveLite=()=>LIVE.ready&&LIVE.on&&PH_OPEN&&PH_APP==='thread'&&!!document.querySelector('.liveIn');
+const LIVE_RAF=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(liveLite())return setTimeout(()=>LIVE_RAF(cb),34);return LIVE_RAF(cb)};
+let LIVE_RS=0;
+window.addEventListener('resize',e=>{if(LIVE.focus&&liveLite()){e.stopImmediatePropagation();LIVE_RS=1}},true);
+document.addEventListener('focusout',e=>{if(LIVE_RS&&e.target&&e.target.closest&&e.target.closest('.liveIn')){LIVE_RS=0;setTimeout(()=>{if(!LIVE.focus)window.dispatchEvent(new Event('resize'))},300)}});
 
 function rxProfile(B,id){phHead(B,'Profile · EXP V3');B.querySelector('.phBack').onclick=()=>phGo('thread',id);const r=rxState(id),v=RX[id],ok=rxAllowed(id,S.gender);const p=el('div','phNote');p.style.cssText='padding:16px;line-height:1.6';const role={scart:'แพทย์ · F5 โรงพยาบาล',wonder:'แพทย์ · F5 โรงพยาบาล',jame:'ผู้คุม โซน O',dennis:'ผู้คุมเวรดึก',strawberry:'ครู',sanguis:'นักโทษพิเศษหมายเลข 111 · ผู้จัดการ',cistra:'นักโทษพิเศษ'}[id]||JOB_C[id].role;p.append(avEl(id,72),el('h3',null,v[0]),el('p',null,'บทบาท: '+role),el('p',null,(rxOnline(id)?'● ออนไลน์':'○ ออฟไลน์')+' · '+rxHours(id)));function meter(t,n,col){p.append(el('div',null,t+' '+n+'/100'));const bg=el('div');bg.style.cssText='height:8px;background:#ddd;border-radius:8px;overflow:hidden;margin:4px 0 12px';const fg=el('div');fg.style.cssText='height:100%;width:'+n+'%;background:'+col;bg.append(fg);p.append(bg)}meter(v[1],r.base,'#599b79');if(ok)meter('Romantic Interest',r.rom,'#ce7894');p.append(el('p',null,'สถานะ: '+(r.bond==='romance'&&ok?(id==='wonder'?'Romantic Friendship':'Romantic bond'):r.bond==='friend'?'Friendship':r.base===100?'Unique Bond':r.base>=80?'Special':r.base>=60?'Close':r.base>=40?'Familiar':r.base>=20?'Acquaintance':'Stranger')));p.append(el('small',null,'เวลาออนไลน์และบทสนทนาเป็นข้อมูลทดลอง'));B.append(p)}
 
