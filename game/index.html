@@ -1645,7 +1645,9 @@ function wonState(){
   if(!walk){const px=S.px/T,py=S.py/T;if(Math.hypot(px-p.x,py-p.y)<3.4)dir=sangDir(px-p.x,py-p.y)}
   return{x:p.x,y:p.y,dir,walk,ph:d/.7,a:Math.max(0,Math.min(1,d/1.2)),leaving:m>=o0}}
 const wonderHere=()=>CUR=='hosp'&&!!wonState()&&!(typeof WDF!='undefined'&&(WDF.on||WDR.on));
-const WD=(t,pf)=>{if(!SCF.wd_n)SCF.wd_n=WD_FACE;return{npc:'หมอ Wonder',pf:pf&&SCF['wd_'+pf]?'wd_'+pf:'wd_n',t}};
+/* every Wonder line uses the new portrait set; lines without a set mood get one from their wording */
+const wdMood=t=>/😳|💗|เขิน|ใจเต้น|หน้าแดง/.test(t)?'blush':/!|ขอบคุณ|ดีใจ|สนุก|เย้|555|😊|😄/.test(t)?'happy':/\?!|เอ๊ะ|เอ๋|ตกใจ|อ๊ะ/.test(t)?'fluster':'soft';
+const WD=(t,pf)=>{if(!SCF.wd_n)SCF.wd_n=WD_FACE;pf=pf||wdMood(String(t||''));return{npc:'หมอ Wonder',pf:pf&&SCF['wd_'+pf]?'wd_'+pf:'wd_n',t}};
 function talkWonder(){const st=wonState();
   if(st&&st.leaving)return story([WD('ฉันเลิกงานแล้วค่ะ'),WD('เจอกันพรุ่งนี้นะคะ')]);
   if(!S.flags.wdMet){S.flags.wdMet=1;save();
@@ -3672,7 +3674,7 @@ const giftLine=(id,k,lv)=>{const L=GIFT_SAY[id]||GIFT_SAY.garret;return L[k]||L[
 const GIFT_PTS={hand:{love:15,like:8,meh:2,hate:-8},chat:{love:8,like:4,meh:1,hate:-5}};
 const giftN=()=>Object.values(S.gifts||{}).reduce((a,b)=>a+b,0);
 const giftOK=(id,k)=>!(GIFTS[k].adult&&id==='cistra');
-function giftSpeaker(id,t,lv){if(id==='scart')return SD(t,lv=='hate'?'away':'n');if(id==='wonder')return WD(t);if(id==='dasius')return DZN(t,lv=='love'?'g':'');
+function giftSpeaker(id,t,lv){if(id==='scart')return SD(t,lv=='hate'?'away':'n');if(id==='wonder')return WD(t,lv=='love'?'happy':lv=='hate'?'fluster':'');if(id==='dasius')return DZN(t,lv=='love'?'g':'');
   if(id==='sanguis')return SG(t,lv=='love'||lv=='like'?'sg_smile':undefined);if(id==='cistra')return{npc:'Cistra',pf:'cis_0',t};return{npc:(RX[id]||[id])[0],t}}
 function giftApply(id,k,how){const lv=giftLv(id,k),r=rxState(id);S.gifts[k]--;if(!S.gifts[k])delete S.gifts[k];
   const src=((S.giftFrom||{})[k]||[]).shift()||'',own=src&&src===id&&loanOf(id);if(src&&src!==id&&loanOf(src))loanOf(src).gave=id;
