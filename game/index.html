@@ -3689,7 +3689,7 @@ function giftHand(id,k){const res=giftApply(id,k,'hand'),G=GIFTS[k];SND.play('ge
 function giftChat(id,k){const G=GIFTS[k];msg(id,'me','🎁 ส่ง'+G.n+'ให้',true);const res=giftApply(id,k,'chat');phRender();
   if(!rxOnline(id)){giftToast(id,res);return}TYPING=id;phRender();
   setTimeout(()=>{TYPING=null;msg(id,'them',giftLine(id,k,res.lv));if(res.own)setTimeout(()=>{msg(id,'them',loanSay(id,'tease'));save();SND.play('notify');phRender()},1100);save();SND.play('notify');phRender();if(PH_APP==='thread')$('phBody').scrollTop=1e6;giftToast(id,res)},1300)}
-function giftPick(id,how){const L=el('div','list');Object.keys(S.gifts||{}).filter(k=>S.gifts[k]>0&&giftOK(id,k)).forEach(k=>{const G=GIFTS[k],b=el('button',null,G.ic+' '+G.n+' ×'+S.gifts[k]);
+function giftPick(id,how){const L=el('div','list');Object.keys(S.gifts||{}).filter(k=>S.gifts[k]>0&&giftOK(id,k)).forEach(k=>{const G=GIFTS[k],b=el('button','btn lb',G.ic+' '+G.n+' ×'+S.gifts[k]);
     b.onclick=()=>{closeM();how=='hand'?giftHand(id,k):giftChat(id,k)};L.append(b)});
   if(!L.children.length)return toast('ไม่มีของขวัญที่ให้ได้');
   open('ให้ของขวัญ · '+(RX[id]||[id])[0],how=='hand'?'ให้กับมือ เขาจะดีใจกว่าส่งทางแชท':'ส่งทางแชท (ให้กับมือจะได้ใจมากกว่า)',[L],[{t:'ยกเลิก'}])}
