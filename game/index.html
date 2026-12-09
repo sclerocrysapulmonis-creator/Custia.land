@@ -3546,23 +3546,23 @@ invRender=(o=>function(){o();if(INV_TAB=='bag')hbEditor()})(invRender);
 /* ===================== live chat: the developer can answer as a character (Supabase) =====================
    Works only when custia-sb.js sets window.CUSTIA_SB={url,key} and the player is signed in on the same site.
    Offline / signed out: nothing changes, every reply is the scripted one. */
-const LIVE={on:false,wait:45,sb:null,uid:null,holds:{},lastMe:{},deliver:false,ready:false};
+const LIVE={free:{},on:false,wait:45,sb:null,uid:null,holds:{},lastMe:{},deliver:false,ready:false};
 const LIVE_SKIP=['cistra'];
 const liveWho=()=>S.gender=='f'?'caroline':'samuel';
 const liveChar=c=>!!RX[c]&&!LIVE_SKIP.includes(c);
 function liveLog(c,me,t,admin){if(!LIVE.ready||LIVE.deliver&&!me)return;
   LIVE.sb.from('custia_game_chat').insert({npc:c,from_me:me,by_admin:!!admin,body:String(t).slice(0,500),hero:liveWho()}).then(r=>{if(r.error)console.warn('live log',r.error.message)})}
 /* the scripted reply waits while the developer may be typing; their answer replaces it, or it goes out when time runs out */
-function liveHold(c,t,raw){if(!LIVE.ready||!LIVE.on||!liveChar(c))return false;const at=LIVE.lastMe[c];if(!at||Date.now()-at>30000)return false;
+function liveHold(c,t,raw){if(!LIVE.ready||!LIVE.on||!liveChar(c))return false;if(!LIVE.free[c])return false;
   let h=LIVE.holds[c];if(!h){h=LIVE.holds[c]={q:[],timer:setTimeout(()=>liveRelease(c),LIVE.wait*1000)}}
   h.q.push([t,raw]);setTimeout(()=>{if(LIVE.holds[c]){TYPING=c;phRender()}},0);return true}
-function liveRelease(c){const h=LIVE.holds[c];if(!h)return;delete LIVE.holds[c];clearTimeout(h.timer);LIVE.lastMe[c]=0;TYPING=null;
+function liveRelease(c){const h=LIVE.holds[c];if(!h)return;delete LIVE.holds[c];clearTimeout(h.timer);LIVE.lastMe[c]=0;LIVE.free[c]=0;TYPING=null;
   h.q.forEach(([t,raw])=>{LIVE_MSG(c,'them',t,raw);liveLog(c,false,t,false)});liveAfter(c)}
 function liveAfter(c){S.unread=S.unread||{};if(PH_APP==='thread'&&PH_CHAT===c)S.unread[c]=0;save();SND.play('notify');phRender();if(PH_APP==='thread'&&PH_CHAT===c)$('phBody').scrollTop=1e6}
 /* a reply written by the developer arrives */
 function liveSeen(v){const k='custiaLiveSeen_'+LIVE.uid;try{if(v!=null){if(v>(+localStorage.getItem(k)||0))localStorage.setItem(k,v);return}return +localStorage.getItem(k)||0}catch(e){return LIVE.seen||0}}
 function liveIncoming(row){if(!row||row.from_me||!row.by_admin||!liveChar(row.npc))return;if(row.id<=liveSeen())return;LIVE.seen=row.id;liveSeen(row.id);const c=row.npc,h=LIVE.holds[c];
-  if(h){clearTimeout(h.timer);delete LIVE.holds[c];LIVE.lastMe[c]=0}
+  if(h){clearTimeout(h.timer);delete LIVE.holds[c];LIVE.lastMe[c]=0;LIVE.free[c]=0}
   TYPING=null;LIVE.deliver=true;try{LIVE_MSG(c,'them',row.body,true)}finally{LIVE.deliver=false}
   liveAfter(c);if(!(PH_OPEN&&PH_APP==='thread'&&PH_CHAT===c))toast('ข้อความใหม่จาก '+RX[c][0])}
 const LIVE_MSG=msg;
@@ -3586,8 +3586,8 @@ const LIVE_BUSY={scart:'ยุ่งอยู่ ไว้ค่อยว่า�
 const LIVE_CSS=`.liveIn{display:flex;gap:6px;margin-top:6px}.liveIn input{flex:1;min-width:0;background:#0f2419;border:1px solid #2c5a43;border-radius:18px;color:#e9f3ec;font:inherit;font-size:14px;padding:9px 14px;outline:none}
 .liveIn input:focus{border-color:#7fd67a}.liveIn button{flex:none;border:0;border-radius:18px;background:#7fd67a;color:#0c1a12;font:600 13px/1 inherit;padding:0 14px;cursor:pointer}.liveIn button:disabled{opacity:.4}`;
 let LIVE_DRAFT='';
-function liveSend(c,t){t=String(t||'').trim().slice(0,300);if(!t||TYPING)return;LIVE_DRAFT='';SND.play('tap');
-  msg(c,'me',t,true);msg(c,'them',LIVE_BUSY[c]||'เดี๋ยวตอบนะ',false);save();phRender();if(PH_APP==='thread'&&PH_CHAT===c)$('phBody').scrollTop=1e6}
+function liveSend(c,t){t=String(t||'').trim().slice(0,300);if(!t)return;LIVE_DRAFT='';SND.play('tap');
+  msg(c,'me',t,true);if(!LIVE.holds[c]){LIVE.free[c]=1;msg(c,'them',LIVE_BUSY[c]||'เดี๋ยวตอบนะ',false)}save();phRender();if(PH_APP==='thread'&&PH_CHAT===c)$('phBody').scrollTop=1e6}
 const LIVE_VN=phVN;
 phVN=function(c,choices){LIVE_VN(c,choices);
   if(!(LIVE.ready&&LIVE.on&&liveChar(c)&&typeof hasNum=='function'&&hasNum(c)))return;
@@ -3595,10 +3595,11 @@ phVN=function(c,choices){LIVE_VN(c,choices);
   if(!document.getElementById('trayCss')){const st=document.createElement('style');st.id='trayCss';st.textContent=TRAY_CSS;document.head.append(st)}
   let o=$('phVN');if(!o){o=el('div','rTray');o.id='phVN';document.querySelector('#phone .phScr').append(o)}
   const row=el('form','liveIn'),inp=document.createElement('input'),b=el('button',null,'ส่ง');
-  inp.type='text';inp.maxLength=300;inp.placeholder='พิมพ์ข้อความ…';inp.value=LIVE_DRAFT;inp.enterKeyHint='send';inp.autocomplete='off';b.type='submit';b.disabled=!!TYPING;
+  inp.type='text';inp.maxLength=300;inp.placeholder='พิมพ์ข้อความ…';inp.value=LIVE_DRAFT;inp.enterKeyHint='send';inp.autocomplete='off';b.type='submit';
   ['keydown','keyup','keypress'].forEach(k=>inp.addEventListener(k,e=>e.stopPropagation()));
   inp.oninput=()=>{LIVE_DRAFT=inp.value};
-  row.onsubmit=e=>{e.preventDefault();if(!TYPING)liveSend(c,inp.value)};row.append(inp,b);o.append(row)};
+  inp.onfocus=()=>{LIVE.focus=1};inp.onblur=()=>{LIVE.focus=0};if(LIVE.focus)setTimeout(()=>{if(inp.isConnected){inp.focus({preventScroll:true});const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}}},0);
+  row.onsubmit=e=>{e.preventDefault();LIVE.focus=1;liveSend(c,inp.value)};row.append(inp,b);o.append(row)};
 
 function rxProfile(B,id){phHead(B,'Profile · EXP V3');B.querySelector('.phBack').onclick=()=>phGo('thread',id);const r=rxState(id),v=RX[id],ok=rxAllowed(id,S.gender);const p=el('div','phNote');p.style.cssText='padding:16px;line-height:1.6';const role={scart:'แพทย์ · F5 โรงพยาบาล',wonder:'แพทย์ · F5 โรงพยาบาล',jame:'ผู้คุม โซน O',dennis:'ผู้คุมเวรดึก',strawberry:'ครู',sanguis:'นักโทษพิเศษหมายเลข 111 · ผู้จัดการ',cistra:'นักโทษพิเศษ'}[id]||JOB_C[id].role;p.append(avEl(id,72),el('h3',null,v[0]),el('p',null,'บทบาท: '+role),el('p',null,(rxOnline(id)?'● ออนไลน์':'○ ออฟไลน์')+' · '+rxHours(id)));function meter(t,n,col){p.append(el('div',null,t+' '+n+'/100'));const bg=el('div');bg.style.cssText='height:8px;background:#ddd;border-radius:8px;overflow:hidden;margin:4px 0 12px';const fg=el('div');fg.style.cssText='height:100%;width:'+n+'%;background:'+col;bg.append(fg);p.append(bg)}meter(v[1],r.base,'#599b79');if(ok)meter('Romantic Interest',r.rom,'#ce7894');p.append(el('p',null,'สถานะ: '+(r.bond==='romance'&&ok?(id==='wonder'?'Romantic Friendship':'Romantic bond'):r.bond==='friend'?'Friendship':r.base===100?'Unique Bond':r.base>=80?'Special':r.base>=60?'Close':r.base>=40?'Familiar':r.base>=20?'Acquaintance':'Stranger')));p.append(el('small',null,'เวลาออนไลน์และบทสนทนาเป็นข้อมูลทดลอง'));B.append(p)}
 
