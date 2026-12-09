@@ -3725,7 +3725,7 @@ function flySpawn(){const L=flyCrops();if(!L.length)return;const tg=L[Math.floor
 const ZW=()=>{try{return (ZONES.farm.map||ZONES.farm.m||[''])[0].length||16}catch(e){return 16}};
 function flyTick(dt){for(let i=FLIES.length-1;i>=0;i--){const f=FLIES[i];if(f.dead){f.dead+=dt;if(f.dead>1)FLIES.splice(i,1)}}if(CUR!=='farm'||paused){return}
   const now=performance.now();if(now-FLY_LAST>1000){FLY_LAST=now;
-    S.flyDay=S.flyDay||{};const n=S.flyDay[S.day]||0;if(S.day>=2&&FLIES.filter(f=>!f.dead).length<2&&n<4&&flyCrops().length&&Math.random()<1/40){S.flyDay={[S.day]:n+1};flySpawn()}}
+    S.flyDay=S.flyDay||{};const n=S.flyDay[S.day]||0;if(S.day%5===0&&FLIES.filter(f=>!f.dead).length<2&&n<4&&flyCrops().length&&Math.random()<1/40){S.flyDay={[S.day]:n+1};flySpawn()}}
   for(let i=FLIES.length-1;i>=0;i--){const f=FLIES[i];f.ph+=dt*30;
     if(f.dead)continue;
     if(f.hit>0)f.hit-=dt;
