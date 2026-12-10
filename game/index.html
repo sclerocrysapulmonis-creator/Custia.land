@@ -4299,7 +4299,8 @@ const JOY={on:false,id:null,ox:0,oy:0,x:0,y:0,m:0};
 (function(){
   const st=document.createElement('style');st.textContent=
     '@media (hover:none),(pointer:coarse),(max-width:760px){.pad{display:none!important}}'+
-    '#joyB{position:fixed;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;border:2px solid rgba(201,242,122,.55);background:radial-gradient(circle,rgba(20,44,34,.35),rgba(20,44,34,.6));z-index:8;pointer-events:none;display:none;box-shadow:0 0 0 6px rgba(0,0,0,.12)}'+
+    'canvas{touch-action:none;-webkit-user-select:none;user-select:none}'+
+    '#joyB{position:fixed;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;border:2px solid rgba(201,242,122,.55);background:radial-gradient(circle,rgba(20,44,34,.35),rgba(20,44,34,.6));z-index:99990;pointer-events:none;display:none;box-shadow:0 0 0 6px rgba(0,0,0,.12)}'+
     '#joyK{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9f79a,#8ac24a);box-shadow:0 3px 10px rgba(0,0,0,.45)}'+
     '#joyHint{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);z-index:8;pointer-events:none;background:rgba(10,20,16,.78);color:#e8f5d8;font:13px/1.4 system-ui,sans-serif;padding:8px 14px;border-radius:999px;transition:opacity .6s;white-space:nowrap}';
   document.head.append(st);
@@ -4310,8 +4311,8 @@ const JOY={on:false,id:null,ox:0,oy:0,x:0,y:0,m:0};
     K.style.transform='translate('+dx+'px,'+dy+'px)';const m=Math.min(1,L/R);JOY.m=m;
     if(m<.2){JOY.x=0;JOY.y=0}else{JOY.x=dx/(Math.hypot(dx,dy)||1);JOY.y=dy/(Math.hypot(dx,dy)||1)}setKeys()};
   const end=e=>{if(!JOY.on||e.pointerId!==JOY.id)return;JOY.on=false;JOY.id=null;JOY.x=JOY.y=JOY.m=0;B.style.display='none';K.style.transform='';setKeys()};
-  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||JOY.on)return;const t=e.target;if(!t||!(t.id==='cv'||t.id==='cs'))return;
-    if(typeof dOpen!=='undefined'&&dOpen)return;
+  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||JOY.on)return;const t=e.target;if(!t||!t.closest||t.closest('button,a,input,textarea,select,label,[role=button],#phone,#modal,#relW,#hotbar,.hot,.hb,.pad,.act,#act,#run'))return;
+    /* any open screen area works: the farm, dreams and cutscenes alike */
     JOY.on=true;JOY.id=e.pointerId;JOY.ox=e.clientX;JOY.oy=e.clientY;B.style.left=e.clientX+'px';B.style.top=e.clientY+'px';B.style.display='block';upd(e.clientX,e.clientY);
     try{localStorage.setItem('custia.joyHint','1')}catch(_){}const h=document.getElementById('joyHint');if(h)h.remove()},true);
   addEventListener('pointermove',e=>{if(JOY.on&&e.pointerId===JOY.id){upd(e.clientX,e.clientY);e.preventDefault()}},{passive:false});
