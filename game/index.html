@@ -4926,6 +4926,26 @@ $('tPlay').onclick=()=>{SND.unlock();SND.play('tap');if(PH_OPEN)phoneToggle(fals
 /* the hero is fixed in-game: no switching; going back to the select screen keeps this hero's save */
 function heroBackToTitle(){save();location.reload()}
 
+/* fix.js — (1) unstick: if the hero ever ends up inside a wall (old save position, floor change, load), move
+   to the nearest walkable spot instead of freezing; (2) zoom guard for iPad/phones: block pinch and double-tap
+   zoom, and if the page did get zoomed (Safari ignores maximum-scale for pinch), snap it back to 1. */
+function heroUnstick(){try{const cx=Math.floor(S.px/T),cy=Math.floor(S.py/T);let best=null,bd=1e9;
+  for(let r=0;r<=40&&!best;r++)for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==r)continue;
+    const px=x*T+T/2,py=y*T+T-6;if(blocked(px,py))continue;const d=(px-S.px)**2+(py-S.py)**2;if(d<bd){bd=d;best=[px,py]}}
+  if(best){S.px=best[0];S.py=best[1]}}catch(e){}}
+(function(){
+  const st=document.createElement('style');st.textContent='html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}button,a,[role=button]{touch-action:manipulation}';document.head.append(st);
+  const stop=e=>{e.preventDefault()};
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault();lastT=n},{passive:false});
+  const meta=document.querySelector('meta[name=viewport]'),base='width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';
+  const reset=()=>{if(!meta)return;meta.setAttribute('content',base+',user-scalable=no');setTimeout(()=>meta.setAttribute('content',base+',user-scalable=no'),60)};
+  reset();
+  const vv=window.visualViewport;if(vv){let tm;const chk=()=>{clearTimeout(tm);tm=setTimeout(()=>{const a=document.activeElement;if(vv.scale>1.01&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){meta&&meta.setAttribute('content',base+',minimum-scale=1,user-scalable=no');setTimeout(reset,120);scrollTo(0,0)}},250)};
+    vv.addEventListener('resize',chk);document.addEventListener('focusout',chk)}
+})();
+
 function rxProfile(B,id){phHead(B,'Profile · EXP V3');B.querySelector('.phBack').onclick=()=>phGo('thread',id);const r=rxState(id),v=RX[id],ok=rxAllowed(id,S.gender);const p=el('div','phNote');p.style.cssText='padding:16px;line-height:1.6';const role={scart:'แพทย์ · F5 โรงพยาบาล',wonder:'แพทย์ · F5 โรงพยาบาล',jame:'ผู้คุม โซน O',dennis:'ผู้คุมเวรดึก',strawberry:'ครู',sanguis:'นักโทษพิเศษหมายเลข 111 · ผู้จัดการ',cistra:'นักโทษพิเศษ'}[id]||JOB_C[id].role;p.append(avEl(id,72),el('h3',null,v[0]),el('p',null,'บทบาท: '+role),el('p',null,(rxOnline(id)?'● ออนไลน์':'○ ออฟไลน์')+' · '+rxHours(id)));function meter(t,n,col){p.append(el('div',null,t+' '+n+'/100'));const bg=el('div');bg.style.cssText='height:8px;background:#ddd;border-radius:8px;overflow:hidden;margin:4px 0 12px';const fg=el('div');fg.style.cssText='height:100%;width:'+n+'%;background:'+col;bg.append(fg);p.append(bg)}meter(v[1],r.base,'#599b79');if(ok)meter('Romantic Interest',r.rom,'#ce7894');p.append(el('p',null,'สถานะ: '+(r.bond==='romance'&&ok?(id==='wonder'?'Romantic Friendship':'Romantic bond'):r.bond==='friend'?'Friendship':r.base===100?'Unique Bond':r.base>=80?'Special':r.base>=60?'Close':r.base>=40?'Familiar':r.base>=20?'Acquaintance':'Stranger')));p.append(el('small',null,'เวลาออนไลน์และบทสนทนาเป็นข้อมูลทดลอง'));B.append(p)}
 
 function phRender(){const B=$('phBody');B.innerHTML='';{const o=$('phVN');if(o)o.remove()}if(!(PH_APP=='thread'&&PH_CHAT=='scart')){const p=$('phComp');if(p)p.remove()}applyWall();$('phTime').textContent=hhmm(S.min);phBadge();
@@ -5258,7 +5278,7 @@ function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;gt+=dt;titleTick(dt);wind=1+.6*Math.sin(gt*.3)+.4*Math.sin(gt*1.3);
   if(PH_OPEN&&PH_APP=='clock'&&!TITLE.on&&!CS.on&&!dOpen){S.min+=dt*30;clkAcc+=dt;if(S.min>=1800){newDay(1)}if(clkAcc>.1){clkAcc=0;clockPaint()}}
   if(SHOT.t>=0){SHOT.t+=dt;if(SHOT.t>1.25)SHOT.t=-1}
-  if(!paused){
+  if(!paused){if(!TITLE.on&&blocked(S.px,S.py))heroUnstick();
     let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);const ja=typeof JOY!='undefined'&&JOY.on&&JOY.m>=.2;if(ja){dx=JOY.x;dy=JOY.y}if(SHOT.t>=0||EAT.on){dx=0;dy=0}moving=!!(dx||dy);
     if(moving){if(!ja&&dx&&dy){dx*=.707;dy*=.707}
       S.dir=Math.abs(dy)>=Math.abs(dx)?(dy>0?0:1):(dx>0?3:2);
