@@ -2254,7 +2254,7 @@ function guardAttack(src){if(GA.on)return;GA.on=true;GA.t=-1;GA.shots=0;GA.doc=n
 function gaTick(objs){const n=performance.now(),dt=Math.min(.05,(n-(GA.last||n))/1000);GA.last=n;hpTick(dt);hpLayers(objs);if(!GA.on)return;
   paused=true;
   if(GA.t>=0&&!dOpen){GA.t+=dt;
-    GA.g.forEach(q=>{const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(d>1){const sp=4.2*T*dt;q.x+=dx/d*Math.min(d,sp);q.y+=dy/d*Math.min(d,sp);q.ph+=dt*8}});
+    GA.g.forEach(q=>{const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(d>1){const sp=4.2*T*dt;npcMove(q,q.tx,q.ty,Math.min(d,sp));q.ph+=dt*8}});
     if(GA.shots<4&&GA.t>1.1+GA.shots*.85){const q=GA.g[[0,1,2,0][GA.shots]]||{x:S.px+T};q.fl=n;GA.shots++;SND.shot();hpHit(q.x);if(S.dir<2&&GA.shots==1)S.dir=q.x>S.px?3:2}
     if(HPS.phase=='down'&&HPS.t>2.2){if(!GA.doc)GA.doc={x:S.px+(S.dir==3?-1:1)*9*T,y:S.py-6,ph:0,stop:false,t:0};const D=GA.doc,tx=S.px+(D.x>S.px?1.5:-1.5)*T;
       if(!D.stop){const dd=tx-D.x,sp=6*T*dt;if(Math.abs(dd)<=sp){D.x=tx;D.stop=true}else D.x+=Math.sign(dd)*sp;D.ph+=dt*3.4}else D.t+=dt;
@@ -3863,8 +3863,8 @@ const DZR={on:false,x:0,y:0,tx:0,ty:0,zone:null,t:0,ph:0,d:'d'};
 function dzfStop(){story([CAR('ปล่อยมือก่อนนะ','car_bp'),DZB('…งั้นเจอกันที่ร้าน','dz_bs'),DZB('อย่าไปจับมือใครล่ะ','dz_bg')],()=>{DZF.on=false;
   const L=ZONES[CUR].lift;Object.assign(DZR,{on:true,x:DZF.x,y:DZF.y,zone:CUR,t:0,ph:0},CUR==='sz2'?{tx:DZW.x*T,ty:DZW.y*T}:L?{tx:(L.x+.5)*T,ty:(L.y+.5)*T}:{tx:DZF.x,ty:DZF.y+6*T});save()})}
 function dzrTick(dt){if(!DZR.on)return;if(CUR!==DZR.zone){DZR.on=false;return}DZR.t+=dt;const dx=DZR.tx-DZR.x,dy=DZR.ty-DZR.y,d=Math.hypot(dx,dy);
-  if(d<3||DZR.t>9){DZR.on=false;return}const st=Math.min(d,95*dt);DZR.x+=dx/d*st;DZR.y+=dy/d*st;DZR.ph=(DZR.ph+st/56)%1;DZR.d=Math.abs(dx)>Math.abs(dy)*.8?(dx>0?'r':'l'):(dy>0?'d':'u')}
-function dzrDraw(){const t=performance.now()/1000,H=HERO_H*.98,a=CUR==='sz2'?1:Math.min(1,(9-DZR.t)/1.5,Math.hypot(DZR.tx-DZR.x,DZR.ty-DZR.y)/40);g.save();g.globalAlpha=Math.max(0,a);
+  if(d<3||DZR.t>16){DZR.on=false;return}const st=Math.min(d,95*dt),m=npcMove(DZR,DZR.tx,DZR.ty,st);DZR.ph=(DZR.ph+st/56)%1;if(m.dx||m.dy)DZR.d=Math.abs(m.dx)>Math.abs(m.dy)*.8?(m.dx>0?'r':'l'):(m.dy>0?'d':'u')}
+function dzrDraw(){const t=performance.now()/1000,H=HERO_H*.98,a=CUR==='sz2'?1:Math.min(1,(16-DZR.t)/1.5,Math.hypot(DZR.tx-DZR.x,DZR.ty-DZR.y)/40);g.save();g.globalAlpha=Math.max(0,a);
   if(DZR.d==='l'||DZR.d==='r')dzPose(g,DZR.x,DZR.y,H,'side',DZR.ph,t,{walk:true,flip:DZR.d==='r'});
   else if(DZR.d==='d')dzPose(g,DZR.x,DZR.y,H,'front',DZR.ph,t,{walk:true});
   else{g.translate(0,-Math.abs(Math.sin(2*Math.PI*DZR.ph))*2);dzPose(g,DZR.x,DZR.y,H,'back',0,t,{})}g.restore()}
@@ -4111,8 +4111,8 @@ function wfDraw(ph,walk){if(!WDF.on)return false;const k=WFK(),L=WDF.side==2,f=w
   if(f==0){wfLeg('samLegB',0,1);wfLeg('samLegS',0)}else if(f==2){wfLeg('samLegS',-.2,1,204,308);wfLeg('samLegS',.26,0,204,308)}else wfLeg('samLegS',0);
   wfPart(L?'upL':'upR',bob);g.restore();return true}
 function wdrTick(dt){if(!WDR.on)return;if(CUR!==WDR.zone){WDR.on=false;return}WDR.t+=dt;const dx=WDR.tx-WDR.x,dy=WDR.ty-WDR.y,d=Math.hypot(dx,dy);
-  if(d<3||WDR.t>9){WDR.on=false;return}const st=Math.min(d,80*dt);WDR.x+=dx/d*st;WDR.y+=dy/d*st;WDR.ph+=st/22;WDR.dir=sangDir(dx,dy)}
-function wdrDraw(){if(!HERO.ready('w'))return;const a=Math.min(1,(9-WDR.t)/1.5,CUR==='hosp'?1:Math.hypot(WDR.tx-WDR.x,WDR.ty-WDR.y)/40);g.save();g.globalAlpha=Math.max(0,a);HERO.draw(g,WDR.x,WDR.y,HERO_H*1.16,'w',WDR.dir,WDR.ph,true,{});g.restore()}
+  if(d<3||WDR.t>16){WDR.on=false;return}const st=Math.min(d,80*dt),m=npcMove(WDR,WDR.tx,WDR.ty,st);WDR.ph+=st/22;if(m.dx||m.dy)WDR.dir=sangDir(m.dx,m.dy)}
+function wdrDraw(){if(!HERO.ready('w'))return;const a=Math.min(1,(16-WDR.t)/1.5,CUR==='hosp'?1:Math.hypot(WDR.tx-WDR.x,WDR.ty-WDR.y)/40);g.save();g.globalAlpha=Math.max(0,a);HERO.draw(g,WDR.x,WDR.y,HERO_H*1.16,'w',WDR.dir,WDR.ph,true,{});g.restore()}
 function wdfStop(){story([{t:'ปล่อยมือก่อนนะ'},WD('อื้อ… วันนี้สนุกมากเลยค่ะ','blush'),WD('กลับไปห้องยาก่อนนะคะ ทักมาหาด้วยล่ะ','happy')],()=>{WDF.on=false;
   const Lf=ZONES[CUR].lift;Object.assign(WDR,{on:true,x:WDF.x,y:WDF.y,zone:CUR,t:0,ph:0},CUR==='hosp'?{tx:WD_PATH[WD_PATH.length-1][0]*T,ty:WD_PATH[WD_PATH.length-1][1]*T}:Lf?{tx:(Lf.x+.5)*T,ty:(Lf.y+.5)*T}:{tx:WDF.x,ty:WDF.y+6*T});save()})}
 function wdfMenu(){LAST_NPC='';DLG_END=performance.now();story([WD('คะ?','soft')],()=>npcMenu([{t:'🫳 ปล่อยมือ',f:wdfStop},{t:'ไม่มีอะไร'}]))}
@@ -4945,6 +4945,38 @@ function heroUnstick(){try{const cx=Math.floor(S.px/T),cy=Math.floor(S.py/T);let
   const vv=window.visualViewport;if(vv){let tm;const chk=()=>{clearTimeout(tm);tm=setTimeout(()=>{const a=document.activeElement;if(vv.scale>1.01&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){meta&&meta.setAttribute('content',base+',minimum-scale=1,user-scalable=no');setTimeout(reset,120);scrollTo(0,0)}},250)};
     vv.addEventListener('resize',chk);document.addEventListener('focusout',chk)}
 })();
+/* ---------- NPC pathing: NPCs walk around walls (BFS on the tile grid + line-of-sight smoothing) ---------- */
+function npcFree(cx,cy){if(cx<0||cy<0||cx>=MW||cy>=MH)return false;try{return !blocked((cx+.5)*T,cy*T+T*.7)}catch(e){return false}}
+function npcClear(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/6));for(let i=1;i<=n;i++){const t=i/n;if(blocked(x0+(x1-x0)*t,y0+(y1-y0)*t))return false}return true}
+function npcRoute(x0,y0,x1,y1){try{
+  if(npcClear(x0,y0,x1,y1))return [[x1,y1]];
+  let sx=Math.floor(x0/T),sy=Math.floor(y0/T);const gx=Math.floor(x1/T),gy=Math.floor(y1/T);
+  if(!npcFree(sx,sy)){let f=null;for(let r=1;r<8&&!f;r++)for(let y=sy-r;y<=sy+r&&!f;y++)for(let x=sx-r;x<=sx+r;x++)if(npcFree(x,y)){f=[x,y];break}if(!f)return [[x1,y1]];sx=f[0];sy=f[1]}
+  const W=MW,prev=new Int32Array(W*MH).fill(-2),q=[sy*W+sx];prev[q[0]]=-1;let hit=-1;
+  for(let h=0;h<q.length;h++){const c=q[h],cx=c%W,cy=(c-cx)/W;if(cx===gx&&cy===gy){hit=c;break}
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=MH)continue;const k=ny*W+nx;if(prev[k]!==-2)continue;
+      if(!(nx===gx&&ny===gy)&&!npcFree(nx,ny))continue;prev[k]=c;q.push(k)}}
+  if(hit<0)return [[x1,y1]];
+  const cells=[];for(let c=hit;c>=0;c=prev[c])cells.unshift(c);
+  const pts=cells.map(c=>{const cx=c%W,cy=(c-cx)/W;return [(cx+.5)*T,cy*T+T*.7]});pts[pts.length-1]=[x1,y1];
+  const out=[];let cur=[x0,y0],i=0;
+  if(!npcClear(x0,y0,pts[0][0],pts[0][1])){out.push(pts[0]);cur=pts[0]}
+  while(i<pts.length-1){let j=pts.length-1;while(j>i+1&&!npcClear(cur[0],cur[1],pts[j][0],pts[j][1]))j--;out.push(pts[j]);cur=pts[j];i=j}
+  if(!out.length)out.push([x1,y1]);return out}catch(e){return [[x1,y1]]}}
+/* step o toward (tx,ty) along a route; returns {dx,dy} of the step for facing */
+function npcMove(o,tx,ty,st){const key=Math.round(tx)+','+Math.round(ty)+'@'+CUR;
+  if(o._rk!==key||!o._r||!o._r.length){o._r=npcRoute(o.x,o.y,tx,ty);o._rk=key}
+  let mx=0,my=0;while(st>0&&o._r.length){const [px,py]=o._r[0],dx=px-o.x,dy=py-o.y,d=Math.hypot(dx,dy);
+    if(d<=st){o.x=px;o.y=py;o._r.shift();st-=d;mx+=dx;my+=dy}else{o.x+=dx/d*st;o.y+=dy/d*st;mx+=dx/d*st;my+=dy/d*st;st=0}}
+  return {dx:mx,dy:my}}
+/* Scart: route every waypoint he is given, and drop a stale position (e.g. still "in the office" after you wake in the ward) */
+docTick=(o=>function(){try{
+  const mode=S.flags.scartNpc?'w':docInOffice()?'o':null;
+  if(DOC.x==null)DOC._m=null;else if(DOC._m==null)DOC._m=mode;else if(!DOC.path&&!DOC.leaving&&mode&&DOC._m!==mode){DOC.x=null;DOC._m=null}
+  if(DOC.path&&DOC.path.length&&DOC.path!==DOC._rp&&DOC.x!=null&&CUR==='hosp'){const out=[];let cx=DOC.x,cy=DOC.y;
+    for(const [tx,ty] of DOC.path){for(const p of npcRoute(cx,cy,tx,ty))out.push(p);cx=tx;cy=ty}DOC.path=out;DOC._rp=out}}catch(e){}
+  return o.apply(this,arguments)})(docTick);
+wakeHosp=(o=>function(){DOC.x=null;DOC.path=null;DOC.leaving=false;DOC._m=null;return o.apply(this,arguments)})(wakeHosp);
 
 function rxProfile(B,id){phHead(B,'Profile · EXP V3');B.querySelector('.phBack').onclick=()=>phGo('thread',id);const r=rxState(id),v=RX[id],ok=rxAllowed(id,S.gender);const p=el('div','phNote');p.style.cssText='padding:16px;line-height:1.6';const role={scart:'แพทย์ · F5 โรงพยาบาล',wonder:'แพทย์ · F5 โรงพยาบาล',jame:'ผู้คุม โซน O',dennis:'ผู้คุมเวรดึก',strawberry:'ครู',sanguis:'นักโทษพิเศษหมายเลข 111 · ผู้จัดการ',cistra:'นักโทษพิเศษ'}[id]||JOB_C[id].role;p.append(avEl(id,72),el('h3',null,v[0]),el('p',null,'บทบาท: '+role),el('p',null,(rxOnline(id)?'● ออนไลน์':'○ ออฟไลน์')+' · '+rxHours(id)));function meter(t,n,col){p.append(el('div',null,t+' '+n+'/100'));const bg=el('div');bg.style.cssText='height:8px;background:#ddd;border-radius:8px;overflow:hidden;margin:4px 0 12px';const fg=el('div');fg.style.cssText='height:100%;width:'+n+'%;background:'+col;bg.append(fg);p.append(bg)}meter(v[1],r.base,'#599b79');if(ok)meter('Romantic Interest',r.rom,'#ce7894');p.append(el('p',null,'สถานะ: '+(r.bond==='romance'&&ok?(id==='wonder'?'Romantic Friendship':'Romantic bond'):r.bond==='friend'?'Friendship':r.base===100?'Unique Bond':r.base>=80?'Special':r.base>=60?'Close':r.base>=40?'Familiar':r.base>=20?'Acquaintance':'Stranger')));p.append(el('small',null,'เวลาออนไลน์และบทสนทนาเป็นข้อมูลทดลอง'));B.append(p)}
 
