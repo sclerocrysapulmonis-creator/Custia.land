@@ -3541,7 +3541,7 @@ var FOL_RUN=0;
 /* ---- drawing ---- */
 function folBody(F,x,y,dir,ph,walk){const id=F.id,t=performance.now()/1000;
   if(id==='garret')return GR.draw(g,x,y,HERO_H,dir,ph,walk);
-  if(id==='dasius'){if(dir===1){if(walk)dzPose(g,x,y,HERO_H*.98,'bwalk',ph,t,{walk:true});else dzPose(g,x,y,HERO_H*.98,'back',0,t,{})}else dzPose(g,x,y,HERO_H*.98,dir===0?'front':'side',ph,t,{walk,flip:dir===3});return}
+  if(id==='dasius'){if(dir===1)dzPose(g,x,y,HERO_H*.98,'bwalk',ph,t,{walk});else dzPose(g,x,y,HERO_H*.98,dir===0?'front':'side',ph,t,{walk,flip:dir===3});return}
   if(id==='wonder'){if(HERO.ready('w'))HERO.draw(g,x,y,HERO_H*1.16,'w',dir,ph,walk,{});return}
   if(id==='sanguis'){if(HERO.ready('g'))HERO.draw(g,x,y,HERO_H,'g',dir,ph,walk,{});return}
   if(id==='scart'){if(HERO.ready('d'))HERO.draw(g,x,y,HERO_H,'d',dir,ph,walk,{});return}
