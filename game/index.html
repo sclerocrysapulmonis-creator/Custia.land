@@ -2003,10 +2003,10 @@ const MUS=(()=>{
   au.onerror=()=>{cur=-1;refresh()};
   function fadeOut(){if(fading)return;fading=true;const v0=au.volume;let k=0;const t=setInterval(()=>{k++;au.volume=Math.max(0,v0*(1-k/12));if(k>=12){clearInterval(t);au.pause();au.volume=SET.music;cur=-1;fading=false;refresh()}},120)}
   function tick(){if(!unlocked||!SET.auto||userPaused||mode=='manual')return;
-    const hold=CS.on||(typeof TITLE!='undefined'&&TITLE.on);
+    const hold=CS.on||window.OPN||(typeof OPM!='undefined'&&OPM.on())||(typeof TITLE!='undefined'&&TITLE.on);
     if(!au.paused){if(quiet()||hold)fadeOut();return}
     if(DREAM_ON){if(!au.paused)fadeOut();return}
-    if(hold){nextAt=Math.max(nextAt,Date.now()+6000);return}
+    if(hold){nextAt=Math.max(nextAt,Date.now()+20000);return}
     if(Date.now()<nextAt||quiet())return;
     if(morning()||Math.random()<.22)play();else nextAt=Date.now()+45000}
   return{L,tick,hush:()=>{if(!au.paused)fadeOut()},
@@ -2723,7 +2723,7 @@ function opening(){
     {dlg:1,face:2,t:'ให้ตายสิ เข้ามาก็โยนงานให้เลยสินะ งั้นคงต้องเรียนรู้เอาเองแล้วมั้ง',reveal:1},
     {scene:'room',t:null}
   ];
-  CS.step=0;VO.pre();story(L,()=>{toast('กด ≡ เพื่อดูวิธีเล่น')});
+  CS.step=0;VO.pre();OPM.start();window.OPN=true;story(L,()=>{window.OPN=false;toast('กด ≡ เพื่อดูวิธีเล่น')});
 }
 let dDone=null;function story(lines,done){dDone=done||null;dq.push(...lines);if(!dOpen)nextLine()}
 function drawDlg(){DTX.textContent=dG.slice(0,dN).join('');$('dMore').style.visibility=dN>=dG.length?'visible':'hidden'}
