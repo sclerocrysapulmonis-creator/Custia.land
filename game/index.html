@@ -5068,6 +5068,35 @@ function dzSnap(n,back){const fl=document.createElement('div');fl.style.cssText=
   const after=n?[DZN('ทำหน้าดุใส่กล้องอีกแล้ว','g'),DZN('…ชอบ')]:[DZN('หน้าตอนโดนปิดปากของเธอ… น่ารักดี','g'),DZN('รูปนี้ฉันเก็บไว้เอง')];
   setTimeout(()=>open('📷 ถ่ายรูปกับ Dasius',null,[im],[{t:'OK',pri:1,f:()=>story(after,()=>{if(hasNum('dasius')){msg('dasius','me','[img:dz_car]');save()}if(back)back()})}]),450)}
 photoTogether=(o=>(id,back)=>id==='dasius'&&who()==='f'?dzPhoto(back):o(id,back))(photoTogether);
+/* ===================== nobody texts you while they are right there with you =====================
+   Following you, holding hands, or standing within a few steps in the same room: their messages wait
+   until you have left them (a short while after), then arrive as usual. Replies inside an open chat are not held. */
+function npcSpot(id){try{
+  if(id==='garret'&&garretHere()){const q=grSt();return[q.x*T,q.y*T]}
+  if(id==='dasius'&&dasiusHere())return[DZW.x*T,DZW.y*T];
+  if(id==='wonder'&&wonderHere()){const w=wonState();return[w.x*T,w.y*T]}
+  if(id==='sanguis'&&sanguisHere()){const p=sangState();return[p.x*T,p.y*T]}
+  if(id==='tabes'&&tbHome())return[TBP.x,TBP.y];
+  if(id==='sillia'&&silliaHere())return[SLP.x*T,SLP.y*T];
+  if(id==='jame'&&jmPost())return[JMP.x*T,JMP.y*T];
+  if(id==='dennis'&&dennisHere())return[DNP.x*T,DNP.y*T];
+  if(id==='strawberry'&&teacherHere())return[TCP.x*T,TCP.y*T];
+  if(id==='scart'&&CUR=='hosp'&&docInOffice()&&!S.flags.scartNpc&&DOC.x!=null)return[DOC.x,DOC.y];
+}catch(e){}return null}
+function withNpc(id){if(typeof folIs=='function'&&folIs(id))return true;
+  if(id==='dasius'&&typeof DZF!='undefined'&&DZF.on)return true;if(id==='wonder'&&typeof WDF!='undefined'&&(WDF.on||WDR.on))return true;
+  const p=npcSpot(id);return !!p&&Math.hypot(S.px-p[0],S.py-p[1])<6*T}
+const HOLD={drop:{},left:{}};
+const holdNow=id=>withNpc(id)&&!(PH_OPEN&&PH_APP==='thread'&&PH_CHAT===id);
+function holdPush(id,k,a){S.msgHold=S.msgHold||[];if(S.msgHold.length<30)S.msgHold.push({id,k,a});HOLD.drop[id]=performance.now()+6000;save()}
+gpSeq=(o=>function(id,L){if(!HOLD.out&&holdNow(id)){holdPush(id,'seq',[L]);return}return o.apply(this,arguments)})(gpSeq);
+msg=(o=>function(c,from,t,raw){if(from=='them'&&!HOLD.out&&!HOLD.inSeq&&holdNow(c)){holdPush(c,'msg',[t,raw]);return}return o.apply(this,arguments)})(msg);
+toast=(o=>function(t){const n=performance.now();for(const id in HOLD.drop){if(n<HOLD.drop[id]){const nm=[(JOB_C[id]||{}).n,(RX[id]||[])[0]].filter(Boolean);if(typeof t==='string'&&nm.some(x=>t.indexOf(x)>=0)&&/ข้อความใหม่|New message|새 메시지|메시지/.test(t))return}}return o.apply(this,arguments)})(toast);
+setInterval(()=>{if(!S||!S.msgHold||!S.msgHold.length||paused&&!PH_OPEN)return;const n=performance.now();
+  const i=S.msgHold.findIndex(m=>{if(withNpc(m.id)){HOLD.left[m.id]=0;return false}if(!HOLD.left[m.id])HOLD.left[m.id]=n;return n-HOLD.left[m.id]>20000});
+  if(i<0)return;const m=S.msgHold.splice(i,1)[0];HOLD.out=true;try{if(m.k==='seq')gpSeq(m.id,...m.a);else{msg(m.id,'them',m.a[0],m.a[1]);SND.play('notify')}
+    if(!(PH_OPEN&&PH_APP==='thread'&&PH_CHAT===m.id))toast('ข้อความใหม่จาก '+((RX[m.id]||[])[0]||(JOB_C[m.id]||{}).n||m.id))}finally{HOLD.out=false}save()},4000);
+
 /* ===================== Caroline: “you look just like my ex-husband” — each man reacts in his own way ===================== */
 const EXH={dasius:()=>({a:[DZN('…สามีเก่า?','n'),DZN('งั้นเขาคงหล่อมาก','g'),DZN('แล้วทำไมถึงเป็นแค่ “เก่า” ล่ะ… ไม่ต้องตอบ เดี๋ยวฉันทำให้เธอลืมเขาเอง','g')],b:[DZN('พูดถึงเขาอีกแล้ว… อิจฉานะ','g')]}),sanguis:()=>({a:[SG('ห๊ะ? หน้าแบบนี้มีสองคนในโลกด้วยเหรอ'),SG('ถ้าเขาทำซุปมะเขือเทศไม่เป็น ฉันชนะแล้วล่ะ 55555','sg_smile')],b:[SG('อีกแล้วเหรอ ฉันชักอยากเห็นหน้าเขาแล้วนะ')]}),tabes:()=>({a:[TBN('……','n'),TBN('ไม่มีใครหน้าเหมือนฉันหรอก','n'),TBN('…ถ้ามีจริง คนนั้นคงโชคร้าย')],b:[TBN('…ยังไม่เลิกพูดอีก','n')]}),scart:()=>({a:[SD('…ฉันไม่เคยแต่งงาน','n'),SD('ถ้าเขาหน้าเหมือนฉันจริง บอกให้เขามาตรวจสุขภาพด้วย','away')],b:[SD('…เรื่องเดิม ไปนอนซะ','away')]}),jame:()=>({a:[JMN('เอ๋!? สามีเก่าเหรอครับ!','e'),JMN('ผมยังไม่เคยมีแฟนเลยนะครับ… มีแต่เป็ด','v'),JMN('แต่ถ้าเขาหน้าเหมือนผม เขาต้องใจดีแน่ๆ เลยครับ!','h')],b:[JMN('ผมควรดีใจหรือเปล่าครับเนี่ย','v')]}),dennis:()=>({a:[DNN('……'),DNN('งั้นเขาก็คงง่วงทั้งวันเหมือนกัน'),DNN('…เลิกกันเพราะเขานอนเยอะใช่ไหม')],b:[DNN('…ฉันไม่ใช่เขา ไปนอนละ')]}),strawberry:()=>({a:[TCN('สามีเก่า!? ครูใส่หน้ากากอยู่นะ!'),TCN('…เธอเห็นหน้าครูตอนไหนกัน'),TCN('เอาเถอะ ถือว่าเป็นคำชม ครูให้คะแนนพิเศษ +1!')],b:[TCN('หน้ากากก็ยังอยู่ที่เดิมนะ!')]})};
 function exHus(id,back){const k='exh_'+id,n=S.flags[k]||0;S.flags[k]=n+1;save();const L=EXH[id]();story([{t:'คุณหน้าตาเหมือนสามีเก่าฉันเลย'},...(n?L.b:L.a)],back)}
