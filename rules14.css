@@ -1,0 +1,10 @@
+/* CUSTIA Stage 14.55 — Community Rules */
+#appcontent .rules14{max-width:820px;text-align:left}
+#appcontent .rules14-intro{margin:0 0 18px;line-height:1.65;opacity:.75}
+#appcontent .rules14 section+section{border-top:1px solid #8884;margin-top:22px;padding-top:4px}
+#appcontent .rules14 h4{color:#f0003c;font-size:1.05rem;letter-spacing:.06em;margin:18px 0 10px}
+#appcontent .rules14 ol{margin:0;padding-left:1.6em;list-style:decimal}
+#appcontent .rules14 ol>li{margin:10px 0;line-height:1.7;padding-left:.2em}
+#appcontent .rules14 ol>li::marker{color:#f0003c;font-weight:700}
+#appcontent .rules14 ul{margin:6px 0 0;padding-left:1.2em;list-style:'– '}
+#appcontent .rules14 ul li{margin:4px 0;opacity:.85}
