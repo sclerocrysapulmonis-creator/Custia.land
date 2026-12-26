@@ -1,4 +1,4 @@
-/* CUSTIA Stage 14.55 — Community Rules (TH original · EN translation; KO shows English) */
+/* CUSTIA Stage 14.55–14.56 — Community Rules + Character Rules (TH original · EN translation; KO shows English) */
 (function () {
   const R = [
     { th: '1.1 กฎทั่วไป', en: '1.1 General rules', items: [
@@ -35,22 +35,65 @@
       ['ไม่อนุญาตให้นำภาพ สถานที่ ชุดเครื่องแบบ จากทางคอมมูนิตี้ ไปประกอบผลงานเชิงพาณิชย์ หรือแสวงหารายได้ทุกกรณี', 'Images, locations and uniforms from the community may not be used in commercial work or to earn money in any case.'],
     ] },
   ];
-  window.custiaRules14 = function (th) {
+  const C = [
+    { th: '2.1 กฎการสร้างตัวละคร', en: '2.1 Character creation', items: [
+      ['สามารถลงตัวละครได้เพียง 1 ตัวเท่านั้น (แฝดนับเป็น 2 ตัวละคร)', 'You may register only 1 character (twins count as 2 characters).'],
+      ['ตัวละครต้องมีอายุ 18 ปีขึ้นไป', 'Characters must be 18 or older.'],
+      ['ไม่จำกัดสัญชาติ เชื้อชาติ หรือศาสนา', 'Any nationality, ethnicity or religion is allowed.'],
+      ['ตัวละครต้องเป็นตัวละครที่สร้างสรรค์ขึ้นเอง ห้ามเทรซ ใช้อิมเมจ รวมถึงการใช้รูป AI หากเป็นภาพคอมมิชชั่น (รบกวนลงเครดิตให้ชัดเจน) / อดอปที่มีสิทธิ์เป็นเจ้าของ สามารถนำมาลงสมัครตัวละครได้', 'Characters must be your own original creation — no tracing, no image claims (face claims) and no AI images. Commissioned art (please credit clearly) and adopts you own the rights to may be used to apply.'],
+      ['รูปลักษณ์จะออกแบบมาอย่างไรก็ได้ ไม่จำเป็นต้องมีรูปลักษณ์เหมือนมนุษย์ (สามารถทำให้สอดคล้องกับพลังที่มีได้)', 'The appearance can be designed any way you like and does not have to look human (it may match the character’s power).'],
+      ['สีผมและสีตาไม่จำเป็นต้องอิงตามหลักความจริง', 'Hair and eye colours do not have to be realistic.'],
+      ['ตัวละครสามารถพิการหรือมีโรคได้ (อยู่ระหว่างการพิจารณาของสต๊าฟว่าควรมีไหม)', 'Characters may have a disability or an illness (still under staff consideration).'],
+      ['ไม่สร้างตัวละครหรือโรลเพลย์เนื้อหาที่ขัดต่อเซตติ้งของคอมมูนิตี้', 'Do not create characters or roleplay content that goes against the community’s setting.'],
+      ['ไม่อนุญาตให้ตัวละครมีความสัมพันธ์ หรือเกี่ยวข้องกับบุคคลที่มีอยู่จริง รวมไปถึงบุคคลทางประวัติศาสตร์ทุกกรณี', 'Characters may not have relationships with, or be connected to, real people — including historical figures — in any case.'],
+    ] },
+    { th: '2.2 กฎการสร้างพลัง', en: '2.2 Power creation', items: [
+      ['ในการสร้างตัวละครควรมีจุดอ่อนและจุดแข็งให้สอดคล้องกับพลังที่ต้องการสร้าง', 'When creating a character, give it strengths and weaknesses that fit the power you want.'],
+      ['ค่าพลังกับความคล่องแคล่วในการใช้พลังไม่จำเป็นต้องสัมพันธ์กันเสมอไป เช่น ใครที่มีพลังสูงไม่ได้หมายความว่าใช้พลังได้คล่องแคล่วหรือเก่งกาจกว่าคนอื่น', 'Power level and skill in using the power are not always linked — a character with a high power level is not necessarily more fluent or capable with it than others.'],
+      ['สำคัญ: พลังที่ตัวละครได้รับมีโอกาสไม่ใช่พลังที่ตัวละครออกแบบไว้เอง เนื่องจากจำเป็นต้องสุ่มพลัง', 'Important: the power a character receives may not be the one you designed, because powers are randomized.', null, true],
+    ] },
+  ];
+  function render(data, th, intro, note) {
     const k = th ? 0 : 1, f = document.createDocumentFragment();
     const wrap = document.createElement('div'); wrap.className = 'rules14'; wrap.setAttribute('data-no-translate', '');
-    const intro = document.createElement('p'); intro.className = 'rules14-intro';
-    intro.textContent = th ? 'กรุณาอ่านและปฏิบัติตามกฎของคอมมูนิตี้ทุกข้อ' : 'Please read and follow every community rule.';
-    wrap.append(intro);
-    for (const sec of R) {
+    const p = document.createElement('p'); p.className = 'rules14-intro'; p.textContent = intro[k]; wrap.append(p);
+    for (const sec of data) {
       const s = document.createElement('section'); const h = document.createElement('h4'); h.textContent = th ? sec.th : sec.en; s.append(h);
       const ol = document.createElement('ol');
       for (const it of sec.items) {
-        const li = document.createElement('li'); li.textContent = it[k];
+        const li = document.createElement('li'); li.textContent = it[k]; if (it[3]) li.className = 'rules14-key';
         if (it[2]) { const ul = document.createElement('ul'); const sub = document.createElement('li'); sub.textContent = it[2][k]; ul.append(sub); li.append(ul); }
         ol.append(li);
       }
       s.append(ol); wrap.append(s);
     }
+    if (note) { const n = document.createElement('p'); n.className = 'rules14-note'; n.textContent = note[k]; wrap.append(n); }
     f.append(wrap); return f;
+  }
+  window.custiaRules14 = th => render(R, th, ['กรุณาอ่านและปฏิบัติตามกฎของคอมมูนิตี้ทุกข้อ', 'Please read and follow every community rule.']);
+  window.custiaCharRules14 = th => render(C, th, ['กฎสำหรับการสร้างตัวละครและพลัง', 'Rules for creating your character and power.'], ['อัปเดตอื่น ๆ ในอนาคต', 'More updates will come in the future.']);
+
+  // Report (character registration form) — prisoners only
+  const FORM = 'https://docs.google.com/document/d/16Eawi7Epnf_6YuiNhfer6QBLF1XhaSLWqrfMnmrrL4k/edit?usp=drivesdk';
+  window.custiaReport14 = th => {
+    const k = th ? 0 : 1, T = (a, b) => [a, b][k], f = document.createDocumentFragment();
+    const w = document.createElement('div'); w.className = 'rules14 report14'; w.setAttribute('data-no-translate', '');
+    const tag = document.createElement('span'); tag.className = 'report14-tag'; tag.textContent = T('สำหรับนักโทษเท่านั้น · PRISONER ONLY', 'PRISONER ONLY');
+    const h = document.createElement('h4'); h.textContent = T('ฟอร์มรายงานนักโทษ (Prisoner Document)', 'Prisoner report form (Prisoner Document)');
+    const p = document.createElement('p'); p.className = 'rules14-intro';
+    p.textContent = T('ใช้ฟอร์มนี้กรอกข้อมูลตัวละครนักโทษเพื่อส่งสมัคร กด "ไฟล์ → ทำสำเนา" ใน Google Docs ก่อน แล้วกรอกในสำเนาของตัวเอง',
+                      'Use this form to fill in your prisoner character’s details for the application. In Google Docs choose “File → Make a copy” first, then fill in your own copy.');
+    const ol = document.createElement('ol');
+    [['ข้อมูลส่วนตัว: ชื่อจริง ชื่อเล่น สัญชาติ เชื้อชาติ วันเกิด อายุ ส่วนสูง น้ำหนัก เพศ กรุ๊ปเลือด', 'Identity: real name, alias, nationality, ethnicity, birth, age, height, weight, gender, blood type'],
+     ['คำให้การก่อนถูกจับ (Pre-Arrest Statements) และเครดิตรูป', 'Pre-arrest statements and art credit'],
+     ['ข้อมูลพลัง: พลัง จุดแข็ง จุดอ่อน ข้อจำกัด', 'Ability information: ability, strength, weakness, limitation'],
+     ['ประวัติอาชญากรรม: ข้อหา', 'Criminal record: charges'],
+     ['ข้อมูลส่วนตัวเพิ่มเติม: ภูมิหลัง รูปลักษณ์ สิ่งที่ชอบ / ไม่ชอบ และโน้ตอื่น ๆ', 'Personal information: background, appearance, likes / dislikes, notes'],
+     ['ลงชื่อผู้รายงาน (Owner contract) และวันที่', 'Reported by (owner contract) and date']].forEach(x => { const li = document.createElement('li'); li.textContent = x[k]; ol.append(li); });
+    const a = document.createElement('a'); a.className = 'report14-btn'; a.href = FORM; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = T('เปิดฟอร์ม (Google Docs) ↗', 'OPEN FORM (Google Docs) ↗');
+    const n = document.createElement('p'); n.className = 'rules14-note';
+    n.textContent = T('ฟอร์มสำหรับบุคลากร (ผู้คุม ครู หมอ ฯลฯ) จะแจ้งภายหลัง', 'Forms for personnel (guards, teachers, doctors…) will be announced later.');
+    w.append(tag, h, p, ol, a, n); f.append(w); return f;
   };
 })();

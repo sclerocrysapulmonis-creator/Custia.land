@@ -8,3 +8,8 @@
 #appcontent .rules14 ol>li::marker{color:#f0003c;font-weight:700}
 #appcontent .rules14 ul{margin:6px 0 0;padding-left:1.2em;list-style:'– '}
 #appcontent .rules14 ul li{margin:4px 0;opacity:.85}
+#appcontent .rules14 li.rules14-key{font-weight:600;color:#c4002f}
+#appcontent .rules14-note{margin:22px 0 0;font-style:italic;opacity:.65}
+#appcontent .report14-tag{display:inline-block;margin-bottom:6px;padding:4px 10px;border-radius:999px;background:#f0003c;color:#fff;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.14em}
+#appcontent a.report14-btn{display:inline-flex;align-items:center;justify-content:center;margin:18px 0 4px;min-height:48px;padding:0 22px;border-radius:12px;background:#111;color:#fff!important;text-decoration:none!important;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.14em;border:1.5px solid #f0003c}
+#appcontent a.report14-btn:hover{background:#f0003c}
