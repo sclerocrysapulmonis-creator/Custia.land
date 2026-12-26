@@ -1,0 +1,23 @@
+/* CUSTIA Stage 14.57 — first-visit notice */
+dialog.w14-dlg{border:0;padding:0;background:transparent;width:min(560px,94vw);max-height:92vh;z-index:2147483600}
+dialog.w14-dlg::backdrop{background:rgba(8,8,10,.72);backdrop-filter:blur(4px)}
+.w14-box{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:22px;background:#f2f1ee;color:#141414;max-height:90vh;overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.5);font-family:'IBM Plex Sans Thai',Roboto,sans-serif;text-align:left}
+.w14-top small{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.26em;color:#ed003b}
+.w14-top h2{margin:6px 0 0;font:800 clamp(26px,6vw,38px)/1.05 Roboto,'IBM Plex Sans Thai',sans-serif;letter-spacing:-.01em}
+.w14-warn{margin:0;padding:14px 16px;border:2px solid #ed003b;border-radius:14px;background:rgba(237,0,59,.07);color:#d6002f;font-weight:700;font-size:1.02rem;line-height:1.6}
+.w14-prog{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13px;color:#555}
+.w14-prog b{font:700 13px 'IBM Plex Mono',monospace;color:#ed003b}
+.w14-bar{grid-column:1/-1;height:8px;border-radius:99px;background:#ddd;overflow:hidden}.w14-bar i{display:block;height:100%;background:#ed003b;border-radius:99px}
+.w14-guide h3{margin:0 0 6px;font:800 17px Roboto,'IBM Plex Sans Thai',sans-serif}
+.w14-guide p{margin:0 0 6px;font-size:14px;line-height:1.6}.w14-sub{font-weight:600;margin-top:10px!important}
+.w14-list{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.w14-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.08);font-size:13.5px}
+.w14-ic{width:22px;text-align:center}
+.w14-more{color:#555;font-size:13px!important}
+.w14-qa,.w14-reg{margin:0;padding:10px 14px;border-left:4px solid #141414;font-size:14px;line-height:1.6;background:#fff;border-radius:0 10px 10px 0}
+.w14-reg{border-color:#1877f2}
+.w14-btns{display:flex;gap:8px;flex-wrap:wrap}
+html body .w14-btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:160px;text-align:center;min-height:50px;padding:0 18px;border-radius:14px;background:#ed003b;color:#fff;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center}
+html body .w14-btn.w14-ghost{background:#fff;color:#141414;border:1.5px solid #141414}
+html body .w14-btn:focus-visible{outline:3px solid #141414;outline-offset:2px}
+@media (max-width:520px){.w14-box{padding:18px;border-radius:18px}}
