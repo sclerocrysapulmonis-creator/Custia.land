@@ -81,8 +81,10 @@
     const tag = document.createElement('span'); tag.className = 'report14-tag'; tag.textContent = T('สำหรับนักโทษเท่านั้น · PRISONER ONLY', 'PRISONER ONLY');
     const h = document.createElement('h4'); h.textContent = T('ฟอร์มรายงานนักโทษ (Prisoner Document)', 'Prisoner report form (Prisoner Document)');
     const p = document.createElement('p'); p.className = 'rules14-intro';
-    p.textContent = T('ใช้ฟอร์มนี้กรอกข้อมูลตัวละครนักโทษเพื่อส่งสมัคร กด "ไฟล์ → ทำสำเนา" ใน Google Docs ก่อน แล้วกรอกในสำเนาของตัวเอง',
-                      'Use this form to fill in your prisoner character’s details for the application. In Google Docs choose “File → Make a copy” first, then fill in your own copy.');
+    p.textContent = T('ข้อมูลที่ต้องเตรียมสำหรับฟอร์มสมัครตัวละครนักโทษ', 'What to prepare for the prisoner character application form.');
+    const warn = document.createElement('p'); warn.className = 'report14-warn';
+    warn.textContent = T('! รบกวนยังไม่เริ่มทำฟอร์มหรือทำสำเนา เนื่องจากฟอร์มยังไม่สมบูรณ์ทั้งหมดและอาจมีการแก้ไขในอนาคต จึงจะให้ดูเพียงข้อมูลที่ต้องเตรียมก่อน !',
+                         '! Please do not start filling in or copying the form yet. It is not complete and may change in the future — for now, only look at what you need to prepare !');
     const ol = document.createElement('ol');
     [['ข้อมูลส่วนตัว: ชื่อจริง ชื่อเล่น สัญชาติ เชื้อชาติ วันเกิด อายุ ส่วนสูง น้ำหนัก เพศ กรุ๊ปเลือด', 'Identity: real name, alias, nationality, ethnicity, birth, age, height, weight, gender, blood type'],
      ['คำให้การก่อนถูกจับ (Pre-Arrest Statements) และเครดิตรูป', 'Pre-arrest statements and art credit'],
@@ -91,9 +93,37 @@
      ['ข้อมูลส่วนตัวเพิ่มเติม: ภูมิหลัง รูปลักษณ์ สิ่งที่ชอบ / ไม่ชอบ และโน้ตอื่น ๆ', 'Personal information: background, appearance, likes / dislikes, notes'],
      ['ลงชื่อผู้รายงาน (Owner contract) และวันที่', 'Reported by (owner contract) and date']].forEach(x => { const li = document.createElement('li'); li.textContent = x[k]; ol.append(li); });
     const a = document.createElement('a'); a.className = 'report14-btn'; a.href = FORM; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = T('เปิดฟอร์ม (Google Docs) ↗', 'OPEN FORM (Google Docs) ↗');
+    a.textContent = T('ดูฟอร์ม (Google Docs) ↗', 'VIEW FORM (Google Docs) ↗');
+    const ex = document.createElement('div'); ex.className = 'report14-ex';
+    [['ตัวอย่างฟอร์ม 1 (นักโทษ · Gravelle) ↗', 'Example form 1 (prisoner · Gravelle) ↗', 'https://docs.google.com/document/d/16hDV6S1K2oUIPwFR7_rBjQfjHnGwpUN4MaY_xLkYJrE/edit?usp=drivesdk'],
+     ['ตัวอย่างฟอร์ม 2 (นักโทษ · Haldor) ↗', 'Example form 2 (prisoner · Haldor) ↗', 'https://docs.google.com/document/d/1cAKLlq89H_MVr9m5SAyI29c-PgcUj2PqwVmXmsgx2II/edit?usp=drivesdk']].forEach(x => {
+      const e = document.createElement('a'); e.className = 'report14-exbtn'; e.href = x[2]; e.target = '_blank'; e.rel = 'noopener'; e.textContent = x[k]; ex.append(e); });
+    const read = document.createElement('p'); read.className = 'report14-read';
+    read.textContent = T('โปรดอ่าน: ในอนาคต ฟอร์มของแต่ละบทบาทจะมีรูปแบบต่างกัน โปรดตรวจสอบให้ชัดเจนก่อนกรอก', 'Please read: in the future each role will have its own form layout — check carefully before you fill one in.');
     const n = document.createElement('p'); n.className = 'rules14-note';
     n.textContent = T('ฟอร์มสำหรับบุคลากร (ผู้คุม ครู หมอ ฯลฯ) จะแจ้งภายหลัง', 'Forms for personnel (guards, teachers, doctors…) will be announced later.');
-    w.append(tag, h, p, ol, a, n); f.append(w); return f;
+    w.append(tag, h, warn, p, ol, a, ex, read, n); f.append(w); return f;
+  };
+
+  // Uniform & Role
+  window.custiaUniform14 = th => {
+    const k = th ? 0 : 1, T = (a, b) => [a, b][k], f = document.createDocumentFragment();
+    const w = document.createElement('div'); w.className = 'rules14 uniform14'; w.setAttribute('data-no-translate', '');
+    const intro = document.createElement('p'); intro.className = 'rules14-intro';
+    intro.textContent = T('เครื่องแบบนักโทษและเครื่องแบบผู้คุม — เครื่องแบบอื่น ๆ จะมาในภายหลัง', 'Prisoner and guard uniforms — other uniforms will come later.');
+    w.append(intro);
+    const block = (title, img, alt, items, badge) => {
+      const s = document.createElement('section'); const h = document.createElement('h4'); h.textContent = title; s.append(h);
+      if (badge) { const b = document.createElement('span'); b.className = 'uniform14-badge'; b.textContent = badge; s.append(b); }
+      const fig = document.createElement('figure'); fig.className = 'uniform14-fig'; const im = document.createElement('img'); im.src = img; im.alt = alt; im.loading = 'lazy'; im.decoding = 'async'; fig.append(im); s.append(fig);
+      if (items.length) { const ul = document.createElement('ul'); ul.className = 'uniform14-list'; items.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); }); s.append(ul); }
+      return s;
+    };
+    w.append(block(T('เครื่องแบบนักโทษ', 'Prisoner uniform'), 'uniform14-prisoner.webp?v=1', T('ตัวอย่างเครื่องแบบนักโทษ', 'Prisoner uniform examples'),
+      [T('ยังไม่ต้องใส่หมายเลขจนกว่าจะผ่านการวิ่งจริง', 'Do not add your number yet — only after the real run.'),
+       T('สามารถดัดแปลงขนาดของชุดนักโทษได้ เช่น แขนสั้น ขาสั้น หรือแขนยาวกว่าเดิม กางเกงปรับความยาวได้', 'You may adjust the fit of the prisoner uniform — short sleeves, shorts or longer sleeves; trouser length can be changed.')]));
+    w.append(block(T('เครื่องแบบผู้คุม', 'Guard uniform'), 'uniform14-guard.webp?v=1', T('ตัวอย่างเครื่องแบบผู้คุม', 'Guard uniform examples'), [],
+      T('อยู่ในระหว่างการพัฒนา', 'IN DEVELOPMENT')));
+    f.append(w); return f;
   };
 })();

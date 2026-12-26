@@ -13,3 +13,12 @@
 #appcontent .report14-tag{display:inline-block;margin-bottom:6px;padding:4px 10px;border-radius:999px;background:#f0003c;color:#fff;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.14em}
 #appcontent a.report14-btn{display:inline-flex;align-items:center;justify-content:center;margin:18px 0 4px;min-height:48px;padding:0 22px;border-radius:12px;background:#111;color:#fff!important;text-decoration:none!important;font:700 13px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.14em;border:1.5px solid #f0003c}
 #appcontent a.report14-btn:hover{background:#f0003c}
+#appcontent .report14-warn{margin:12px 0 16px;padding:14px 16px;border:2px solid #f0003c;border-radius:12px;background:rgba(240,0,60,.07);color:#e0002f;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:800;line-height:1.55}
+#appcontent .report14-ex{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+#appcontent a.report14-exbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;border:1.5px solid #8886;color:inherit!important;text-decoration:none!important;font-size:.92rem}
+#appcontent a.report14-exbtn:hover{border-color:#f0003c;color:#f0003c!important}
+#appcontent .report14-read{margin:16px 0 0;padding:10px 14px;border-left:4px solid #f0003c;font-weight:600;line-height:1.6}
+#appcontent .uniform14-badge{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#5b2bd6;color:#fff;font:700 11px 'IBM Plex Mono','IBM Plex Sans Thai',monospace;letter-spacing:.12em}
+#appcontent .uniform14-fig{margin:6px 0 10px;padding:10px;border-radius:14px;background:#fff;border:1px solid #8883}
+#appcontent .uniform14-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+#appcontent .uniform14-list{margin:4px 0 0;padding-left:1.3em}#appcontent .uniform14-list li{margin:8px 0;line-height:1.65}
